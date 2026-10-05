@@ -19,6 +19,7 @@ const companyMap: Record<CompanyIntake, Company[]> = {
   Familie: ['Vrienden', 'Allen'],
   'Nieuwe kennissen': ['Allen'],
   "Collega's": ['Vrienden', 'Allen'],
+  Alleen: ['Alleen', 'Hecht', 'Allen'],
 };
 
 const moodMap: Record<MoodIntake, Mood[]> = {
@@ -46,6 +47,7 @@ function scoreAndSort(
   pool: Question[],
   boostCategories: Set<Category>,
   holiday: HolidayIntake | undefined,
+  alone: boolean,
   interactions: InteractionStore,
 ): Question[] {
   return pool
@@ -54,6 +56,7 @@ function scoreAndSort(
       let score = 0;
       if (boostCategories.has(q.category)) score += 1;
       if (holiday && q.holidays?.includes(holiday)) score += 3;
+      if (alone && q.company === 'Alleen') score += 2;
       score += interaction.likes * 2;
       score -= interaction.dislikes * 1.5;
       score += Math.random() * 1.5;
@@ -68,11 +71,13 @@ function scoreAndSort(
  * Gezelschap is een harde filter (privacy/comfort), stemming bepaalt de
  * volgorde (matches eerst) zodat de stapel nooit leeg raakt, en locatie +
  * eerdere waardering wegen mee als tiebreaker. Feestdagvragen verschijnen
- * alleen bij de gekozen feestdag, en dan bovenaan.
+ * alleen bij de gekozen feestdag, en dan bovenaan. Wie alleen is krijgt de
+ * solovragen voorrang en geen vragen die naar het gezelschap verwijzen.
  */
 export function buildStack(context: IntakeContext, interactions: InteractionStore): Question[] {
   const allowedCompany = new Set(companyMap[context.company]);
   const allowedMoods = new Set(moodMap[context.mood]);
+  const alone = context.company === 'Alleen';
   const boostCategories = new Set([
     ...locationBoostMap[context.location],
     ...momentBoostMap[context.moment],
@@ -81,13 +86,14 @@ export function buildStack(context: IntakeContext, interactions: InteractionStor
   const companyFiltered = questionsData.filter(
     (q) =>
       allowedCompany.has(q.company) &&
+      !(alone && q.groupOnly) &&
       (!q.holidays || (context.holiday !== undefined && q.holidays.includes(context.holiday))),
   );
   const moodMatched = companyFiltered.filter((q) => allowedMoods.has(q.mood));
   const rest = companyFiltered.filter((q) => !allowedMoods.has(q.mood));
 
   return [
-    ...scoreAndSort(moodMatched, boostCategories, context.holiday, interactions),
-    ...scoreAndSort(rest, boostCategories, context.holiday, interactions),
+    ...scoreAndSort(moodMatched, boostCategories, context.holiday, alone, interactions),
+    ...scoreAndSort(rest, boostCategories, context.holiday, alone, interactions),
   ];
 }

@@ -18,6 +18,7 @@ const companyOptions: CompanyIntake[] = [
   'Familie',
   "Met z'n tweeën",
   "Collega's",
+  'Alleen',
 ];
 
 const locationOptions: LocationIntake[] = [

@@ -8,7 +8,7 @@ export type Mood =
   | 'Positief'
   | 'Creatief';
 
-export type Company = 'Hecht' | 'Vrienden' | 'Allen';
+export type Company = 'Hecht' | 'Vrienden' | 'Allen' | 'Alleen';
 
 export type Category =
   | 'Weekend & Reflectie'
@@ -25,6 +25,8 @@ export interface Question {
   company: Company;
   /** Alleen tonen bij deze feestdag(en). Leeg = altijd bruikbaar. */
   holidays?: HolidayIntake[];
+  /** Verwijst naar het gezelschap aan tafel; niet tonen als je alleen bent. */
+  groupOnly?: boolean;
 }
 
 export type CompanyIntake =
@@ -32,7 +34,8 @@ export type CompanyIntake =
   | 'Nieuwe kennissen'
   | 'Familie'
   | "Met z'n tweeën"
-  | "Collega's";
+  | "Collega's"
+  | 'Alleen';
 
 export type LocationIntake =
   | 'In de kroeg / Op het terras'
