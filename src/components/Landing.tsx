@@ -8,7 +8,7 @@ import Wordmark from './Wordmark';
 import Tag from './Tag';
 
 const steps = [
-  { title: 'Stem af', text: 'Kies met wie je bent, waar je zit en waar je zin in hebt.' },
+  { title: 'Stem af', text: 'Kies waar je zin in hebt.' },
   { title: 'Kies een vraag', text: 'Blader door de stapel. Duim omhoog of omlaag, en bewaar je favorieten.' },
   { title: 'Stel hem', text: 'Zet de vraag groot in beeld en laat het gesprek zijn werk doen.' },
 ];

@@ -11,7 +11,6 @@ export default function TopBar({ context, onChangeContext }: Props) {
   return (
     <div className="mx-auto flex w-full max-w-md items-center justify-between gap-3 pb-5 pt-4">
       <div className="flex flex-wrap items-center gap-1.5">
-        <Tag>{context.company}</Tag>
         <Tag mood={context.mood.split(' & ')[0] as Mood}>{context.mood.split(' & ')[0]}</Tag>
       </div>
       <button

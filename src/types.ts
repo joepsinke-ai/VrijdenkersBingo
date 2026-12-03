@@ -27,26 +27,12 @@ export interface Question {
   holidays?: HolidayIntake[];
 }
 
-export type CompanyIntake =
-  | 'Hechte vrienden'
-  | 'Nieuwe kennissen'
-  | 'Familie'
-  | "Met z'n tweeën"
-  | "Collega's";
-
-export type LocationIntake =
-  | 'In de kroeg / Op het terras'
-  | 'Thuis op de bank / Diner'
-  | 'Onderweg / Kampvuur';
-
 export type MoodIntake =
   | 'Verdiepend & Eerlijk'
   | 'Luchtig & Humoristisch'
   | 'Filosofisch & Prikkelend'
   | 'Creatief & Spel'
   | 'Inspirerend & Positief';
-
-export type MomentIntake = 'Geen speciale aanleiding' | 'Feestdag' | 'Afscheid' | 'Vakantie';
 
 export type HolidayIntake =
   | 'Kerst'
@@ -63,11 +49,7 @@ export type HolidayIntake =
   | 'Anders';
 
 export interface IntakeContext {
-  company: CompanyIntake;
-  location: LocationIntake;
   mood: MoodIntake;
-  moment: MomentIntake;
-  holiday?: HolidayIntake;
 }
 
 export interface Interaction {
