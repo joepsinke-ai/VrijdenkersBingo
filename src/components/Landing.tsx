@@ -5,15 +5,14 @@ import { tileColor } from '../lib/tileColor';
 import type { Category } from '../types';
 import FloatingBar from './FloatingBar';
 import Wordmark from './Wordmark';
-import Tag from './Tag';
 
 const steps = [
-  { title: 'Stem af', text: 'Kies waar je zin in hebt.' },
+  { title: 'Stem af', text: 'Kies met wie je bent en wat voor gesprek je wilt.' },
   { title: 'Kies een vraag', text: 'Blader door de stapel. Duim omhoog of omlaag, en bewaar je favorieten.' },
   { title: 'Stel hem', text: 'Zet de vraag groot in beeld en laat het gesprek zijn werk doen.' },
 ];
 
-const previewCategories: Category[] = ['Filosofie & Verdieping', 'Jaaroverzicht & Feestdagen', 'Weekend & Reflectie'];
+const previewCategories: Category[] = ['Filosofie & Verdieping', 'Nieuw Jaar & Toekomst', 'Weekend & Reflectie'];
 const previewTiles = previewCategories.flatMap((category) => {
   const question = questionsData.find((q) => q.category === category && !q.holidays?.length);
   return question ? [question] : [];
@@ -56,7 +55,6 @@ export default function Landing({ onStart }: Props) {
                 <div
                   className={`flex h-44 flex-col items-start gap-3 rounded-tile p-4 text-left text-tile-ink shadow-tile sm:h-52 ${tileColor[q.category]} ${previewPose[i]}`}
                 >
-                  <Tag mood={q.mood}>{q.mood}</Tag>
                   <p className="line-clamp-5 font-serif text-[15px] font-bold leading-[1.15] sm:text-lg">{q.text}</p>
                 </div>
               </motion.div>

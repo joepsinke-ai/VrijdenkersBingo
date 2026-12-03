@@ -27,12 +27,14 @@ export interface Question {
   holidays?: HolidayIntake[];
 }
 
-export type MoodIntake =
-  | 'Verdiepend & Eerlijk'
-  | 'Luchtig & Humoristisch'
-  | 'Filosofisch & Prikkelend'
-  | 'Creatief & Spel'
-  | 'Inspirerend & Positief';
+export type CompanyIntake =
+  | 'Hechte vrienden'
+  | 'Nieuwe kennissen'
+  | 'Familie'
+  | "Met z'n tweeën"
+  | "Collega's";
+
+export type MoodIntake = 'Luchtig' | 'Verdiepend';
 
 export type HolidayIntake =
   | 'Kerst'
@@ -49,7 +51,8 @@ export type HolidayIntake =
   | 'Anders';
 
 export interface IntakeContext {
-  mood: MoodIntake;
+  company: CompanyIntake;
+  moods: MoodIntake[];
 }
 
 export interface Interaction {

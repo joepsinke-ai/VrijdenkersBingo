@@ -1,6 +1,6 @@
 # Feedback & Verandervoorstellen — De Vrijdenkers
 
-Laatst bijgewerkt: 2026-09-23
+Laatst bijgewerkt: 2026-12-03
 
 Legenda: ✅ Gedaan (staat live) · 🔄 Deels gedaan / nog verfijnen · 📋 Open actiepunt · 💭 Open vraag / brainstorm
 
@@ -27,6 +27,7 @@ Legenda: ✅ Gedaan (staat live) · 🔄 Deels gedaan / nog verfijnen · 📋 Op
 
 - 🔄 Meer categorieën toevoegen (event: kerst, goede voornemens, pasen, verjaardag, vaderdag, moederdag, ouderdag, gay parade, ...) — Kerst, Oud & Nieuw, Pasen, Suikerfeest, Offerfeest, Sinterklaas, Koningsdag, Diwali, Chinees Nieuwjaar, Verjaardag en Jubileum staan al in de feestdag-sublijst. Nog toe te voegen: goede voornemens, Vaderdag, Moederdag, Ouderdag, Gay Parade/Pride.
 - 💭 Wat kunnen we nog meer bedenken?
+- 📋 Aan de slag met vragen die over de ander gaan, en niet alleen over jezelf.
 - 📋 Redactie op vragen voeren
   - Hoe worden de vragen gerangschikt / verdeeld?
   - Vragen voor verschillende gelegenheden toevoegen? *(nu boost een gekozen moment/feestdag alleen bestaande categorieën — er is nog geen vraagtekst die inhoudelijk over bijv. Kerst of Pasen gaat)*

@@ -1,12 +1,17 @@
 import { questionsData } from '../data/questionsData';
-import type { IntakeContext, InteractionStore, Mood, MoodIntake, Question } from '../types';
+import type { Company, CompanyIntake, IntakeContext, InteractionStore, Mood, MoodIntake, Question } from '../types';
+
+const companyMap: Record<CompanyIntake, Company[]> = {
+  'Hechte vrienden': ['Hecht', 'Vrienden', 'Allen'],
+  "Met z'n tweeën": ['Hecht', 'Vrienden', 'Allen'],
+  Familie: ['Vrienden', 'Allen'],
+  'Nieuwe kennissen': ['Allen'],
+  "Collega's": ['Vrienden', 'Allen'],
+};
 
 const moodMap: Record<MoodIntake, Mood[]> = {
-  'Verdiepend & Eerlijk': ['Verdiepend', 'Eerlijk'],
-  'Luchtig & Humoristisch': ['Luchtig', 'Humor'],
-  'Filosofisch & Prikkelend': ['Filosofisch'],
-  'Creatief & Spel': ['Creatief'],
-  'Inspirerend & Positief': ['Inspirerend', 'Positief'],
+  Luchtig: ['Luchtig', 'Humor', 'Creatief', 'Positief'],
+  Verdiepend: ['Verdiepend', 'Eerlijk', 'Filosofisch', 'Inspirerend'],
 };
 
 function scoreAndSort(pool: Question[], interactions: InteractionStore): Question[] {
@@ -24,15 +29,19 @@ function scoreAndSort(pool: Question[], interactions: InteractionStore): Questio
 }
 
 /**
- * Bouwt een gesorteerde stapel vragen voor de gekozen stemming.
- * Vragen die bij de stemming passen komen eerst, de rest volgt zodat de
- * stapel nooit leeg raakt. Eerdere waardering (likes/dislikes) weegt mee.
+ * Bouwt een gesorteerde stapel vragen voor het gekozen gezelschap en soort gesprek.
+ * Gezelschap is een harde filter (privacy/comfort). Vragen die bij een gekozen
+ * soort gesprek passen komen eerst (bij beide gekozen: alles door elkaar), de
+ * rest volgt zodat de stapel nooit leeg raakt. Eerdere waardering weegt mee.
  */
 export function buildStack(context: IntakeContext, interactions: InteractionStore): Question[] {
-  const allowedMoods = new Set(moodMap[context.mood]);
+  const allowedCompany = new Set(companyMap[context.company]);
+  const allowedMoods = new Set(context.moods.flatMap((m) => moodMap[m]));
 
-  // Feestdagvragen blijven in de data, maar worden verborgen zolang er geen feestdagkeuze is.
-  const pool = questionsData.filter((q) => !q.holidays?.length);
+  // Jaaroverzicht- en feestdagvragen blijven in de data, maar worden niet getoond.
+  const pool = questionsData.filter(
+    (q) => allowedCompany.has(q.company) && q.category !== 'Jaaroverzicht & Feestdagen' && !q.holidays?.length,
+  );
   const moodMatched = pool.filter((q) => allowedMoods.has(q.mood));
   const rest = pool.filter((q) => !allowedMoods.has(q.mood));
 

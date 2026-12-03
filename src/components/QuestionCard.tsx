@@ -3,7 +3,6 @@ import { animate, motion, useMotionValue, useTransform, type PanInfo } from 'fra
 import { Bookmark, ThumbsDown, ThumbsUp } from 'lucide-react';
 import { tileColor } from '../lib/tileColor';
 import type { Question } from '../types';
-import Tag from './Tag';
 
 interface Props {
   question: Question;
@@ -92,18 +91,13 @@ const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard
         )}
 
         <div className="relative z-10 flex h-full flex-col">
-          <div className="mb-6 flex flex-wrap items-center gap-2">
-            <Tag mood={question.mood}>{question.mood}</Tag>
-          </div>
-
           <div className="flex flex-1 items-center">
             <p className="font-serif text-[30px] font-bold leading-[1.12] tracking-[-0.01em] sm:text-[34px]">
               {question.text}
             </p>
           </div>
 
-          <div className="-mb-2 -mr-2 mt-6 flex items-center justify-between">
-            <span className="text-xs font-semibold">{question.category}</span>
+          <div className="-mb-2 -mr-2 mt-6 flex items-center justify-end">
             {isTop && (
               <button
                 type="button"
