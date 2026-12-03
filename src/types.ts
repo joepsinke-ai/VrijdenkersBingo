@@ -15,7 +15,8 @@ export type Category =
   | 'Jaaroverzicht & Feestdagen'
   | 'Nieuw Jaar & Toekomst'
   | 'Filosofie & Verdieping'
-  | 'Luchtig & Kroegpraat';
+  | 'Luchtig & Kroegpraat'
+  | 'Buiten jezelf';
 
 export interface Question {
   id: number;
@@ -23,6 +24,8 @@ export interface Question {
   category: Category;
   mood: Mood;
   company: Company;
+  /** Toont het label "Nieuw" in de app, tot de vraag is beoordeeld. */
+  isNew?: boolean;
   /** Alleen tonen bij deze feestdag(en). Leeg = altijd bruikbaar. */
   holidays?: HolidayIntake[];
 }
