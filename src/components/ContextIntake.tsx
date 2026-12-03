@@ -58,18 +58,19 @@ function OptionTile<T extends string>({
       type="button"
       onClick={() => onSelect(option.value)}
       aria-pressed={selected}
-      className={`flex min-h-14 items-center gap-2.5 rounded-tile py-2 pl-3.5 pr-3 text-left text-[15px] font-semibold leading-tight transition-colors duration-150 active:scale-[0.98] ${
+      title={option.value}
+      className={`flex min-h-14 w-full min-w-0 items-center gap-2 overflow-hidden rounded-tile py-2 pl-3 pr-2.5 min-[380px]:gap-2.5 min-[380px]:pl-3.5 min-[380px]:pr-3 text-left text-[15px] font-semibold leading-tight transition-colors duration-150 active:scale-[0.98] ${
         selected ? `${option.selected} text-tile-ink` : `${option.idle} text-ink`
       }`}
     >
-      <Icon size={20} strokeWidth={1.8} aria-hidden className="shrink-0" />
-      <span>{option.value}</span>
+      <Icon size={20} strokeWidth={1.8} aria-hidden className="shrink-0 max-[379px]:hidden" />
+      <span className="min-w-0 flex-1 truncate">{option.value}</span>
       {selected ? (
-        <span className="ml-auto flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-tile-ink text-[#fefefc]">
+        <span className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-tile-ink text-[#fefefc]">
           <Check size={12} strokeWidth={3.5} aria-hidden />
         </span>
       ) : (
-        <span aria-hidden className="ml-auto h-[22px] w-[22px] shrink-0 rounded-full border-[1.5px] border-ink/35" />
+        <span aria-hidden className="h-[22px] w-[22px] shrink-0 rounded-full border-[1.5px] border-ink/35" />
       )}
     </button>
   );
