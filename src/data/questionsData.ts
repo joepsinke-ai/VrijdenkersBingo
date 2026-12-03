@@ -61,7 +61,7 @@ export const questionsData: Question[] = [
   { id: 52, text: 'Welke herinnering tovert altijd direct een glimlach op je gezicht?', category: 'Filosofie & Verdieping', mood: 'Positief', company: 'Allen' },
 
   // Categorie 5: Luchtig & Kroegpraat
-  { id: 53, text: 'Als ons gezelschap een band was, wie speelt welk instrument?', category: 'Luchtig & Kroegpraat', mood: 'Humor', company: 'Vrienden' },
+  { id: 53, text: 'Als ons gezelschap een band was, wie speelt welk instrument?', category: 'Luchtig & Kroegpraat', mood: 'Humor', company: 'Vrienden', groupOnly: true },
   { id: 54, text: 'Wat is de meest vreemde of nutteloze skill die jij bezit?', category: 'Luchtig & Kroegpraat', mood: 'Luchtig', company: 'Allen' },
   { id: 55, text: 'Als je voor de rest van je leven nog maar één maaltijd mag eten, wat wordt het?', category: 'Luchtig & Kroegpraat', mood: 'Luchtig', company: 'Allen' },
   { id: 56, text: 'Welk geheim talent van jou kent eigenlijk niemand aan deze tafel?', category: 'Luchtig & Kroegpraat', mood: 'Luchtig', company: 'Vrienden' },
@@ -92,8 +92,8 @@ export const questionsData: Question[] = [
   { id: 81, text: 'Welk klein gebaar van iemand rond de feestdagen is je altijd bijgebleven?', category: 'Jaaroverzicht & Feestdagen', mood: 'Positief', company: 'Allen', holidays: ['Kerst', 'Oud & Nieuw'] },
 
   // Categorie 6: Buiten jezelf (vragen over de ander, een groep of de wereld)
-  { id: 101, text: 'Welke stad past volgens jou het best bij iemand hier? Zeg niet wie, de rest mag raden.', category: 'Buiten jezelf', mood: 'Creatief', company: 'Allen' },
-  { id: 102, text: 'Wie hier kies je als eerste voor je team bij een pubquiz, en waarom?', category: 'Buiten jezelf', mood: 'Luchtig', company: 'Allen' },
+  { id: 101, text: 'Welke stad past volgens jou het best bij iemand hier? Zeg niet wie, de rest mag raden.', category: 'Buiten jezelf', mood: 'Creatief', company: 'Allen', groupOnly: true },
+  { id: 102, text: 'Wie hier kies je als eerste voor je team bij een pubquiz, en waarom?', category: 'Buiten jezelf', mood: 'Luchtig', company: 'Allen', groupOnly: true },
   { id: 103, text: 'Welk beroep zou perfect passen bij iemand die je goed kent, ook al doet die persoon iets heel anders?', category: 'Buiten jezelf', mood: 'Creatief', company: 'Vrienden' },
   { id: 104, text: 'Welke verrassing zou je voor iemand willen organiseren als geld geen rol speelt?', category: 'Buiten jezelf', mood: 'Creatief', company: 'Allen' },
   { id: 105, text: 'Welke bekende persoon zou jij een heerlijke buurman of buurvrouw vinden, en waarom?', category: 'Buiten jezelf', mood: 'Humor', company: 'Allen' },
@@ -112,4 +112,26 @@ export const questionsData: Question[] = [
   { id: 118, text: 'Welke groep mensen zou volgens jou meer gehoord moeten worden?', category: 'Buiten jezelf', mood: 'Filosofisch', company: 'Allen' },
   { id: 119, text: 'Welk probleem in de wereld raakt jou het meest, en wat zou jij daaraan kunnen doen?', category: 'Buiten jezelf', mood: 'Verdiepend', company: 'Allen' },
   { id: 120, text: 'Wie of wat geeft jou hoop voor de toekomst van de wereld?', category: 'Buiten jezelf', mood: 'Inspirerend', company: 'Allen' },
+
+  // Gezelschap: Met z'n tweeën (vragen over de ander of over jullie samen)
+  { id: 121, text: 'Wat was je allereerste indruk van mij, en klopte die?', category: 'Buiten jezelf', mood: 'Luchtig', company: 'Duo' },
+  { id: 122, text: 'Welk moment samen zouden we vaker moeten herhalen?', category: 'Buiten jezelf', mood: 'Positief', company: 'Duo' },
+  { id: 123, text: 'Als wij samen een tv-programma zouden presenteren, waar zou het over gaan?', category: 'Buiten jezelf', mood: 'Creatief', company: 'Duo' },
+  { id: 124, text: 'Wie van ons twee houdt het langst vol op een onbewoond eiland, en waarom?', category: 'Buiten jezelf', mood: 'Humor', company: 'Duo' },
+  { id: 125, text: 'Welk liedje hoort volgens jou bij ons tweeën?', category: 'Buiten jezelf', mood: 'Creatief', company: 'Duo' },
+  { id: 126, text: 'Waar kunnen wij samen het hardst om lachen?', category: 'Buiten jezelf', mood: 'Humor', company: 'Duo' },
+  { id: 127, text: 'Aan welke gewoonte van mij zou je me uit duizenden herkennen?', category: 'Buiten jezelf', mood: 'Humor', company: 'Duo' },
+  { id: 128, text: 'Als we morgen samen een dag vrij hadden en alles kon, wat gingen we doen?', category: 'Buiten jezelf', mood: 'Luchtig', company: 'Duo' },
+  { id: 129, text: 'Aan welke herinnering van ons samen denk je altijd met een glimlach terug?', category: 'Buiten jezelf', mood: 'Positief', company: 'Duo' },
+  { id: 130, text: 'Waar ben ik volgens jou stiekem heel goed in?', category: 'Buiten jezelf', mood: 'Positief', company: 'Duo' },
+  { id: 131, text: 'Wat heb je van mij geleerd, misschien zonder dat ik het doorhad?', category: 'Buiten jezelf', mood: 'Verdiepend', company: 'Duo' },
+  { id: 132, text: 'Wanneer voelde je je het meest door mij gesteund?', category: 'Buiten jezelf', mood: 'Verdiepend', company: 'Duo' },
+  { id: 133, text: 'Wat zou je mij graag vaker horen zeggen?', category: 'Buiten jezelf', mood: 'Eerlijk', company: 'Duo' },
+  { id: 134, text: 'Is er iets wat je mij al een tijdje wilt vertellen of vragen?', category: 'Buiten jezelf', mood: 'Eerlijk', company: 'Duo' },
+  { id: 135, text: 'Waarin lijken wij het meest op elkaar, en waarin juist helemaal niet?', category: 'Buiten jezelf', mood: 'Filosofisch', company: 'Duo' },
+  { id: 136, text: 'Hoe zijn wij in de loop van de tijd veranderd, en wat is gebleven?', category: 'Buiten jezelf', mood: 'Verdiepend', company: 'Duo' },
+  { id: 137, text: 'Wat waardeer je aan mij, dat je nog nooit hardop hebt gezegd?', category: 'Buiten jezelf', mood: 'Verdiepend', company: 'Duo' },
+  { id: 138, text: 'Waar willen we over vijf jaar samen op terugkijken?', category: 'Buiten jezelf', mood: 'Inspirerend', company: 'Duo' },
+  { id: 139, text: 'Wat maakt dat het tussen ons zo goed werkt, denk je?', category: 'Buiten jezelf', mood: 'Filosofisch', company: 'Duo' },
+  { id: 140, text: 'Wat zou je samen met mij nog willen durven of ontdekken?', category: 'Buiten jezelf', mood: 'Inspirerend', company: 'Duo' },
 ];

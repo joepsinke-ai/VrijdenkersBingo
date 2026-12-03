@@ -8,7 +8,8 @@ export type Mood =
   | 'Positief'
   | 'Creatief';
 
-export type Company = 'Hecht' | 'Vrienden' | 'Allen';
+/** 'Duo': vragen over de ander of over jullie samen, alleen voor "Met z'n tweeën". */
+export type Company = 'Hecht' | 'Vrienden' | 'Allen' | 'Duo';
 
 export type Category =
   | 'Weekend & Reflectie'
@@ -26,6 +27,8 @@ export interface Question {
   company: Company;
   /** Alleen tonen bij deze feestdag(en). Leeg = altijd bruikbaar. */
   holidays?: HolidayIntake[];
+  /** Gaat uit van een groep (meer dan twee mensen); niet tonen bij "Met z'n tweeën". */
+  groupOnly?: boolean;
 }
 
 export type CompanyIntake =
