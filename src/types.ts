@@ -24,8 +24,6 @@ export interface Question {
   category: Category;
   mood: Mood;
   company: Company;
-  /** Toont het label "Nieuw" in de app, tot de vraag is beoordeeld. */
-  isNew?: boolean;
   /** Alleen tonen bij deze feestdag(en). Leeg = altijd bruikbaar. */
   holidays?: HolidayIntake[];
 }
