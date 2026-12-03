@@ -92,7 +92,7 @@ const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard
 
         <div className="relative z-10 flex h-full flex-col">
           <div className="flex flex-1 items-center">
-            <p className="font-serif text-[30px] font-bold leading-[1.12] tracking-[-0.01em] sm:text-[34px]">
+            <p className="w-full text-center font-serif text-[30px] font-bold leading-[1.12] tracking-[-0.01em] sm:text-[34px]">
               {question.text}
             </p>
           </div>

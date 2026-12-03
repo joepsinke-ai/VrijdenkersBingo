@@ -53,7 +53,7 @@ export default function Landing({ onStart }: Props) {
                 className="-mx-2 w-36 shrink-0 sm:w-44"
               >
                 <div
-                  className={`flex h-44 flex-col items-start gap-3 rounded-tile p-4 text-left text-tile-ink shadow-tile sm:h-52 ${tileColor[q.category]} ${previewPose[i]}`}
+                  className={`flex h-44 flex-col items-center justify-center gap-3 rounded-tile p-4 text-center text-tile-ink shadow-tile sm:h-52 ${tileColor[q.category]} ${previewPose[i]}`}
                 >
                   <p className="line-clamp-5 font-serif text-[15px] font-bold leading-[1.15] sm:text-lg">{q.text}</p>
                 </div>
