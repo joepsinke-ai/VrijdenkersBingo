@@ -38,14 +38,14 @@ export default function CardStack({
   // advance after the card has actually left the screen.
   const commitSwipe = (direction: 'left' | 'right') => {
     swipeLockRef.current = false;
+    const swiped = queue[0];
+    if (!swiped) return;
     if (queue.length <= 1) setFocusOpen(false);
-    setQueue((q) => {
-      const [swiped, ...rest] = q;
-      if (!swiped) return q;
-      if (direction === 'right') like(swiped.id);
-      else dislike(swiped.id);
-      return rest;
-    });
+    // Eerst het duimpje opslaan, daarna de kaart van de stapel halen: twee aparte stappen,
+    // zodat React App niet bijwerkt terwijl CardStack nog bezig is.
+    if (direction === 'right') like(swiped.id);
+    else dislike(swiped.id);
+    setQueue((q) => (q[0]?.id === swiped.id ? q.slice(1) : q));
   };
 
   const handleButtonSwipe = (direction: 'left' | 'right') => {
