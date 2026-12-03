@@ -15,7 +15,8 @@ export type Category =
   | 'Jaaroverzicht & Feestdagen'
   | 'Nieuw Jaar & Toekomst'
   | 'Filosofie & Verdieping'
-  | 'Luchtig & Kroegpraat';
+  | 'Luchtig & Kroegpraat'
+  | 'Buiten jezelf';
 
 export interface Question {
   id: number;

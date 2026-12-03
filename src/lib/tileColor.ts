@@ -6,4 +6,5 @@ export const tileColor: Record<Category, string> = {
   'Nieuw Jaar & Toekomst': 'bg-tile-peach',
   'Filosofie & Verdieping': 'bg-tile-lilac',
   'Luchtig & Kroegpraat': 'bg-tile-sky',
+  'Buiten jezelf': 'bg-tile-butter',
 };
