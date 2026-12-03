@@ -31,7 +31,7 @@ export default function SavedQuestions({ savedIds, toggleSave, onFocusQuestion }
             key={q.id}
             className={`rounded-tile p-5 text-tile-ink ${tileColor[q.category]}`}
           >
-            <p className="font-serif text-[22px] font-bold leading-[1.15]">{q.text}</p>
+            <p className="text-center font-serif text-[22px] font-bold leading-[1.15]">{q.text}</p>
             <div className="-mb-2 -mr-2 mt-3 flex items-center justify-end gap-1">
               <button
                 type="button"
