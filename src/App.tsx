@@ -12,7 +12,7 @@ import { useLocalStorage } from './hooks/useLocalStorage';
 import type { IntakeContext, Question } from './types';
 
 function App() {
-  const [context, setContext] = useLocalStorage<IntakeContext | null>('vrijdenkers.context.v1', null);
+  const [context, setContext] = useLocalStorage<IntakeContext | null>('vrijdenkers.context.v4', null);
   const [started, setStarted] = useState(context !== null);
   const [tab, setTab] = useState<Tab>('deck');
   const [focusQuestion, setFocusQuestion] = useState<Question | null>(null);
