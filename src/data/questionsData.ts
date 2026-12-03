@@ -69,7 +69,7 @@ export const questionsData: Question[] = [
   { id: 59, text: 'Welke film of serie representeert volgens jou het beste hoe jouw leven er nu uitziet?', category: 'Luchtig & Kroegpraat', mood: 'Luchtig', company: 'Allen' },
   { id: 60, text: 'Als je één bekende persoon (dood of levend) mag uitnodigen aan deze tafel, wie wordt het?', category: 'Luchtig & Kroegpraat', mood: 'Filosofisch', company: 'Allen' },
   { id: 61, text: 'Wat is de meest vreemde gewoonte die jij hebt als je alleen thuis bent?', category: 'Luchtig & Kroegpraat', mood: 'Humor', company: 'Vrienden' },
-  { id: 62, text: 'Welke outfit of haarstijl uit je verleden zou je nu liever uit alle fotoalbums wissen?', category: 'Luchtig & Kroegpraat', mood: 'Humor', company: 'Allen' },
+  { id: 62, text: 'Welke outfit of haarstijl zou je het liefst uit alle fotoalbums wissen?', category: 'Luchtig & Kroegpraat', mood: 'Humor', company: 'Allen' },
   { id: 63, text: 'Als je morgen wakker wordt met één superkracht, maar hij is vrij nutteloos, wat is het?', category: 'Luchtig & Kroegpraat', mood: 'Creatief', company: 'Allen' },
   { id: 64, text: 'Wat is het leukste cadeau dat je ooit voor iemand anders hebt gekocht?', category: 'Luchtig & Kroegpraat', mood: 'Positief', company: 'Allen' },
   { id: 65, text: 'Wat zou de titel van jouw autobiografie worden als je hem vandaag zou schrijven?', category: 'Luchtig & Kroegpraat', mood: 'Creatief', company: 'Allen' },
