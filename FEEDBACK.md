@@ -1,6 +1,6 @@
 # Feedback & Verandervoorstellen — De Vrijdenkers
 
-Laatst bijgewerkt: 2026-12-03
+Laatst bijgewerkt: 2026-12-04
 
 Legenda: ✅ Gedaan (staat live) · 🔄 Deels gedaan / nog verfijnen · 📋 Open actiepunt · 💭 Open vraag / brainstorm
 
@@ -13,6 +13,12 @@ Legenda: ✅ Gedaan (staat live) · 🔄 Deels gedaan / nog verfijnen · 📋 Op
 - 📋 #mogen weg bovenin wat mij betreft of het — *(notitie was niet volledig, graag verduidelijken: gaat dit over de `#LUCHTIG` / `#ALLEN`-tags bovenaan de kaart?)*
 - 🔄 Als je op het duimpje klikt gaat de swipe naar links toe. Dat klopt niet. Er is nu ook geen directe knop die wijst op 'volgende vraag' hoe zouden we dat op kunnen lossen?
   - Dit werkt nog steeds niet zo lekker — swipe-richting is gefixt en er is een "Nieuwe vraag"-knop toegevoegd, maar de ervaring moet nog verder verfijnd worden.
+
+## Toegankelijkheid
+
+- 📋 In- en uitzoomknoppen, zodat je de tekst op de kaartjes groter of kleiner kunt maken zonder de zoom van je browser of telefoon.
+- 📋 Goed werken met een schermlezer (VoiceOver, TalkBack): elke knop en keuze krijgt een duidelijke naam, en een nieuwe vraag wordt voorgelezen.
+- 📋 Hoog-contrastmodus: zwart-wit zonder pasteltinten, met dikkere randen. Liefst ook automatisch aan als het apparaat om meer contrast vraagt.
 
 ## Gezelschap, Locatie & Stemming
 
