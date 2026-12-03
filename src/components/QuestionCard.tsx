@@ -1,6 +1,6 @@
 import { forwardRef, useImperativeHandle } from 'react';
 import { animate, motion, useMotionValue, useTransform, type PanInfo } from 'framer-motion';
-import { Bookmark, ThumbsDown, ThumbsUp } from 'lucide-react';
+import { ArrowRight, Bookmark, Maximize2, ThumbsDown, ThumbsUp } from 'lucide-react';
 import { tileColor } from '../lib/tileColor';
 import type { Question } from '../types';
 
@@ -10,7 +10,10 @@ interface Props {
   saved: boolean;
   stackDepth: number;
   onSwipe: (direction: 'left' | 'right') => void;
+  onChoose: (direction: 'left' | 'right') => void;
+  onSkip: () => void;
   onToggleSave: () => void;
+  onFocus: () => void;
 }
 
 export interface QuestionCardHandle {
@@ -21,7 +24,7 @@ const SWIPE_THRESHOLD = 110;
 const FLY_OUT_DISTANCE = 600;
 
 const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard(
-  { question, isTop, saved, stackDepth, onSwipe, onToggleSave },
+  { question, isTop, saved, stackDepth, onSwipe, onChoose, onSkip, onToggleSave, onFocus },
   ref,
 ) {
   const x = useMotionValue(0);
@@ -67,6 +70,7 @@ const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard
     >
       <div
         aria-hidden={!isTop}
+        inert={!isTop}
         className={`relative flex h-full w-full flex-col overflow-hidden rounded-tile border border-tile-ink/15 p-7 text-tile-ink shadow-tile ${tileColor[question.category]} ${
           isTop ? '' : 'pointer-events-none'
         }`}
@@ -91,23 +95,65 @@ const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard
         )}
 
         <div className="relative z-10 flex h-full flex-col">
+          <div className="-mx-2 -mt-2 flex min-h-11 items-start justify-between">
+            <button
+              type="button"
+              onClick={onToggleSave}
+              aria-label="Vraag opslaan"
+              className="rounded-full p-2.5 transition-colors hover:bg-tile-ink/10"
+            >
+              <Bookmark size={20} strokeWidth={2.2} fill={saved ? 'currentColor' : 'none'} />
+            </button>
+            <button
+              type="button"
+              onClick={onFocus}
+              aria-label="Stel deze vraag"
+              className="rounded-full p-2.5 transition-colors hover:bg-tile-ink/10"
+            >
+              <Maximize2 size={20} strokeWidth={2.2} />
+            </button>
+          </div>
+
           <div className="flex flex-1 items-center">
             <p className="w-full text-center font-serif text-[30px] font-bold leading-[1.12] tracking-[-0.01em] sm:text-[34px]">
               {question.text}
             </p>
           </div>
 
-          <div className="-mb-2 -mr-2 mt-6 flex items-center justify-end">
-            {isTop && (
+          <div className="mt-4 flex min-h-[5.5rem] items-start justify-center gap-6">
+            <div className="flex flex-col items-center gap-1.5">
               <button
                 type="button"
-                onClick={onToggleSave}
-                aria-label="Vraag opslaan"
-                className="rounded-full p-2.5 transition-colors hover:bg-tile-ink/10"
+                aria-label="Niet mijn ding"
+                onClick={() => onChoose('left')}
+                className="flex h-14 w-14 items-center justify-center rounded-full border border-tile-ink/40 transition-[transform,background-color] hover:bg-tile-ink/10 active:scale-95"
               >
-                <Bookmark size={20} strokeWidth={2.2} fill={saved ? 'currentColor' : 'none'} />
+                <ThumbsDown size={22} strokeWidth={2.2} />
               </button>
-            )}
+              <span className="text-xs font-medium">Niet mijn ding</span>
+            </div>
+            <div className="flex flex-col items-center gap-1.5 pt-1.5">
+              <button
+                type="button"
+                aria-label="Nieuwe vraag"
+                onClick={onSkip}
+                className="flex h-11 w-11 items-center justify-center rounded-full transition-[transform,background-color] hover:bg-tile-ink/10 active:scale-95"
+              >
+                <ArrowRight size={20} strokeWidth={2.2} />
+              </button>
+              <span className="text-xs font-medium">Nieuwe vraag</span>
+            </div>
+            <div className="flex flex-col items-center gap-1.5">
+              <button
+                type="button"
+                aria-label="Wel mijn ding"
+                onClick={() => onChoose('right')}
+                className="flex h-14 w-14 items-center justify-center rounded-full border border-tile-ink/40 transition-[transform,background-color] hover:bg-tile-ink/10 active:scale-95"
+              >
+                <ThumbsUp size={22} strokeWidth={2.2} />
+              </button>
+              <span className="text-xs font-medium">Wel mijn ding</span>
+            </div>
           </div>
         </div>
       </div>
