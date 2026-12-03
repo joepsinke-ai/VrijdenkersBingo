@@ -8,8 +8,11 @@ export type Mood =
   | 'Positief'
   | 'Creatief';
 
-/** 'Duo': vragen over de ander of over jullie samen, alleen voor "Met z'n tweeën". */
-export type Company = 'Hecht' | 'Vrienden' | 'Allen' | 'Duo';
+/**
+ * 'Duo': vragen over de ander of over jullie samen, alleen voor "Met z'n tweeën".
+ * 'Solo': vragen voor als je alleen bent, alleen voor "Alleen".
+ */
+export type Company = 'Hecht' | 'Vrienden' | 'Allen' | 'Duo' | 'Solo';
 
 export type Category =
   | 'Weekend & Reflectie'
@@ -36,7 +39,8 @@ export type CompanyIntake =
   | 'Nieuwe kennissen'
   | 'Familie'
   | "Met z'n tweeën"
-  | "Collega's";
+  | "Collega's"
+  | 'Alleen';
 
 export type MoodIntake = 'Luchtig' | 'Verdiepend';
 
