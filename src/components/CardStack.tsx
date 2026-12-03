@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { buildStack } from '../lib/matching';
 import FocusMode from './FocusMode';
@@ -26,7 +26,8 @@ export default function CardStack({
   isSaved,
 }: Props) {
   const [queue, setQueue] = useState<Question[]>(() => buildStack(context, interactions));
-  const topCardRef = useRef<QuestionCardHandle>(null);
+  // Per vraag-id, zodat een verdwijnende kaart de koppeling van de nieuwe bovenste kaart niet wist.
+  const cardHandles = useRef(new Map<number, QuestionCardHandle>());
   const swipeLockRef = useRef(false);
   const [focusOpen, setFocusOpen] = useState(false);
 
@@ -49,8 +50,10 @@ export default function CardStack({
 
   const handleButtonSwipe = (direction: 'left' | 'right') => {
     if (!top || swipeLockRef.current) return;
+    const handle = cardHandles.current.get(top.id);
+    if (!handle) return;
     swipeLockRef.current = true;
-    topCardRef.current?.flyOut(direction);
+    handle.flyOut(direction);
   };
 
   const handleSkip = () => {
@@ -59,6 +62,22 @@ export default function CardStack({
   };
 
   const handleReshuffle = () => setQueue(buildStack(context, interactions));
+
+  // Toetsenbord op de laptop: pijltjes links/rechts swipen de bovenste kaart.
+  // In de grote weergave regelt FocusMode de toetsen zelf.
+  useEffect(() => {
+    if (focusOpen) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.repeat) return;
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
+      e.preventDefault();
+      handleButtonSwipe(e.key === 'ArrowRight' ? 'right' : 'left');
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  });
 
   const visible = queue.slice(0, 3);
 
@@ -71,7 +90,10 @@ export default function CardStack({
               .map((q, i) => (
                 <QuestionCard
                   key={q.id}
-                  ref={i === 0 ? topCardRef : undefined}
+                  ref={(handle) => {
+                    if (handle) cardHandles.current.set(q.id, handle);
+                    else cardHandles.current.delete(q.id);
+                  }}
                   question={q}
                   isTop={i === 0}
                   stackDepth={i}
@@ -110,6 +132,7 @@ export default function CardStack({
         {focusOpen && top && (
           <FocusMode
             question={top}
+            upcoming={queue.slice(1, 3)}
             saved={isSaved(top.id)}
             onClose={() => setFocusOpen(false)}
             onToggleSave={() => toggleSave(top.id)}
