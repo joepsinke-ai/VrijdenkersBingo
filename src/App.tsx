@@ -45,7 +45,6 @@ function App() {
           dislike={dislike}
           toggleSave={toggleSave}
           isSaved={isSaved}
-          onFocusQuestion={setFocusQuestion}
         />
       </div>
       <div className={`flex flex-1 flex-col px-5 ${tab === 'saved' ? '' : 'hidden'}`}>
