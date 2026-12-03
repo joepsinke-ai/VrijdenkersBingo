@@ -1,30 +1,9 @@
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { ChevronRight } from 'lucide-react';
-import type {
-  CompanyIntake,
-  HolidayIntake,
-  IntakeContext,
-  LocationIntake,
-  MomentIntake,
-  MoodIntake,
-} from '../types';
+import type { IntakeContext, MoodIntake } from '../types';
 import FloatingBar from './FloatingBar';
 import Wordmark from './Wordmark';
-
-const companyOptions: CompanyIntake[] = [
-  'Hechte vrienden',
-  'Nieuwe kennissen',
-  'Familie',
-  "Met z'n tweeën",
-  "Collega's",
-];
-
-const locationOptions: LocationIntake[] = [
-  'In de kroeg / Op het terras',
-  'Thuis op de bank / Diner',
-  'Onderweg / Kampvuur',
-];
 
 const moodOptions: MoodIntake[] = [
   'Verdiepend & Eerlijk',
@@ -34,86 +13,14 @@ const moodOptions: MoodIntake[] = [
   'Inspirerend & Positief',
 ];
 
-const momentOptions: MomentIntake[] = ['Geen speciale aanleiding', 'Feestdag', 'Afscheid', 'Vakantie'];
-
-const holidayOptions: HolidayIntake[] = [
-  'Kerst',
-  'Oud & Nieuw',
-  'Pasen',
-  'Suikerfeest',
-  'Offerfeest',
-  'Sinterklaas',
-  'Koningsdag',
-  'Diwali',
-  'Chinees Nieuwjaar',
-  'Verjaardag',
-  'Jubileum',
-  'Anders',
-];
-
 interface Props {
   initial?: Partial<IntakeContext>;
   onComplete: (context: IntakeContext) => void;
   onHome: () => void;
 }
 
-function OptionGroup<T extends string>({
-  label,
-  step,
-  options,
-  value,
-  onChange,
-  nested,
-}: {
-  label: string;
-  step?: string;
-  options: T[];
-  value: T | undefined;
-  onChange: (v: T) => void;
-  nested?: boolean;
-}) {
-  return (
-    <div className={nested ? 'rounded-tile bg-band p-5' : undefined}>
-      <p className="mb-3 flex items-baseline gap-3 font-serif text-[22px] font-bold leading-none">
-        {step && <span className="text-accent">{step}</span>}
-        {label}
-      </p>
-      <div className="flex flex-wrap gap-2">
-        {options.map((option) => {
-          const selected = option === value;
-          return (
-            <button
-              key={option}
-              type="button"
-              onClick={() => onChange(option)}
-              aria-pressed={selected}
-              className={`rounded-full border px-4 py-2.5 text-left text-sm font-semibold transition-colors duration-150 active:scale-[0.97] ${
-                selected ? 'border-ink bg-ink text-paper' : 'border-ink/30 bg-surface hover:border-ink'
-              }`}
-            >
-              {option}
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
 export default function ContextIntake({ initial, onComplete, onHome }: Props) {
-  const [company, setCompany] = useState<CompanyIntake | undefined>(initial?.company);
-  const [location, setLocation] = useState<LocationIntake | undefined>(initial?.location);
   const [mood, setMood] = useState<MoodIntake | undefined>(initial?.mood);
-  const [moment, setMoment] = useState<MomentIntake | undefined>(initial?.moment);
-  const [holiday, setHoliday] = useState<HolidayIntake | undefined>(initial?.holiday);
-
-  const needsHoliday = moment === 'Feestdag';
-  const canSubmit = Boolean(company && location && mood && moment && (!needsHoliday || holiday));
-
-  const handleMomentChange = (v: MomentIntake) => {
-    setMoment(v);
-    if (v !== 'Feestdag') setHoliday(undefined);
-  };
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-lg flex-col px-6 pb-32 pt-6">
@@ -126,70 +33,38 @@ export default function ContextIntake({ initial, onComplete, onHome }: Props) {
         <button type="button" onClick={onHome} aria-label="Terug naar home" className="rounded-full">
           <Wordmark />
         </button>
-        <h1 className="mt-8 font-serif text-4xl font-bold leading-[1.06] tracking-[-0.01em]">Even afstemmen</h1>
-        <p className="mt-3 font-serif text-[17px] leading-[1.6] text-ink-soft">
-          Vier korte keuzes, zodat de vragen aansluiten bij het gezelschap, de plek, jouw stemming en
-          het moment.
-        </p>
+        <h1 id="zin-in" className="mt-8 font-serif text-4xl font-bold leading-[1.06] tracking-[-0.01em]">
+          Waar heb je zin in?
+        </h1>
       </motion.div>
 
-      <div className="flex flex-1 flex-col gap-9">
-        <OptionGroup
-          step="1"
-          label="Gezelschap"
-          options={companyOptions}
-          value={company}
-          onChange={setCompany}
-        />
-        <OptionGroup
-          step="2"
-          label="Locatie"
-          options={locationOptions}
-          value={location}
-          onChange={setLocation}
-        />
-        <OptionGroup step="3" label="Stemming" options={moodOptions} value={mood} onChange={setMood} />
-        <div className="flex flex-col gap-4">
-          <OptionGroup step="4" label="Moment" options={momentOptions} value={moment} onChange={handleMomentChange} />
-          <AnimatePresence>
-            {needsHoliday && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.25, ease: 'easeOut' }}
-                className="overflow-hidden"
-              >
-                <OptionGroup
-                  label="Welke feestdag?"
-                  options={holidayOptions}
-                  value={holiday}
-                  onChange={setHoliday}
-                  nested
-                />
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
+      <div role="group" aria-labelledby="zin-in" className="flex flex-wrap gap-2">
+        {moodOptions.map((option) => {
+          const selected = option === mood;
+          return (
+            <button
+              key={option}
+              type="button"
+              onClick={() => setMood(option)}
+              aria-pressed={selected}
+              className={`rounded-full border px-4 py-2.5 text-left text-sm font-semibold transition-colors duration-150 active:scale-[0.97] ${
+                selected ? 'border-ink bg-ink text-paper' : 'border-ink/30 bg-surface hover:border-ink'
+              }`}
+            >
+              {option}
+            </button>
+          );
+        })}
       </div>
 
       <FloatingBar>
         <motion.button
           type="button"
-          disabled={!canSubmit}
-          onClick={() =>
-            canSubmit &&
-            onComplete({
-              company: company!,
-              location: location!,
-              mood: mood!,
-              moment: moment!,
-              holiday: needsHoliday ? holiday : undefined,
-            })
-          }
-          whileTap={canSubmit ? { scale: 0.98 } : undefined}
+          disabled={!mood}
+          onClick={() => mood && onComplete({ mood })}
+          whileTap={mood ? { scale: 0.98 } : undefined}
           className={`flex flex-1 items-center justify-center gap-1.5 rounded-full px-6 py-3.5 text-base font-semibold transition-colors duration-200 ${
-            canSubmit ? 'bg-accent text-on-accent hover:bg-accent-deep' : 'cursor-not-allowed bg-ink/10 text-ink-soft'
+            mood ? 'bg-accent text-on-accent hover:bg-accent-deep' : 'cursor-not-allowed bg-ink/10 text-ink-soft'
           }`}
         >
           Genereer vragen

@@ -94,7 +94,6 @@ const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard
         <div className="relative z-10 flex h-full flex-col">
           <div className="mb-6 flex flex-wrap items-center gap-2">
             <Tag mood={question.mood}>{question.mood}</Tag>
-            <Tag>{question.company === 'Hecht' ? 'Hechte vrienden' : question.company}</Tag>
           </div>
 
           <div className="flex flex-1 items-center">
