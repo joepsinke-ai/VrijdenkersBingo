@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { motion } from 'framer-motion';
-import { Briefcase, Check, ChevronLeft, ChevronRight, Hand, Heart, House, Sun, Users, Waves, type LucideIcon } from 'lucide-react';
+import { Briefcase, Check, ChevronLeft, ChevronRight, Hand, Heart, House, Sun, User, Users, Waves, type LucideIcon } from 'lucide-react';
 import type { CompanyIntake, IntakeContext, MoodIntake } from '../types';
 import FloatingBar from './FloatingBar';
 import Wordmark from './Wordmark';
@@ -20,6 +20,7 @@ const companyOptions: Option<CompanyIntake>[] = [
   { value: 'Familie', icon: House, selected: 'bg-tile-mint', idle: 'bg-tile-mint/40 dark:bg-tile-mint/20' },
   { value: "Met z'n tweeën", icon: Users, selected: 'bg-tile-lavender', idle: 'bg-tile-lavender/40 dark:bg-tile-lavender/20' },
   { value: "Collega's", icon: Briefcase, selected: 'bg-tile-sky', idle: 'bg-tile-sky/40 dark:bg-tile-sky/20' },
+  { value: 'Alleen', icon: User, selected: 'bg-tile-lilac', idle: 'bg-tile-lilac/40 dark:bg-tile-lilac/20' },
 ];
 
 const moodOptions: Option<MoodIntake>[] = [
