@@ -120,40 +120,31 @@ const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard
             </p>
           </div>
 
-          <div className="mt-4 flex min-h-[5.5rem] items-start justify-center gap-6">
-            <div className="flex flex-col items-center gap-1.5">
-              <button
-                type="button"
-                aria-label="Niet mijn ding"
-                onClick={() => onChoose('left')}
-                className="flex h-14 w-14 items-center justify-center rounded-full border border-tile-ink/40 transition-[transform,background-color] hover:bg-tile-ink/10 active:scale-95"
-              >
-                <ThumbsDown size={22} strokeWidth={2.2} />
-              </button>
-              <span className="text-xs font-medium">Niet mijn ding</span>
-            </div>
-            <div className="flex flex-col items-center gap-1.5 pt-1.5">
-              <button
-                type="button"
-                aria-label="Nieuwe vraag"
-                onClick={onSkip}
-                className="flex h-11 w-11 items-center justify-center rounded-full transition-[transform,background-color] hover:bg-tile-ink/10 active:scale-95"
-              >
-                <ArrowRight size={20} strokeWidth={2.2} />
-              </button>
-              <span className="text-xs font-medium">Nieuwe vraag</span>
-            </div>
-            <div className="flex flex-col items-center gap-1.5">
-              <button
-                type="button"
-                aria-label="Wel mijn ding"
-                onClick={() => onChoose('right')}
-                className="flex h-14 w-14 items-center justify-center rounded-full border border-tile-ink/40 transition-[transform,background-color] hover:bg-tile-ink/10 active:scale-95"
-              >
-                <ThumbsUp size={22} strokeWidth={2.2} />
-              </button>
-              <span className="text-xs font-medium">Wel mijn ding</span>
-            </div>
+          <div className="mt-4 flex items-center justify-center gap-6">
+            <button
+              type="button"
+              aria-label="Niet mijn ding"
+              onClick={() => onChoose('left')}
+              className="flex h-14 w-14 items-center justify-center rounded-full border border-tile-ink/40 transition-[transform,background-color] hover:bg-tile-ink/10 active:scale-95"
+            >
+              <ThumbsDown size={22} strokeWidth={2.2} />
+            </button>
+            <button
+              type="button"
+              aria-label="Nieuwe vraag"
+              onClick={onSkip}
+              className="flex h-11 w-11 items-center justify-center rounded-full transition-[transform,background-color] hover:bg-tile-ink/10 active:scale-95"
+            >
+              <ArrowRight size={20} strokeWidth={2.2} />
+            </button>
+            <button
+              type="button"
+              aria-label="Wel mijn ding"
+              onClick={() => onChoose('right')}
+              className="flex h-14 w-14 items-center justify-center rounded-full border border-tile-ink/40 transition-[transform,background-color] hover:bg-tile-ink/10 active:scale-95"
+            >
+              <ThumbsUp size={22} strokeWidth={2.2} />
+            </button>
           </div>
         </div>
       </div>
