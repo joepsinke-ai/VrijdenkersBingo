@@ -1,4 +1,4 @@
-import { SlidersHorizontal } from 'lucide-react';
+import { ChevronLeft } from 'lucide-react';
 import type { IntakeContext } from '../types';
 import Tag from './Tag';
 
@@ -10,7 +10,16 @@ interface Props {
 export default function TopBar({ context, onChangeContext }: Props) {
   return (
     <div className="mx-auto flex w-full max-w-md items-center justify-between gap-3 pb-5 pt-4">
-      <div className="flex flex-wrap items-center gap-1.5">
+      <button
+        type="button"
+        onClick={onChangeContext}
+        aria-label="Terug naar afstemmen"
+        className="-ml-1 flex shrink-0 items-center gap-0.5 rounded-full border border-ink/30 py-1.5 pl-1.5 pr-3 text-xs font-semibold transition-colors hover:border-ink"
+      >
+        <ChevronLeft size={16} strokeWidth={2.3} />
+        Opnieuw afstemmen
+      </button>
+      <div className="flex flex-wrap items-center justify-end gap-1.5">
         <Tag>{context.company}</Tag>
         {context.moods.map((mood) => (
           <Tag key={mood} mood={mood}>
@@ -18,15 +27,6 @@ export default function TopBar({ context, onChangeContext }: Props) {
           </Tag>
         ))}
       </div>
-      <button
-        type="button"
-        onClick={onChangeContext}
-        aria-label="Nieuwe context instellen"
-        className="flex shrink-0 items-center gap-1.5 rounded-full border border-ink/30 px-3 py-1.5 text-xs font-semibold transition-colors hover:border-ink"
-      >
-        <SlidersHorizontal size={13} strokeWidth={2.3} />
-        Opnieuw afstemmen
-      </button>
     </div>
   );
 }
