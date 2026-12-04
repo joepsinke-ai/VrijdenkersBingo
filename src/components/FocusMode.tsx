@@ -1,5 +1,5 @@
-import { useRef } from 'react';
-import { animate, motion, useMotionValue, useTransform, type PanInfo } from 'framer-motion';
+import { useEffect, useImperativeHandle, useRef, type Ref } from 'react';
+import { AnimatePresence, animate, motion, useMotionValue, useTransform, type PanInfo } from 'framer-motion';
 import { Bookmark, ThumbsDown, ThumbsUp, X } from 'lucide-react';
 import { tileColor } from '../lib/tileColor';
 import type { Question } from '../types';
@@ -7,6 +7,8 @@ import Wordmark from './Wordmark';
 
 interface Props {
   question: Question;
+  /** De volgende vragen, die als kaarten achter de bovenste liggen. */
+  upcoming?: Question[];
   saved: boolean;
   onClose: () => void;
   onToggleSave: () => void;
@@ -16,105 +18,160 @@ interface Props {
 
 const SWIPE_THRESHOLD = 110;
 
-/** Sleepbare vraagtekst met stempels. Wordt per vraag opnieuw gemount, zodat `x` altijd bij 0 begint. */
-function SwipeLayer({
-  text,
+interface FocusCardHandle {
+  flyOut: (direction: 'left' | 'right') => void;
+}
+
+/** Eén kaart in de stapel. Alleen de bovenste (depth 0) is sleepbaar en toont stempels. */
+function FocusCard({
+  question,
+  depth,
   onSwipe,
+  ref,
 }: {
-  text: string;
+  question: Question;
+  depth: number;
   onSwipe?: (direction: 'left' | 'right') => void;
+  ref?: Ref<FocusCardHandle>;
 }) {
+  const isTop = depth === 0;
   const x = useMotionValue(0);
-  const rotate = useTransform(x, [-220, 0, 220], [-6, 0, 6]);
+  const rotate = useTransform(x, [-220, 0, 220], [-10, 0, 10]);
   const likeOpacity = useTransform(x, [16, 110], [0, 1]);
   const likeScale = useTransform(x, [16, 110], [0.75, 1]);
   const dislikeOpacity = useTransform(x, [-110, -16], [1, 0]);
   const dislikeScale = useTransform(x, [-110, -16], [1, 0.75]);
   const busy = useRef(false);
+  const canSwipe = isTop && !!onSwipe;
 
   const flyOut = (direction: 'left' | 'right') => {
     if (!onSwipe || busy.current) return;
     busy.current = true;
     const target = (direction === 'right' ? 1 : -1) * (window.innerWidth + 200);
-    animate(x, target, { type: 'spring', stiffness: 260, damping: 26 }).then(() => onSwipe(direction));
+    // Korte, versnellende beweging: de volgende kaart staat er meteen, zonder lange uitloop.
+    animate(x, target, { duration: 0.28, ease: [0.4, 0, 1, 1] }).then(() => onSwipe(direction));
   };
+
+  useImperativeHandle(ref, () => ({ flyOut }));
 
   const handleDragEnd = (_: unknown, info: PanInfo) => {
     if (info.offset.x > SWIPE_THRESHOLD) flyOut('right');
     else if (info.offset.x < -SWIPE_THRESHOLD) flyOut('left');
   };
 
-  return (
-    <>
-      {onSwipe && (
-        <>
-          <motion.div
-            style={{ opacity: likeOpacity, scale: likeScale }}
-            className="pointer-events-none absolute left-1/2 top-24 z-20 flex -translate-x-1/2 rotate-[-5deg] items-center gap-2 whitespace-nowrap rounded-full bg-tile-ink px-5 py-2.5 text-on-accent"
-          >
-            <ThumbsUp size={20} strokeWidth={2.5} />
-            <span className="text-base font-bold">Wel mijn ding</span>
-          </motion.div>
-          <motion.div
-            style={{ opacity: dislikeOpacity, scale: dislikeScale }}
-            className="pointer-events-none absolute left-1/2 top-24 z-20 flex -translate-x-1/2 rotate-[5deg] items-center gap-2 whitespace-nowrap rounded-full bg-tile-ink px-5 py-2.5 text-on-accent"
-          >
-            <ThumbsDown size={20} strokeWidth={2.5} />
-            <span className="text-base font-bold">Niet mijn ding</span>
-          </motion.div>
-        </>
-      )}
+  const scale = 1 - Math.min(depth, 2) * 0.03;
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.25, ease: 'easeOut' }}
-        style={{ x, rotate }}
-        drag={onSwipe ? 'x' : false}
-        dragConstraints={{ left: 0, right: 0 }}
-        dragElastic={0.7}
-        onDragEnd={onSwipe ? handleDragEnd : undefined}
-        className="flex flex-1 items-center justify-center"
+  return (
+    <motion.div
+      className="absolute inset-0"
+      style={{ x: isTop ? x : 0, rotate: isTop ? rotate : 0, zIndex: 10 - depth }}
+      initial={{ scale: scale - 0.02, y: 6, opacity: 0 }}
+      animate={{ scale, y: 0, opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ type: 'spring', stiffness: 300, damping: 28 }}
+      drag={canSwipe ? 'x' : false}
+      dragConstraints={{ left: 0, right: 0 }}
+      dragElastic={0.7}
+      onDragEnd={canSwipe ? handleDragEnd : undefined}
+    >
+      <div
+        aria-hidden={!isTop}
+        className={`relative flex h-full w-full items-center justify-center overflow-hidden rounded-tile border border-tile-ink/15 p-8 text-tile-ink shadow-tile ${tileColor[question.category]}`}
       >
-        <p className="max-w-3xl select-none text-center font-serif text-[9.5vw] font-bold leading-[1.08] tracking-[-0.01em] sm:text-6xl">
-          {text}
+        {canSwipe && (
+          <>
+            <motion.div
+              style={{ opacity: likeOpacity, scale: likeScale }}
+              className="pointer-events-none absolute left-1/2 top-24 z-20 flex -translate-x-1/2 rotate-[-5deg] items-center gap-2 whitespace-nowrap rounded-full bg-tile-ink px-5 py-2.5 text-on-accent"
+            >
+              <ThumbsUp size={20} strokeWidth={2.5} />
+              <span className="text-base font-bold">Wel mijn ding</span>
+            </motion.div>
+            <motion.div
+              style={{ opacity: dislikeOpacity, scale: dislikeScale }}
+              className="pointer-events-none absolute left-1/2 top-24 z-20 flex -translate-x-1/2 rotate-[5deg] items-center gap-2 whitespace-nowrap rounded-full bg-tile-ink px-5 py-2.5 text-on-accent"
+            >
+              <ThumbsDown size={20} strokeWidth={2.5} />
+              <span className="text-base font-bold">Niet mijn ding</span>
+            </motion.div>
+          </>
+        )}
+        <p className="max-w-3xl select-none text-center font-serif text-[8.5vw] font-bold leading-[1.08] tracking-[-0.01em] sm:text-6xl">
+          {question.text}
         </p>
-      </motion.div>
-    </>
+      </div>
+    </motion.div>
   );
 }
 
-export default function FocusMode({ question, saved, onClose, onToggleSave, onSwipe }: Props) {
+export default function FocusMode({ question, upcoming = [], saved, onClose, onToggleSave, onSwipe }: Props) {
+  const stack = [question, ...upcoming.slice(0, 2)];
+  // Per vraag-id, zodat een wegvliegende kaart de koppeling van de nieuwe bovenste kaart niet wist.
+  const cardHandles = useRef(new Map<number, FocusCardHandle>());
+
+  // Toetsenbord op de laptop: pijltjes links/rechts swipen de kaart, Escape sluit de grote weergave.
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+      } else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !e.repeat) {
+        e.preventDefault();
+        cardHandles.current.get(question.id)?.flyOut(e.key === 'ArrowRight' ? 'right' : 'left');
+      }
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [onClose, question.id]);
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className={`fixed inset-0 z-50 flex flex-col overflow-hidden px-7 py-6 text-tile-ink transition-colors duration-300 ${tileColor[question.category]}`}
+      className="fixed inset-0 z-50 overflow-hidden bg-paper p-3 sm:p-4"
     >
-      <div className="flex items-center justify-between">
-        <Wordmark className="text-tile-ink/70" />
-        <div className="flex items-center gap-1">
-          <button
-            type="button"
-            onClick={onToggleSave}
-            aria-label="Vraag opslaan"
-            className="rounded-full p-2.5 transition-colors hover:bg-tile-ink/10"
-          >
-            <Bookmark size={20} strokeWidth={2.2} fill={saved ? 'currentColor' : 'none'} />
-          </button>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Focusmodus sluiten"
-            className="rounded-full p-2.5 transition-colors hover:bg-tile-ink/10"
-          >
-            <X size={22} strokeWidth={2.2} />
-          </button>
+      <div className="relative h-full w-full">
+        <AnimatePresence mode="popLayout">
+          {stack
+            .map((q, i) => (
+              <FocusCard
+                key={q.id}
+                ref={(handle) => {
+                  if (handle) cardHandles.current.set(q.id, handle);
+                  else cardHandles.current.delete(q.id);
+                }}
+                question={q}
+                depth={i}
+                onSwipe={onSwipe}
+              />
+            ))
+            .reverse()}
+        </AnimatePresence>
+
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-center justify-between px-6 pt-5 text-tile-ink">
+          <Wordmark className="text-tile-ink/70" />
+          <div className="pointer-events-auto flex items-center gap-1">
+            <button
+              type="button"
+              onClick={onToggleSave}
+              aria-label="Vraag opslaan"
+              className="rounded-full p-2.5 transition-colors hover:bg-tile-ink/10"
+            >
+              <Bookmark size={20} strokeWidth={2.2} fill={saved ? 'currentColor' : 'none'} />
+            </button>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Focusmodus sluiten"
+              className="rounded-full p-2.5 transition-colors hover:bg-tile-ink/10"
+            >
+              <X size={22} strokeWidth={2.2} />
+            </button>
+          </div>
         </div>
       </div>
-
-      <SwipeLayer key={question.id} text={question.text} onSwipe={onSwipe} />
     </motion.div>
   );
 }
