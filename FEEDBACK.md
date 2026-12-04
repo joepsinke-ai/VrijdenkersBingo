@@ -21,7 +21,7 @@ Legenda: ✅ Gedaan (staat live) · 🔄 Deels gedaan / nog verfijnen · 📋 Op
   - 💭 Een feestdag alleen kunnen kiezen in de periode eromheen (bijv. Kerst alleen in december), zodat de lijst korter en relevanter is.
 - 📋 Locatie tags kloppen nog niet (onderweg / kampvuur) = Vakantie / onderweg? *(let op: mogelijke overlap met de nieuwe "Vakantie"-optie bij Moment — even samen bekijken)*
 - 💭 4 stemmingen maken? *(nu 5: Verdiepend & Eerlijk, Luchtig & Humoristisch, Filosofisch & Prikkelend, Creatief & Spel, Inspirerend & Positief)*
-- 📋 Optie om 'alleen' aan te klikken bij gezelschap. Om de verdieping met jezelf op te zoeken a.d.h.v. mooie vragen.
+- ✅ Optie om 'alleen' aan te klikken bij gezelschap. Om de verdieping met jezelf op te zoeken a.d.h.v. mooie vragen. — Gezelschap "Alleen" met 20 eigen vragen (8 luchtig, 12 verdiepend).
 
 ## Categorieën & Content
 

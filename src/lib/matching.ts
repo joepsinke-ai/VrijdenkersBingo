@@ -7,6 +7,8 @@ const companyMap: Record<CompanyIntake, Company[]> = {
   Familie: ['Vrienden', 'Allen'],
   'Nieuwe kennissen': ['Allen'],
   "Collega's": ['Vrienden', 'Allen'],
+  // Alleen: uitsluitend de solovragen.
+  Alleen: ['Solo'],
 };
 
 const moodMap: Record<MoodIntake, Mood[]> = {
@@ -35,7 +37,8 @@ function scoreAndSort(pool: Question[], interactions: InteractionStore, duo: boo
  * soort gesprek passen komen eerst (bij beide gekozen: alles door elkaar), de
  * rest volgt zodat de stapel nooit leeg raakt. Eerdere waardering weegt mee.
  * Met z'n tweeën krijgen de vragen over de ander of jullie samen voorrang, en
- * vallen vragen die een groep veronderstellen weg.
+ * vallen vragen die een groep veronderstellen weg. Alleen toont uitsluitend
+ * de solovragen.
  */
 export function buildStack(context: IntakeContext, interactions: InteractionStore): Question[] {
   const allowedCompany = new Set(companyMap[context.company]);
