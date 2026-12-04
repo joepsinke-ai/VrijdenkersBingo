@@ -90,6 +90,12 @@ export default function Landing({ onStart }: Props) {
             brengt het je mooie gesprekken.
           </p>
         </section>
+
+        <p className="mt-12 text-center font-serif text-[34px] font-extrabold leading-[1.1] tracking-[-0.02em] sm:text-4xl">
+          blijf vrij.
+          <br />
+          <span className="text-accent">blijf denken.</span>
+        </p>
       </main>
 
       <FloatingBar>
