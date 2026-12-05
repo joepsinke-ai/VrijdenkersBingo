@@ -14,6 +14,8 @@ import type { IntakeContext, Question } from './types';
 function App() {
   const [context, setContext] = useLocalStorage<IntakeContext | null>('vrijdenkers.context.v4', null);
   const [started, setStarted] = useState(context !== null);
+  // Keuzes van de vorige keer, zodat 'Opnieuw afstemmen' je niet alles opnieuw laat kiezen.
+  const [lastContext, setLastContext] = useState<IntakeContext | null>(null);
   const [tab, setTab] = useState<Tab>('deck');
   const [focusQuestion, setFocusQuestion] = useState<Question | null>(null);
   const { store, like, dislike, toggleSave, isSaved, savedIds } = useInteractions();
@@ -29,7 +31,7 @@ function App() {
   if (!context) {
     return (
       <div className="min-h-dvh bg-paper">
-        <ContextIntake onComplete={setContext} onHome={() => setStarted(false)} />
+        <ContextIntake initial={lastContext ?? undefined} onComplete={setContext} onHome={() => setStarted(false)} />
       </div>
     );
   }
@@ -37,7 +39,10 @@ function App() {
   return (
     <div className="flex min-h-dvh flex-col bg-paper">
       <div className={`flex flex-1 flex-col px-5 ${tab === 'deck' ? '' : 'hidden'}`}>
-        <TopBar context={context} onChangeContext={() => setContext(null)} />
+        <TopBar context={context} onChangeContext={() => {
+            setLastContext(context);
+            setContext(null);
+          }} />
         <CardStack
           context={context}
           interactions={store}
