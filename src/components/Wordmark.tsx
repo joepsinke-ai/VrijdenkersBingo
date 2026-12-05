@@ -22,7 +22,7 @@ export default function Wordmark({ className = 'text-ink' }: { className?: strin
   return (
     <span className={`flex items-center gap-2 ${className}`}>
       <LogoMark />
-      <span className="font-serif text-xl font-extrabold leading-none tracking-[-0.03em]">Vrijdenkers</span>
+      <span className="whitespace-nowrap font-serif text-xl font-extrabold leading-none tracking-[-0.03em]">De Vrijdenkers</span>
     </span>
   );
 }
