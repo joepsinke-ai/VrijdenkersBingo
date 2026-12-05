@@ -1,7 +1,9 @@
 import { useEffect, useImperativeHandle, useRef, type Ref } from 'react';
 import { AnimatePresence, animate, motion, useMotionValue, useTransform, type PanInfo } from 'framer-motion';
 import { Bookmark, ThumbsDown, ThumbsUp, X } from 'lucide-react';
-import { tileColor } from '../lib/tileColor';
+import { useEdition } from '../lib/edition';
+import { questionTileColor } from '../lib/tileColor';
+import SnowCap from './SnowCap';
 import type { Question } from '../types';
 import Wordmark from './Wordmark';
 
@@ -35,6 +37,7 @@ function FocusCard({
   ref?: Ref<FocusCardHandle>;
 }) {
   const isTop = depth === 0;
+  const edition = useEdition();
   const x = useMotionValue(0);
   const rotate = useTransform(x, [-220, 0, 220], [-10, 0, 10]);
   const likeOpacity = useTransform(x, [16, 110], [0, 1]);
@@ -76,20 +79,23 @@ function FocusCard({
     >
       <div
         aria-hidden={!isTop}
-        className={`relative flex h-full w-full items-center justify-center overflow-hidden rounded-tile border border-tile-ink/15 p-8 text-tile-ink shadow-tile ${tileColor[question.category]}`}
+        className={`relative flex h-full w-full items-center justify-center overflow-hidden rounded-tile p-8 text-tile-ink shadow-tile ${
+          edition === 'feestdagen' ? 'border-[1.5px] border-accent' : 'border border-tile-ink/15'
+        } ${questionTileColor(question, edition)}`}
       >
+        {edition === 'feestdagen' && <SnowCap />}
         {canSwipe && (
           <>
             <motion.div
               style={{ opacity: likeOpacity, scale: likeScale }}
-              className="pointer-events-none absolute left-1/2 top-24 z-20 flex -translate-x-1/2 rotate-[-5deg] items-center gap-2 whitespace-nowrap rounded-full bg-tile-ink px-5 py-2.5 text-on-accent"
+              className="pointer-events-none absolute left-1/2 top-24 z-20 flex -translate-x-1/2 rotate-[-5deg] items-center gap-2 whitespace-nowrap rounded-full bg-tile-ink px-5 py-2.5 text-[#fffdfb]"
             >
               <ThumbsUp size={20} strokeWidth={2.5} />
               <span className="text-base font-bold">Wel mijn ding</span>
             </motion.div>
             <motion.div
               style={{ opacity: dislikeOpacity, scale: dislikeScale }}
-              className="pointer-events-none absolute left-1/2 top-24 z-20 flex -translate-x-1/2 rotate-[5deg] items-center gap-2 whitespace-nowrap rounded-full bg-tile-ink px-5 py-2.5 text-on-accent"
+              className="pointer-events-none absolute left-1/2 top-24 z-20 flex -translate-x-1/2 rotate-[5deg] items-center gap-2 whitespace-nowrap rounded-full bg-tile-ink px-5 py-2.5 text-[#fffdfb]"
             >
               <ThumbsDown size={20} strokeWidth={2.5} />
               <span className="text-base font-bold">Niet mijn ding</span>

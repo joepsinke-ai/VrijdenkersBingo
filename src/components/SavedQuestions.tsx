@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion';
 import { Bookmark, Maximize2 } from 'lucide-react';
 import { questionsData } from '../data/questionsData';
-import { tileColor } from '../lib/tileColor';
+import { useEdition } from '../lib/edition';
+import { questionTileColor } from '../lib/tileColor';
 import type { Question } from '../types';
 
 interface Props {
@@ -11,6 +12,7 @@ interface Props {
 }
 
 export default function SavedQuestions({ savedIds, toggleSave, onFocusQuestion }: Props) {
+  const edition = useEdition();
   const saved = questionsData.filter((q) => savedIds.includes(q.id));
 
   return (
@@ -29,7 +31,7 @@ export default function SavedQuestions({ savedIds, toggleSave, onFocusQuestion }
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             key={q.id}
-            className={`rounded-tile p-5 text-tile-ink ${tileColor[q.category]}`}
+            className={`rounded-tile p-5 text-tile-ink ${questionTileColor(q, edition)}`}
           >
             <p className="text-center font-serif text-[22px] font-bold leading-[1.15]">{q.text}</p>
             <div className="-mb-2 -mr-2 mt-3 flex items-center justify-end gap-1">

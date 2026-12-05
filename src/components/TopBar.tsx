@@ -1,4 +1,5 @@
 import { ChevronLeft } from 'lucide-react';
+import { useEdition } from '../lib/edition';
 import type { IntakeContext } from '../types';
 import Tag from './Tag';
 
@@ -8,8 +9,9 @@ interface Props {
 }
 
 export default function TopBar({ context, onChangeContext }: Props) {
+  const festive = useEdition() === 'feestdagen';
   return (
-    <div className="mx-auto flex w-full max-w-md items-center justify-between gap-3 pb-5 pt-4">
+    <div className={`mx-auto flex w-full max-w-md items-center justify-between gap-3 pb-5 ${festive ? 'pt-9' : 'pt-4'}`}>
       <button
         type="button"
         onClick={onChangeContext}

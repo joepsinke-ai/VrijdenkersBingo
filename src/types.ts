@@ -22,6 +22,9 @@ export type Category =
   | 'Luchtig & Kroegpraat'
   | 'Buiten jezelf';
 
+/** Welke editie van de app een vraag laat zien. */
+export type Edition = 'normaal' | 'feestdagen';
+
 export interface Question {
   id: number;
   text: string;
@@ -32,6 +35,8 @@ export interface Question {
   holidays?: HolidayIntake[];
   /** Gaat uit van een groep (meer dan twee mensen); niet tonen bij "Met z'n tweeën". */
   groupOnly?: boolean;
+  /** Leeg = alleen de gewone editie. 'feestdagen' = alleen de Feestdagen-editie, 'beide' = in allebei. */
+  edition?: 'feestdagen' | 'beide';
 }
 
 export type CompanyIntake =

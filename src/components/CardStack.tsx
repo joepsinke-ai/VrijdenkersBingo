@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { useEdition } from '../lib/edition';
 import { buildStack } from '../lib/matching';
 import FocusMode from './FocusMode';
 import QuestionCard, { type QuestionCardHandle } from './QuestionCard';
@@ -25,7 +26,8 @@ export default function CardStack({
   toggleSave,
   isSaved,
 }: Props) {
-  const [queue, setQueue] = useState<Question[]>(() => buildStack(context, interactions));
+  const edition = useEdition();
+  const [queue, setQueue] = useState<Question[]>(() => buildStack(context, interactions, edition));
   // Per vraag-id, zodat een verdwijnende kaart de koppeling van de nieuwe bovenste kaart niet wist.
   const cardHandles = useRef(new Map<number, QuestionCardHandle>());
   const swipeLockRef = useRef(false);
@@ -61,7 +63,7 @@ export default function CardStack({
     setQueue((q) => q.slice(1));
   };
 
-  const handleReshuffle = () => setQueue(buildStack(context, interactions));
+  const handleReshuffle = () => setQueue(buildStack(context, interactions, edition));
 
   // Toetsenbord op de laptop: pijltjes links/rechts swipen de bovenste kaart.
   // In de grote weergave regelt FocusMode de toetsen zelf.

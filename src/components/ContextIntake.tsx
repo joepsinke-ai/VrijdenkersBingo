@@ -1,13 +1,13 @@
 import { useState, type ReactNode } from 'react';
 import { motion } from 'framer-motion';
-import { Briefcase, Check, ChevronLeft, ChevronRight, Hand, Heart, House, Sun, User, Users, Waves, type LucideIcon } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useEdition } from '../lib/edition';
 import type { CompanyIntake, IntakeContext, MoodIntake } from '../types';
 import FloatingBar from './FloatingBar';
 import Wordmark from './Wordmark';
 
 interface Option<T extends string> {
   value: T;
-  icon: LucideIcon;
   /** Volle kleur als de tegel gekozen is. */
   selected: string;
   /** Lichte tint van dezelfde kleur als de tegel niet gekozen is. */
@@ -15,17 +15,17 @@ interface Option<T extends string> {
 }
 
 const companyOptions: Option<CompanyIntake>[] = [
-  { value: 'Hechte vrienden', icon: Heart, selected: 'bg-tile-rose', idle: 'bg-tile-rose/40 dark:bg-tile-rose/20' },
-  { value: 'Nieuwe kennissen', icon: Hand, selected: 'bg-tile-peach', idle: 'bg-tile-peach/40 dark:bg-tile-peach/20' },
-  { value: 'Familie', icon: House, selected: 'bg-tile-mint', idle: 'bg-tile-mint/40 dark:bg-tile-mint/20' },
-  { value: "Met z'n tweeën", icon: Users, selected: 'bg-tile-lavender', idle: 'bg-tile-lavender/40 dark:bg-tile-lavender/20' },
-  { value: "Collega's", icon: Briefcase, selected: 'bg-tile-sky', idle: 'bg-tile-sky/40 dark:bg-tile-sky/20' },
-  { value: 'Alleen', icon: User, selected: 'bg-tile-lilac', idle: 'bg-tile-lilac/40 dark:bg-tile-lilac/20' },
+  { value: 'Hechte vrienden', selected: 'bg-tile-rose', idle: 'bg-tile-rose/40 dark:bg-tile-rose/20' },
+  { value: 'Nieuwe kennissen', selected: 'bg-tile-peach', idle: 'bg-tile-peach/40 dark:bg-tile-peach/20' },
+  { value: 'Familie', selected: 'bg-tile-mint', idle: 'bg-tile-mint/40 dark:bg-tile-mint/20' },
+  { value: "Met z'n tweeën", selected: 'bg-tile-lavender', idle: 'bg-tile-lavender/40 dark:bg-tile-lavender/20' },
+  { value: "Collega's", selected: 'bg-tile-sky', idle: 'bg-tile-sky/40 dark:bg-tile-sky/20' },
+  { value: 'Alleen', selected: 'bg-tile-lilac', idle: 'bg-tile-lilac/40 dark:bg-tile-lilac/20' },
 ];
 
 const moodOptions: Option<MoodIntake>[] = [
-  { value: 'Luchtig', icon: Sun, selected: 'bg-tile-butter', idle: 'bg-tile-butter/40 dark:bg-tile-butter/20' },
-  { value: 'Verdiepend', icon: Waves, selected: 'bg-tile-lavender', idle: 'bg-tile-lavender/40 dark:bg-tile-lavender/20' },
+  { value: 'Luchtig', selected: 'bg-tile-butter', idle: 'bg-tile-butter/40 dark:bg-tile-butter/20' },
+  { value: 'Verdiepend', selected: 'bg-tile-lavender', idle: 'bg-tile-lavender/40 dark:bg-tile-lavender/20' },
 ];
 
 interface Props {
@@ -53,31 +53,28 @@ function OptionTile<T extends string>({
   selected: boolean;
   onSelect: (value: T) => void;
 }) {
-  const Icon = option.icon;
+  const festive = useEdition() === 'feestdagen';
+  // Op het donkergroen van de Feestdagen-editie zijn niet-gekozen knoppen omlijnd in plaats van doorschijnend.
+  const idleClass = festive ? 'border-line bg-surface/60 text-ink' : `${option.idle} border-ink/25 text-ink`;
+  const selectedClass = festive
+    ? `${option.selected} border-transparent text-tile-ink`
+    : `${option.selected} border-tile-ink text-tile-ink`;
   return (
     <button
       type="button"
       onClick={() => onSelect(option.value)}
       aria-pressed={selected}
-      title={option.value}
-      className={`flex min-h-14 w-full min-w-0 items-center gap-2 overflow-hidden rounded-tile py-2 pl-3 pr-2.5 min-[380px]:gap-2.5 min-[380px]:pl-3.5 min-[380px]:pr-3 text-left text-[15px] font-semibold leading-tight transition-colors duration-150 active:scale-[0.98] ${
-        selected ? `${option.selected} text-tile-ink` : `${option.idle} text-ink`
+      className={`flex min-h-14 w-full items-center justify-center rounded-full border-[1.5px] px-4 py-2 text-center text-[15px] font-semibold leading-tight transition-colors duration-150 active:scale-[0.98] ${
+        selected ? selectedClass : idleClass
       }`}
     >
-      <Icon size={20} strokeWidth={1.8} aria-hidden className="shrink-0 max-[379px]:hidden" />
-      <span className="min-w-0 flex-1 truncate">{option.value}</span>
-      {selected ? (
-        <span className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-tile-ink text-[#fefefc]">
-          <Check size={12} strokeWidth={3.5} aria-hidden />
-        </span>
-      ) : (
-        <span aria-hidden className="h-[22px] w-[22px] shrink-0 rounded-full border-[1.5px] border-ink/35" />
-      )}
+      {option.value}
     </button>
   );
 }
 
 export default function ContextIntake({ initial, onComplete, onHome }: Props) {
+  const festive = useEdition() === 'feestdagen';
   const [company, setCompany] = useState<CompanyIntake | undefined>(initial?.company);
   const [moods, setMoods] = useState<MoodIntake[]>(initial?.moods?.length ? initial.moods : ['Luchtig', 'Verdiepend']);
 
@@ -88,7 +85,7 @@ export default function ContextIntake({ initial, onComplete, onHome }: Props) {
     setMoods((current) => (current.includes(mood) ? current.filter((m) => m !== mood) : [...current, mood]));
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-lg flex-col px-6 pb-32 pt-4">
+    <div className={`mx-auto flex min-h-dvh w-full max-w-lg flex-col px-6 pb-32 ${festive ? 'pt-9' : 'pt-4'}`}>
       <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}

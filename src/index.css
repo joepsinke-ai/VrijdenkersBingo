@@ -72,3 +72,78 @@ body {
   outline: 2px solid var(--color-ink);
   outline-offset: 2px;
 }
+
+/*
+ * Feestdagen-editie: dezelfde huisstijl in winterkleuren. Het thema staat altijd donkergroen,
+ * ook als het toestel op licht of donker staat (de selector is specifieker dan :root).
+ */
+:root[data-theme='feestdagen'] {
+  color-scheme: dark;
+  --color-paper: #12362a;
+  --color-surface: #1b4636;
+  --color-ink: #f6ecd2;
+  --color-ink-soft: #a9c4b6;
+  --color-line: #3f6a58;
+  --color-band: #0f2e23;
+  --color-wash: #184033;
+
+  --color-accent: #e3b04b;
+  --color-accent-deep: #c99636;
+  --color-on-accent: #3a2a06;
+  --color-brand: #e3b04b;
+
+  --color-tile-lilac: #d7cdf2;
+  --color-tile-butter: #f6ecd2;
+  --color-tile-mint: #a9d4b8;
+  --color-tile-peach: #f3d28a;
+  --color-tile-sky: #bcd9e8;
+  --color-tile-rose: #f0b4b4;
+  --color-tile-lavender: #d8d2ff;
+
+  --shadow-tile: 0 14px 28px -16px rgba(0, 0, 0, 0.6);
+  --shadow-float: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px -8px rgba(0, 0, 0, 0.5);
+}
+
+/* Sneeuw: valt zacht; bij "minder beweging" staan de vlokken stil. */
+.snowflake {
+  position: absolute;
+  top: 0;
+  border-radius: 9999px;
+  background: #fff;
+  opacity: 0.8;
+  animation: snow-fall var(--dur) linear var(--delay) infinite;
+  will-change: transform;
+}
+
+@keyframes snow-fall {
+  from {
+    transform: translate3d(0, -4vh, 0);
+  }
+  to {
+    transform: translate3d(var(--drift), 104vh, 0);
+  }
+}
+
+@keyframes light-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.garland-light {
+  animation: light-twinkle 2.6s ease-in-out var(--delay) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake {
+    animation: none;
+    top: var(--top);
+  }
+  .garland-light {
+    animation: none;
+  }
+}

@@ -1,7 +1,9 @@
 import { forwardRef, useImperativeHandle } from 'react';
 import { animate, motion, useMotionValue, useTransform, type PanInfo } from 'framer-motion';
 import { ArrowRight, Bookmark, Maximize2, ThumbsDown, ThumbsUp } from 'lucide-react';
-import { tileColor } from '../lib/tileColor';
+import { useEdition } from '../lib/edition';
+import { questionTileColor } from '../lib/tileColor';
+import SnowCap from './SnowCap';
 import type { Question } from '../types';
 
 interface Props {
@@ -27,6 +29,8 @@ const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard
   { question, isTop, saved, stackDepth, onSwipe, onChoose, onSkip, onToggleSave, onFocus },
   ref,
 ) {
+  const edition = useEdition();
+  const festive = edition === 'feestdagen';
   const x = useMotionValue(0);
   const rotate = useTransform(x, [-220, 0, 220], [-10, 0, 10]);
   const likeOpacity = useTransform(x, [16, 110], [0, 1]);
@@ -71,22 +75,25 @@ const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard
       <div
         aria-hidden={!isTop}
         inert={!isTop}
-        className={`relative flex h-full w-full flex-col overflow-hidden rounded-tile border border-tile-ink/15 p-7 text-tile-ink shadow-tile ${tileColor[question.category]} ${
+        className={`relative flex h-full w-full flex-col overflow-hidden rounded-tile p-7 text-tile-ink shadow-tile ${
+          festive ? 'border-[1.5px] border-accent' : 'border border-tile-ink/15'
+        } ${questionTileColor(question, edition)} ${
           isTop ? '' : 'pointer-events-none'
         }`}
       >
+        {festive && <SnowCap />}
         {isTop && (
           <>
             <motion.div
               style={{ opacity: likeOpacity, scale: likeScale }}
-              className="pointer-events-none absolute left-1/2 top-9 z-20 flex -translate-x-1/2 rotate-[-5deg] items-center gap-2 whitespace-nowrap rounded-full bg-tile-ink px-5 py-2.5 text-on-accent"
+              className="pointer-events-none absolute left-1/2 top-9 z-20 flex -translate-x-1/2 rotate-[-5deg] items-center gap-2 whitespace-nowrap rounded-full bg-tile-ink px-5 py-2.5 text-[#fffdfb]"
             >
               <ThumbsUp size={20} strokeWidth={2.5} />
               <span className="text-base font-bold">Wel mijn ding</span>
             </motion.div>
             <motion.div
               style={{ opacity: dislikeOpacity, scale: dislikeScale }}
-              className="pointer-events-none absolute left-1/2 top-9 z-20 flex -translate-x-1/2 rotate-[5deg] items-center gap-2 whitespace-nowrap rounded-full bg-tile-ink px-5 py-2.5 text-on-accent"
+              className="pointer-events-none absolute left-1/2 top-9 z-20 flex -translate-x-1/2 rotate-[5deg] items-center gap-2 whitespace-nowrap rounded-full bg-tile-ink px-5 py-2.5 text-[#fffdfb]"
             >
               <ThumbsDown size={20} strokeWidth={2.5} />
               <span className="text-base font-bold">Niet mijn ding</span>
