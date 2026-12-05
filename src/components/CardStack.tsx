@@ -4,6 +4,7 @@ import { useEdition } from '../lib/edition';
 import { buildStack } from '../lib/matching';
 import FocusMode from './FocusMode';
 import QuestionCard, { type QuestionCardHandle } from './QuestionCard';
+import type { SeenResult } from '../lib/feedback';
 import type { IntakeContext, InteractionStore, Question } from '../types';
 
 interface Props {
@@ -13,6 +14,8 @@ interface Props {
   dislike: (id: number) => void;
   toggleSave: (id: number) => void;
   isSaved: (id: number) => boolean;
+  /** Voor de feedback: welke vragen iemand deze sessie zag. */
+  onSeen: (question: Question, result: SeenResult) => void;
 }
 
 // `context` only ever changes by unmounting this component (see App.tsx's
@@ -25,6 +28,7 @@ export default function CardStack({
   dislike,
   toggleSave,
   isSaved,
+  onSeen,
 }: Props) {
   const edition = useEdition();
   const [queue, setQueue] = useState<Question[]>(() => buildStack(context, interactions, edition));
@@ -47,6 +51,7 @@ export default function CardStack({
     // zodat React App niet bijwerkt terwijl CardStack nog bezig is.
     if (direction === 'right') like(swiped.id);
     else dislike(swiped.id);
+    onSeen(swiped, direction === 'right' ? 'up' : 'down');
     setQueue((q) => (q[0]?.id === swiped.id ? q.slice(1) : q));
   };
 
@@ -60,6 +65,7 @@ export default function CardStack({
 
   const handleSkip = () => {
     if (!top || swipeLockRef.current) return;
+    onSeen(top, 'skipped');
     setQueue((q) => q.slice(1));
   };
 

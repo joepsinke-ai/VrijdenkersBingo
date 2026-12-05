@@ -4,6 +4,7 @@ import { questionsData } from '../data/questionsData';
 import { feestdagenAvailable, previewRequested, useEdition } from '../lib/edition';
 import { questionTileColor } from '../lib/tileColor';
 import type { Category, Edition, Question } from '../types';
+import FeedbackInvite from './FeedbackInvite';
 import FloatingBar from './FloatingBar';
 import Wordmark from './Wordmark';
 
@@ -29,9 +30,10 @@ const previewPose = ['-rotate-6 translate-y-4', 'z-10 -translate-y-1', 'rotate-6
 
 interface Props {
   onStart: () => void;
+  onFeedback: () => void;
 }
 
-export default function Landing({ onStart }: Props) {
+export default function Landing({ onStart, onFeedback }: Props) {
   const edition = useEdition();
   const festive = edition === 'feestdagen';
   const previewTiles = previewTilesFor(edition);
@@ -137,6 +139,14 @@ export default function Landing({ onStart }: Props) {
           <br />
           <span className="text-accent">blijf denken.</span>
         </p>
+
+        <div className="mt-12">
+          <FeedbackInvite
+            title="Hoe bevalt het spel?"
+            text="We zijn benieuwd hoe jullie gesprekken gaan en wat je mist. Een paar woorden helpt ons al verder."
+            onOpen={onFeedback}
+          />
+        </div>
       </main>
 
       <FloatingBar>

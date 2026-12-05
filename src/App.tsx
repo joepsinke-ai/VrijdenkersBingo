@@ -10,12 +10,18 @@ import FocusMode from './components/FocusMode';
 import Snow from './components/Snow';
 import Garland from './components/Garland';
 import FeestdagenGesloten from './components/FeestdagenGesloten';
-import { EditionContext, editionFromPath, feestdagenAvailable } from './lib/edition';
+import FeedbackPrompt from './components/FeedbackPrompt';
+import FeedbackSheet from './components/FeedbackSheet';
+import { EditionContext, editionFromPath, feestdagenAvailable, useEdition } from './lib/edition';
+import type { FeedbackSource, SeenQuestion } from './lib/feedback';
 import { useInteractions } from './hooks/useInteractions';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import type { IntakeContext, Question } from './types';
 
 const edition = editionFromPath();
+
+// Na zoveel bekeken vragen vraagt de app één keer om feedback.
+const FEEDBACK_PROMPT_AFTER = 6;
 
 function AppBody() {
   const [context, setContext] = useLocalStorage<IntakeContext | null>('vrijdenkers.context.v4', null);
@@ -27,10 +33,37 @@ function AppBody() {
   const [focusQuestion, setFocusQuestion] = useState<Question | null>(null);
   const { store, like, dislike, toggleSave, isSaved, savedIds } = useInteractions();
 
+  // Feedback: de vragen van deze sessie (niet bewaard) en of het eenmalige verzoek al geweest is.
+  const currentEdition = useEdition();
+  const [seen, setSeen] = useState<SeenQuestion[]>([]);
+  const [feedbackSource, setFeedbackSource] = useState<FeedbackSource | null>(null);
+  const [feedbackState, setFeedbackState] = useLocalStorage('vrijdenkers.feedback.v1', { prompted: false });
+  const markPrompted = () => setFeedbackState({ prompted: true });
+  const showPrompt =
+    started && context !== null && tab === 'deck' && !feedbackState.prompted && seen.length >= FEEDBACK_PROMPT_AFTER;
+
+  const feedbackSheet = (
+    <AnimatePresence>
+      {feedbackSource && (
+        <FeedbackSheet
+          source={feedbackSource}
+          session={{
+            context: seen.length > 0 || (started && context) ? context : null,
+            edition: currentEdition,
+            seen,
+          }}
+          onClose={() => setFeedbackSource(null)}
+          onSent={markPrompted}
+        />
+      )}
+    </AnimatePresence>
+  );
+
   if (!started) {
     return (
       <div className="min-h-dvh bg-paper">
-        <Landing onStart={() => setStarted(true)} />
+        <Landing onStart={() => setStarted(true)} onFeedback={() => setFeedbackSource('startpagina')} />
+        {feedbackSheet}
       </div>
     );
   }
@@ -57,13 +90,38 @@ function AppBody() {
           dislike={dislike}
           toggleSave={toggleSave}
           isSaved={isSaved}
+          onSeen={(question, result) => setSeen((prev) => [...prev, { question, result }])}
         />
       </div>
       <div className={`flex flex-1 flex-col px-5 ${tab === 'saved' ? '' : 'hidden'}`}>
-        <SavedQuestions savedIds={savedIds} toggleSave={toggleSave} onFocusQuestion={setFocusQuestion} />
+        <SavedQuestions
+          savedIds={savedIds}
+          toggleSave={toggleSave}
+          onFocusQuestion={setFocusQuestion}
+          onFeedback={() => setFeedbackSource('bewaard')}
+        />
       </div>
 
-      <BottomNav active={tab} onChange={setTab} onHome={() => setStarted(false)} savedCount={savedIds.length} />
+      <BottomNav
+        active={tab}
+        onChange={setTab}
+        onHome={() => setStarted(false)}
+        savedCount={savedIds.length}
+        onFeedback={() => setFeedbackSource('onderbalk')}
+        above={
+          <AnimatePresence>
+            {showPrompt && (
+              <FeedbackPrompt
+                onOpen={() => {
+                  markPrompted();
+                  setFeedbackSource('verzoek');
+                }}
+                onDismiss={markPrompted}
+              />
+            )}
+          </AnimatePresence>
+        }
+      />
 
       <AnimatePresence>
         {focusQuestion && (
@@ -75,6 +133,8 @@ function AppBody() {
           />
         )}
       </AnimatePresence>
+
+      {feedbackSheet}
     </div>
   );
 }

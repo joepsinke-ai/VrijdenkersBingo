@@ -4,14 +4,16 @@ import { questionsData } from '../data/questionsData';
 import { useEdition } from '../lib/edition';
 import { questionTileColor } from '../lib/tileColor';
 import type { Question } from '../types';
+import FeedbackInvite from './FeedbackInvite';
 
 interface Props {
   savedIds: number[];
   toggleSave: (id: number) => void;
   onFocusQuestion: (question: Question) => void;
+  onFeedback: () => void;
 }
 
-export default function SavedQuestions({ savedIds, toggleSave, onFocusQuestion }: Props) {
+export default function SavedQuestions({ savedIds, toggleSave, onFocusQuestion, onFeedback }: Props) {
   const edition = useEdition();
   const saved = questionsData.filter((q) => savedIds.includes(q.id));
 
@@ -61,6 +63,14 @@ export default function SavedQuestions({ savedIds, toggleSave, onFocusQuestion }
             <span className="text-sm font-medium">Leeg voor nu</span>
           </div>
         )}
+      </div>
+
+      <div className="mt-10">
+        <FeedbackInvite
+          title="Iets gemist?"
+          text="Een vraag die je zocht, of een idee voor het spel? Laat het ons weten."
+          onOpen={onFeedback}
+        />
       </div>
     </div>
   );

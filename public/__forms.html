@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Formulieren</title>
+  </head>
+  <body>
+    <!--
+      Alleen voor Netlify Forms: bij de deploy leest Netlify dit formulier en maakt het
+      formulier "feedback" aan. De app zelf verstuurt naar /__forms.html (src/lib/feedback.ts).
+      Houd de velden gelijk aan FeedbackFields in die file.
+    -->
+    <form name="feedback" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="feedback" />
+      <input name="bot-field" />
+      <textarea name="gesprek_ervaring"></textarea>
+      <textarea name="mist_of_beter"></textarea>
+      <input name="nog_eens_spelen" />
+      <input name="contact" />
+      <input name="gezelschap" />
+      <input name="soort_gesprek" />
+      <input name="editie" />
+      <input name="bron" />
+      <input name="aantal_vragen" />
+      <textarea name="vragen"></textarea>
+    </form>
+  </body>
+</html>
