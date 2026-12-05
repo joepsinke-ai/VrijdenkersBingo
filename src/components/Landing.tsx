@@ -81,13 +81,14 @@ export default function Landing({ onStart }: Props) {
           <p className="mt-4 font-serif text-[17px] leading-[1.7]">
             We zijn digitaal meer verbonden dan ooit. Met social media en telefoons zijn we in staat
             om iedereen te volgen. Maar we lijken te vergeten om een diep, persoonlijk gesprek te
-            voeren. Om kwetsbaar te durven zijn, en elkaar in de ogen aan te kijken. Om verbinding te
+            voeren. Om kwetsbaar te durven zijn, en elkaar in de ogen te kijken. Om verbinding te
             maken in het echte leven.
           </p>
           <p className="mt-4 font-serif text-[17px] leading-[1.7]">
-            Door elkaar mooie en prikkelende vragen te stellen, ontstaat er verbinding. Een gesprek
-            kan het begin zijn van iets moois. Daarom hebben we dit kaartenspel bedacht: hopelijk
-            brengt het je mooie gesprekken.
+            Door elkaar persoonlijke en prikkelende vragen te stellen, ontstaat er verbinding. Een
+            gesprek kan het begin zijn van iets nieuws: een inzicht, een verrassende lach, een kant
+            van elkaar die je nog niet kende. Daarom hebben we dit kaartspel bedacht. Hopelijk
+            brengt het je gesprekken die je bijblijven.
           </p>
         </section>
 
