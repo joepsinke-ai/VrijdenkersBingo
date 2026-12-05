@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import ContextIntake from './components/ContextIntake';
 import Landing from './components/Landing';
@@ -7,13 +7,20 @@ import CardStack from './components/CardStack';
 import BottomNav, { type Tab } from './components/BottomNav';
 import SavedQuestions from './components/SavedQuestions';
 import FocusMode from './components/FocusMode';
+import Snow from './components/Snow';
+import Garland from './components/Garland';
+import FeestdagenGesloten from './components/FeestdagenGesloten';
+import { EditionContext, editionFromPath, feestdagenAvailable } from './lib/edition';
 import { useInteractions } from './hooks/useInteractions';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import type { IntakeContext, Question } from './types';
 
-function App() {
+const edition = editionFromPath();
+
+function AppBody() {
   const [context, setContext] = useLocalStorage<IntakeContext | null>('vrijdenkers.context.v4', null);
-  const [started, setStarted] = useState(context !== null);
+  // De Feestdagen-editie begint altijd bij de landingspagina.
+  const [started, setStarted] = useState(edition === 'normaal' && context !== null);
   // Keuzes van de vorige keer, zodat 'Opnieuw afstemmen' je niet alles opnieuw laat kiezen.
   const [lastContext, setLastContext] = useState<IntakeContext | null>(null);
   const [tab, setTab] = useState<Tab>('deck');
@@ -69,6 +76,36 @@ function App() {
         )}
       </AnimatePresence>
     </div>
+  );
+}
+
+function App() {
+  // Buiten de periode (en zonder ?preview) krijgt /feestdagen de gewone stijl met een uitleg.
+  const closed = edition === 'feestdagen' && !feestdagenAvailable();
+  const festive = edition === 'feestdagen' && !closed;
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (festive) root.dataset.theme = 'feestdagen';
+    const meta = [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')];
+    const original = meta.map((m) => m.content);
+    if (festive) meta.forEach((m) => (m.content = '#12362a'));
+    return () => {
+      delete root.dataset.theme;
+      meta.forEach((m, i) => (m.content = original[i]));
+    };
+  }, [festive]);
+
+  if (closed) return <FeestdagenGesloten />;
+
+  return (
+    <EditionContext.Provider value={festive ? 'feestdagen' : 'normaal'}>
+      <div className="relative">
+        {festive && <Garland />}
+        <AppBody />
+        {festive && <Snow />}
+      </div>
+    </EditionContext.Provider>
   );
 }
 

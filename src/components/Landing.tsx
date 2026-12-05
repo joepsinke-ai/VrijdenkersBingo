@@ -1,8 +1,9 @@
 import { motion } from 'framer-motion';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, Snowflake } from 'lucide-react';
 import { questionsData } from '../data/questionsData';
-import { tileColor } from '../lib/tileColor';
-import type { Category } from '../types';
+import { feestdagenAvailable, previewRequested, useEdition } from '../lib/edition';
+import { questionTileColor } from '../lib/tileColor';
+import type { Category, Edition, Question } from '../types';
 import FloatingBar from './FloatingBar';
 import Wordmark from './Wordmark';
 
@@ -13,10 +14,17 @@ const steps = [
 ];
 
 const previewCategories: Category[] = ['Filosofie & Verdieping', 'Nieuw Jaar & Toekomst', 'Weekend & Reflectie'];
-const previewTiles = previewCategories.flatMap((category) => {
-  const question = questionsData.find((q) => q.category === category && !q.holidays?.length);
-  return question ? [question] : [];
-});
+const festivePreviewIds = [200, 210, 215];
+
+function previewTilesFor(edition: Edition): Question[] {
+  if (edition === 'feestdagen') {
+    return festivePreviewIds.flatMap((id) => questionsData.filter((q) => q.id === id));
+  }
+  return previewCategories.flatMap((category) => {
+    const question = questionsData.find((q) => q.category === category && q.edition !== 'feestdagen');
+    return question ? [question] : [];
+  });
+}
 const previewPose = ['-rotate-6 translate-y-4', 'z-10 -translate-y-1', 'rotate-6 translate-y-4'];
 
 interface Props {
@@ -24,6 +32,11 @@ interface Props {
 }
 
 export default function Landing({ onStart }: Props) {
+  const edition = useEdition();
+  const festive = edition === 'feestdagen';
+  const previewTiles = previewTilesFor(edition);
+  const showPromo = !festive && feestdagenAvailable();
+  const festiveHref = `/feestdagen${previewRequested() ? '?preview=1' : ''}`;
   return (
     <div className="min-h-dvh pb-28">
       <header className="overflow-x-clip bg-band px-6 pt-6">
@@ -34,7 +47,13 @@ export default function Landing({ onStart }: Props) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: 'easeOut' }}
           >
-            <h1 className="mt-9 font-serif text-[34px] font-bold leading-[1.06] tracking-[-0.01em] sm:text-5xl">
+            {festive && (
+              <p className="mt-6 inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-on-accent">
+                <Snowflake size={14} strokeWidth={2.4} aria-hidden />
+                Feestdagen-editie, open t/m 10 januari
+              </p>
+            )}
+            <h1 className={`${festive ? 'mt-4' : 'mt-9'} font-serif text-[34px] font-bold leading-[1.06] tracking-[-0.01em] sm:text-5xl`}>
               Betere gesprekken beginnen met een goede vraag
             </h1>
             <p className="mx-auto mt-4 max-w-sm font-serif text-[17px] leading-[1.6]">
@@ -53,7 +72,7 @@ export default function Landing({ onStart }: Props) {
                 className="-mx-2 w-36 shrink-0 sm:w-44"
               >
                 <div
-                  className={`flex h-44 flex-col items-center justify-center gap-3 rounded-tile p-4 text-center text-tile-ink shadow-tile sm:h-52 ${tileColor[q.category]} ${previewPose[i]}`}
+                  className={`flex h-44 flex-col items-center justify-center gap-3 rounded-tile p-4 text-center text-tile-ink shadow-tile sm:h-52 ${questionTileColor(q, edition)} ${previewPose[i]}`}
                 >
                   <p className="line-clamp-5 font-serif text-[15px] font-bold leading-[1.15] sm:text-lg">{q.text}</p>
                 </div>
@@ -64,6 +83,21 @@ export default function Landing({ onStart }: Props) {
       </header>
 
       <main className="mx-auto w-full max-w-lg px-6 pt-28">
+        {showPromo && (
+          <a
+            href={festiveHref}
+            className="mb-10 flex items-center gap-4 rounded-tile border-[1.5px] border-[#e3b04b] bg-[#12362a] p-5 text-[#f6ecd2] transition-transform active:scale-[0.99]"
+          >
+            <Snowflake size={28} strokeWidth={1.8} aria-hidden className="shrink-0 text-[#e3b04b]" />
+            <span className="flex-1">
+              <span className="block font-serif text-xl font-bold leading-[1.1]">Feestdagen-editie</span>
+              <span className="mt-1 block text-sm text-[#a9c4b6]">
+                Vragen om terug te kijken, over kerst en over het nieuwe jaar. Open t/m 10 januari.
+              </span>
+            </span>
+            <ChevronRight size={20} strokeWidth={2.4} aria-hidden className="shrink-0 text-[#e3b04b]" />
+          </a>
+        )}
         <ol className="flex flex-col gap-6">
           {steps.map((step, i) => (
             <li key={step.title} className="flex gap-4">
@@ -75,6 +109,12 @@ export default function Landing({ onStart }: Props) {
             </li>
           ))}
         </ol>
+
+        {festive && (
+          <a href="/" className="mt-8 block text-center text-sm font-semibold text-ink-soft underline underline-offset-4">
+            Naar de gewone editie
+          </a>
+        )}
 
         <section className="mt-12 rounded-tile border border-line bg-wash p-6">
           <h2 className="font-serif text-[26px] font-bold leading-[1.1]">Ons verhaal</h2>

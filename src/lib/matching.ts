@@ -1,5 +1,5 @@
 import { questionsData } from '../data/questionsData';
-import type { Company, CompanyIntake, IntakeContext, InteractionStore, Mood, MoodIntake, Question } from '../types';
+import type { Company, CompanyIntake, Edition, IntakeContext, InteractionStore, Mood, MoodIntake, Question } from '../types';
 
 const companyMap: Record<CompanyIntake, Company[]> = {
   'Hechte vrienden': ['Hecht', 'Vrienden', 'Allen'],
@@ -40,19 +40,19 @@ function scoreAndSort(pool: Question[], interactions: InteractionStore, duo: boo
  * vallen vragen die een groep veronderstellen weg. Alleen toont uitsluitend
  * de solovragen.
  */
-export function buildStack(context: IntakeContext, interactions: InteractionStore): Question[] {
+export function buildStack(
+  context: IntakeContext,
+  interactions: InteractionStore,
+  edition: Edition = 'normaal',
+): Question[] {
   const allowedCompany = new Set(companyMap[context.company]);
   const allowedMoods = new Set(context.moods.flatMap((m) => moodMap[m]));
   const duo = context.company === "Met z'n tweeën";
 
-  // Jaaroverzicht- en feestdagvragen blijven in de data, maar worden niet getoond.
-  const pool = questionsData.filter(
-    (q) =>
-      allowedCompany.has(q.company) &&
-      !(duo && q.groupOnly) &&
-      q.category !== 'Jaaroverzicht & Feestdagen' &&
-      !q.holidays?.length,
-  );
+  // Elke editie heeft een eigen pool: vragen zonder editie horen bij de gewone editie.
+  const inEdition = (q: Question) =>
+    edition === 'feestdagen' ? q.edition === 'feestdagen' || q.edition === 'beide' : q.edition !== 'feestdagen';
+  const pool = questionsData.filter((q) => inEdition(q) && allowedCompany.has(q.company) && !(duo && q.groupOnly));
   const moodMatched = pool.filter((q) => allowedMoods.has(q.mood));
   const rest = pool.filter((q) => !allowedMoods.has(q.mood));
 

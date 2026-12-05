@@ -165,6 +165,16 @@ Klaar! Voor de volgende wijziging begin je weer bij stap 1.
 
 ---
 
+## De Feestdagen-editie
+
+Naast de gewone app is er een Feestdagen-editie op `/feestdagen`: dezelfde app in een winterthema, met eigen vragen (terugkijken, kerst, Oud & Nieuw en vooruitkijken).
+
+- **Open van 1 december t/m 10 januari**, elk jaar. Buiten die periode toont `/feestdagen` "Tot volgend jaar" en verdwijnt de uitnodiging op de landingspagina. De grenzen staan in `src/lib/edition.ts`.
+- **Buiten de periode bekijken**: ga naar `/feestdagen?preview=1`.
+- **Welke vragen waar?** Elke vraag in `src/data/questionsData.ts` heeft optioneel `edition`: leeg is alleen de gewone editie, `'feestdagen'` alleen de Feestdagen-editie, `'beide'` in allebei.
+- Gezelschap en soort gesprek zijn in beide edities dezelfde keuze.
+- Het thema staat in `src/index.css` (`:root[data-theme='feestdagen']`); sneeuw en slinger staan stil bij de toestelinstelling "minder beweging".
+
 ## Hoe gaan we om met wijzigingen?
 
 ### Regels (worden automatisch afgedwongen)

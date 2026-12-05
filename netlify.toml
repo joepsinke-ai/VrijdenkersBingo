@@ -1,3 +1,9 @@
 [build]
   command = "npm run build"
   publish = "dist"
+
+# De Feestdagen-editie draait op /feestdagen binnen dezelfde app.
+[[redirects]]
+  from = "/feestdagen"
+  to = "/index.html"
+  status = 200
