@@ -83,7 +83,7 @@ function FocusCard({
     >
       <div
         aria-hidden={!isTop}
-        className={`relative flex h-full w-full items-center justify-center overflow-hidden rounded-tile p-8 ${liggend ? 'pt-28' : ''} text-tile-ink shadow-tile ${
+        className={`relative flex h-full w-full items-center justify-center overflow-hidden rounded-tile p-8 ${liggend ? 'py-28' : ''} text-tile-ink shadow-tile ${
           edition === 'feestdagen' ? 'border-[1.5px] border-accent' : 'border border-tile-ink/15'
         } ${questionTileColor(question, edition)}`}
       >
@@ -113,6 +113,7 @@ function FocusCard({
 }
 
 export default function FocusMode({ question, upcoming = [], saved, onClose, onToggleSave, onSwipe }: Props) {
+  const { liggend } = useWeergave();
   const stack = [question, ...upcoming.slice(0, 2)];
   // Per vraag-id, zodat een wegvliegende kaart de koppeling van de nieuwe bovenste kaart niet wist.
   const cardHandles = useRef(new Map<number, FocusCardHandle>());
@@ -159,9 +160,8 @@ export default function FocusMode({ question, upcoming = [], saved, onClose, onT
         </AnimatePresence>
 
         <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-start justify-between px-6 pt-5 text-tile-ink">
-          <div className="flex h-[46px] items-center">
-            <Wordmark className="text-tile-ink/70" />
-          </div>
+          {/* Bij liggend lezen is het logo overbodig; de tekst staat dan precies in het midden. */}
+          <div className="flex h-[46px] items-center">{!liggend && <Wordmark className="text-tile-ink/70" />}</div>
           <div className="pointer-events-auto flex flex-col items-end gap-2">
             <div className="flex items-center gap-1">
             <button
