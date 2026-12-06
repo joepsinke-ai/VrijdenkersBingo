@@ -4,6 +4,7 @@ import { ArrowRight, Bookmark, Maximize2, ThumbsDown, ThumbsUp } from 'lucide-re
 import { useEdition } from '../lib/edition';
 import { questionTileColor } from '../lib/tileColor';
 import SnowCap from './SnowCap';
+import VraagTekst from './VraagTekst';
 import type { Question } from '../types';
 
 interface Props {
@@ -122,9 +123,7 @@ const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard
           </div>
 
           <div className="flex min-h-0 flex-1 items-center">
-            <p className="max-h-full w-full overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden hyphens-auto break-words text-center font-serif text-[calc(1.875rem*var(--kaart-schaal,1))] font-bold leading-[1.12] tracking-[-0.01em] sm:text-[calc(2.125rem*var(--kaart-schaal,1))]">
-              {question.text}
-            </p>
+            <VraagTekst className="max-h-full w-full hyphens-auto break-words text-center font-serif text-[calc(1.875rem*var(--kaart-schaal,1))] font-bold leading-[1.12] tracking-[-0.01em] sm:text-[calc(2.125rem*var(--kaart-schaal,1))]">{question.text}</VraagTekst>
           </div>
 
           <div className="mt-4 flex items-center justify-center gap-6">

@@ -4,6 +4,7 @@ import { Bookmark, ThumbsDown, ThumbsUp, X } from 'lucide-react';
 import { useEdition } from '../lib/edition';
 import { questionTileColor } from '../lib/tileColor';
 import SnowCap from './SnowCap';
+import VraagTekst from './VraagTekst';
 import type { Question } from '../types';
 import Wordmark from './Wordmark';
 import WeergaveKnop from './WeergaveKnop';
@@ -103,9 +104,7 @@ function FocusCard({
             </motion.div>
           </>
         )}
-        <p className="max-h-full max-w-3xl select-none overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden hyphens-auto break-words text-center font-serif text-[calc(8.5vw*var(--kaart-schaal,1))] font-bold leading-[1.08] tracking-[-0.01em] sm:text-[calc(3.75rem*var(--kaart-schaal,1))]">
-          {question.text}
-        </p>
+        <VraagTekst className="max-h-full max-w-3xl select-none hyphens-auto break-words text-center font-serif text-[calc(8.5vw*var(--kaart-schaal,1))] font-bold leading-[1.08] tracking-[-0.01em] sm:text-[calc(3.75rem*var(--kaart-schaal,1))]">{question.text}</VraagTekst>
       </div>
     </motion.div>
   );
