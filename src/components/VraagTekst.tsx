@@ -7,12 +7,18 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
  */
 export default function VraagTekst({ className = '', children }: { className?: string; children: ReactNode }) {
   const ref = useRef<HTMLParagraphElement>(null);
+  const [scrolt, setScrolt] = useState(false);
   const [meerOnder, setMeerOnder] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const meet = () => setMeerOnder(el.scrollHeight - el.clientHeight > 6 && el.scrollHeight - el.clientHeight - el.scrollTop > 6);
+    const meet = () => {
+      const teveel = el.scrollHeight - el.clientHeight;
+      // Kleine afwijkingen (regelhoogte, afronding) tellen niet: dan past de tekst gewoon.
+      setScrolt(teveel > 8);
+      setMeerOnder(teveel > 8 && teveel - el.scrollTop > 8);
+    };
     meet();
     const waarnemer = new ResizeObserver(meet);
     waarnemer.observe(el);
@@ -26,7 +32,7 @@ export default function VraagTekst({ className = '', children }: { className?: s
   return (
     <p
       ref={ref}
-      className={`overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${className}`}
+      className={`${scrolt ? 'overflow-y-auto' : 'overflow-y-visible'} [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${className}`}
       style={meerOnder ? { maskImage: 'linear-gradient(to bottom, #000 calc(100% - 3rem), transparent)' } : undefined}
     >
       {children}
