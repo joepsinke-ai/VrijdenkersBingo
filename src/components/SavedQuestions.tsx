@@ -33,13 +33,13 @@ export default function SavedQuestions({ savedIds, toggleSave, onFocusQuestion }
             key={q.id}
             className={`rounded-tile p-5 text-tile-ink ${questionTileColor(q, edition)}`}
           >
-            <p className="text-center font-serif text-[22px] font-bold leading-[1.15]">{q.text}</p>
+            <p className="hyphens-auto break-words text-center font-serif text-[calc(1.375rem*var(--kaart-schaal,1))] font-bold leading-[1.15]">{q.text}</p>
             <div className="-mb-2 -mr-2 mt-3 flex items-center justify-end gap-1">
               <button
                 type="button"
                 onClick={() => onFocusQuestion(q)}
                 aria-label="Stel deze vraag"
-                className="rounded-full p-2.5 transition-colors hover:bg-tile-ink/10"
+                className="rounded-full p-3 transition-colors hover:bg-tile-ink/10"
               >
                 <Maximize2 size={18} strokeWidth={2.2} />
               </button>
@@ -47,7 +47,7 @@ export default function SavedQuestions({ savedIds, toggleSave, onFocusQuestion }
                 type="button"
                 onClick={() => toggleSave(q.id)}
                 aria-label="Verwijderen uit bewaard"
-                className="rounded-full p-2.5 transition-colors hover:bg-tile-ink/10"
+                className="rounded-full p-3 transition-colors hover:bg-tile-ink/10"
               >
                 <Bookmark size={18} strokeWidth={2.2} fill="currentColor" />
               </button>

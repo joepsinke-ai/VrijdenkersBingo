@@ -147,3 +147,108 @@ body {
     animation: none;
   }
 }
+
+/*
+ * Hoog contrast: zwart op wit (of wit op zwart bij een donker toestel), geen pasteltinten,
+ * dikke randen. Staat vanzelf aan als het toestel om meer contrast vraagt, of via de Aa-knop.
+ * Deze regels staan onderaan, zodat ze ook het Feestdagen-thema overrulen.
+ */
+:root[data-contrast='hoog'] {
+  --color-paper: #ffffff;
+  --color-surface: #ffffff;
+  --color-ink: #000000;
+  --color-ink-soft: #000000;
+  --color-line: #000000;
+  --color-band: #ffffff;
+  --color-wash: #ffffff;
+  --color-accent: #a30000;
+  --color-accent-deep: #8a0000;
+  --color-on-accent: #ffffff;
+  --color-brand: #a30000;
+  --color-tile-ink: #000000;
+  --color-tile-lilac: #ffffff;
+  --color-tile-butter: #ffffff;
+  --color-tile-mint: #ffffff;
+  --color-tile-peach: #ffffff;
+  --color-tile-sky: #ffffff;
+  --color-tile-rose: #ffffff;
+  --color-tile-lavender: #ffffff;
+  --shadow-tile: none;
+  --shadow-float: 0 0 0 2px #000000;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-contrast='hoog'] {
+    --color-paper: #000000;
+    --color-surface: #000000;
+    --color-ink: #ffffff;
+    --color-ink-soft: #ffffff;
+    --color-line: #ffffff;
+    --color-band: #000000;
+    --color-wash: #000000;
+    --color-accent: #ff8a85;
+    --color-accent-deep: #ff8a85;
+    --color-on-accent: #000000;
+    --color-brand: #ff8a85;
+    --shadow-float: 0 0 0 2px #ffffff;
+  }
+}
+
+/* De Feestdagen-editie staat altijd donker: zwart met goud. */
+:root[data-contrast='hoog'][data-theme='feestdagen'] {
+  --color-paper: #000000;
+  --color-surface: #000000;
+  --color-ink: #ffffff;
+  --color-ink-soft: #ffffff;
+  --color-line: #ffffff;
+  --color-band: #000000;
+  --color-wash: #000000;
+  --color-accent: #ffd45c;
+  --color-accent-deep: #ffd45c;
+  --color-on-accent: #000000;
+  --color-brand: #ffd45c;
+  --shadow-float: 0 0 0 2px #ffffff;
+}
+
+/* Kaarten en kaders: 2px rand, donkere rand op de witte tegel. */
+:root[data-contrast='hoog'] .rounded-tile {
+  border-width: 2px;
+  border-style: solid;
+  border-color: var(--color-tile-ink);
+}
+:root[data-contrast='hoog'] .rounded-tile.bg-wash,
+:root[data-contrast='hoog'] .rounded-tile.bg-surface {
+  border-color: var(--color-ink);
+}
+
+/* Omlijnde knoppen en labels: volle rand in plaats van een lichte. */
+:root[data-contrast='hoog'] :is([class*='border-ink/'], [class*='border-line'], [class*='border-current/']):not(.rounded-tile) {
+  border-color: var(--color-ink);
+  border-width: 2px;
+}
+:root[data-contrast='hoog'] [class*='border-tile-ink/']:not(.rounded-tile) {
+  border-color: var(--color-tile-ink);
+  border-width: 2px;
+}
+/* Gekozen keuzetegel: volledig gevuld, zodat 'gekozen' niet alleen aan een kleur hangt. */
+:root[data-contrast='hoog'] button[aria-pressed='true'] {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+}
+/* Uitgeschakelde knop blijft leesbaar. */
+:root[data-contrast='hoog'] button:disabled {
+  opacity: 1;
+  border-style: dashed;
+}
+:root[data-contrast='hoog'] :focus-visible {
+  outline: 4px solid var(--color-ink);
+  outline-offset: 3px;
+}
+:root[data-contrast='hoog'] .snowflake {
+  display: none;
+}
+
+/* Grotere tekst (liggend): de icoonknoppen op de kaart draaien om hun eigen as met de tekst mee. */
+:root[data-liggend] .draai-mee {
+  rotate: 90deg;
+}

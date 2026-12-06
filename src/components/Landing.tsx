@@ -6,6 +6,7 @@ import { questionTileColor } from '../lib/tileColor';
 import type { Category, Edition, Question } from '../types';
 import FloatingBar from './FloatingBar';
 import Wordmark from './Wordmark';
+import WeergaveKnop from './WeergaveKnop';
 
 const steps = [
   { title: 'Stem af', text: 'Kies met wie je bent en wat voor gesprek je wilt.' },
@@ -39,7 +40,10 @@ export default function Landing({ onStart }: Props) {
   const festiveHref = `/feestdagen${previewRequested() ? '?preview=1' : ''}`;
   return (
     <div className="min-h-dvh pb-28">
-      <header className="overflow-x-clip bg-band px-6 pt-6">
+      <header className="relative overflow-x-clip bg-band px-6 pt-6">
+        <div className="absolute right-3 top-3 z-30">
+          <WeergaveKnop />
+        </div>
         <div className="mx-auto flex w-full max-w-lg flex-col items-center text-center">
           <Wordmark />
           <motion.div
