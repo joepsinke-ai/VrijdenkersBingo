@@ -80,7 +80,7 @@ export default function ContextIntake({ initial, onComplete, onHome }: Props) {
   const [moods, setMoods] = useState<MoodIntake[]>(initial?.moods?.length ? initial.moods : ['Luchtig', 'Verdiepend']);
 
   const canSubmit = Boolean(company && moods.length > 0);
-  const waitLabel = !company ? 'Kies eerst met wie je zit' : 'Kies nog een soort gesprek';
+  const waitLabel = !company ? 'Kies eerst met wie je bent' : 'Kies nog een soort gesprek';
 
   const toggleMood = (mood: MoodIntake) =>
     setMoods((current) => (current.includes(mood) ? current.filter((m) => m !== mood) : [...current, mood]));
@@ -109,7 +109,7 @@ export default function ContextIntake({ initial, onComplete, onHome }: Props) {
       </motion.div>
 
       <div className="flex flex-col gap-8">
-        <Question title="Met wie zit je?" hint="Selecteer hier één optie">
+        <Question title="Met wie ben je?" hint="Selecteer hier één optie">
           {companyOptions.map((option) => (
             <OptionTile key={option.value} option={option} selected={option.value === company} onSelect={setCompany} />
           ))}
