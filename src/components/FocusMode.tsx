@@ -159,8 +159,8 @@ export default function FocusMode({ question, upcoming = [], saved, onClose, onT
 
         <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-center justify-between px-6 pt-5 text-tile-ink">
           <Wordmark className="text-tile-ink/70" />
-          <div className="pointer-events-auto flex items-center gap-1">
-            <WeergaveKnop />
+          <div className="pointer-events-auto flex flex-col items-end gap-2">
+            <div className="flex items-center gap-1">
             <button
               type="button"
               onClick={onToggleSave}
@@ -177,6 +177,8 @@ export default function FocusMode({ question, upcoming = [], saved, onClose, onT
             >
               <X size={22} strokeWidth={2.2} />
             </button>
+            </div>
+            <WeergaveKnop className="mr-1.5" />
           </div>
         </div>
       </div>
