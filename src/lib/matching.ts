@@ -19,11 +19,11 @@ const moodMap: Record<MoodIntake, Mood[]> = {
 function scoreAndSort(pool: Question[], interactions: InteractionStore, duo: boolean): Question[] {
   return pool
     .map((q) => {
-      const interaction = interactions[q.id] ?? { likes: 0, dislikes: 0, saved: false };
+      const rating = interactions[q.id]?.rating;
       let score = 0;
       if (duo && q.company === 'Duo') score += 2;
-      score += interaction.likes * 2;
-      score -= interaction.dislikes * 1.5;
+      if (rating === 'up') score += 2;
+      else if (rating === 'down') score -= 1.5;
       score += Math.random() * 1.5;
       return { q, score };
     })

@@ -6,13 +6,13 @@ import { buildStack } from '../lib/matching';
 import FocusMode from './FocusMode';
 import QuestionCard, { type QuestionCardHandle } from './QuestionCard';
 import type { SeenResult } from '../lib/feedback';
-import type { IntakeContext, InteractionStore, Question } from '../types';
+import type { IntakeContext, InteractionStore, Question, Rating } from '../types';
 
 interface Props {
   context: IntakeContext;
   interactions: InteractionStore;
-  like: (id: number) => void;
-  dislike: (id: number) => void;
+  rate: (id: number, rating: Rating) => void;
+  ratingOf: (id: number) => Rating | null;
   toggleSave: (id: number) => void;
   isSaved: (id: number) => boolean;
   /** Voor de feedback: welke vragen iemand deze sessie zag. */
@@ -25,8 +25,8 @@ interface Props {
 export default function CardStack({
   context,
   interactions,
-  like,
-  dislike,
+  rate,
+  ratingOf,
   toggleSave,
   isSaved,
   onSeen,
@@ -41,23 +41,18 @@ export default function CardStack({
 
   const top = queue[0];
 
-  // Called by QuestionCard once its fly-out animation finishes — for both
-  // drag-released and button-triggered swipes, so the rating and queue only
-  // advance after the card has actually left the screen.
-  const commitSwipe = (direction: 'left' | 'right') => {
+  // Swipen (slepen of pijltjestoets) gaat alleen naar de volgende vraag. Feedback geef je
+  // los daarvan met de duimpjes. Wordt aangeroepen als de wegvlieg-animatie klaar is.
+  const commitSwipe = () => {
     swipeLockRef.current = false;
     const swiped = queue[0];
     if (!swiped) return;
     if (queue.length <= 1) setFocusOpen(false);
-    // Eerst het duimpje opslaan, daarna de kaart van de stapel halen: twee aparte stappen,
-    // zodat React App niet bijwerkt terwijl CardStack nog bezig is.
-    if (direction === 'right') like(swiped.id);
-    else dislike(swiped.id);
-    onSeen(swiped, direction === 'right' ? 'up' : 'down');
+    onSeen(swiped, ratingOf(swiped.id) ?? 'none');
     setQueue((q) => (q[0]?.id === swiped.id ? q.slice(1) : q));
   };
 
-  const handleButtonSwipe = (direction: 'left' | 'right') => {
+  const swipeTop = (direction: 'left' | 'right') => {
     if (!top || swipeLockRef.current) return;
     const handle = cardHandles.current.get(top.id);
     if (!handle) return;
@@ -67,7 +62,7 @@ export default function CardStack({
 
   const handleSkip = () => {
     if (!top || swipeLockRef.current) return;
-    onSeen(top, 'skipped');
+    onSeen(top, ratingOf(top.id) ?? 'none');
     setQueue((q) => q.slice(1));
   };
 
@@ -86,7 +81,7 @@ export default function CardStack({
       const target = e.target as HTMLElement | null;
       if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
       e.preventDefault();
-      handleButtonSwipe(wel ? 'right' : 'left');
+      swipeTop(wel ? 'right' : 'left');
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
@@ -111,8 +106,9 @@ export default function CardStack({
                   isTop={i === 0}
                   stackDepth={i}
                   saved={isSaved(q.id)}
+                  rating={ratingOf(q.id)}
                   onSwipe={commitSwipe}
-                  onChoose={handleButtonSwipe}
+                  onRate={(rating) => rate(q.id, rating)}
                   onSkip={handleSkip}
                   onToggleSave={() => toggleSave(q.id)}
                   onFocus={() => setFocusOpen(true)}

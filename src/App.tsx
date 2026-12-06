@@ -31,7 +31,7 @@ function AppBody() {
   const [lastContext, setLastContext] = useState<IntakeContext | null>(null);
   const [tab, setTab] = useState<Tab>('deck');
   const [focusQuestion, setFocusQuestion] = useState<Question | null>(null);
-  const { store, like, dislike, toggleSave, isSaved, savedIds } = useInteractions();
+  const { store, rate, ratingOf, toggleSave, isSaved, savedIds } = useInteractions();
 
   // Feedback: de vragen van deze sessie (niet bewaard) en of het eenmalige verzoek al geweest is.
   const currentEdition = useEdition();
@@ -86,8 +86,8 @@ function AppBody() {
         <CardStack
           context={context}
           interactions={store}
-          like={like}
-          dislike={dislike}
+          rate={rate}
+          ratingOf={ratingOf}
           toggleSave={toggleSave}
           isSaved={isSaved}
           onSeen={(question, result) => setSeen((prev) => [...prev, { question, result }])}
