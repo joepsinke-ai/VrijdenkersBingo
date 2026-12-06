@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEdition } from '../lib/edition';
+import { useWeergave } from '../lib/weergave';
 import { buildStack } from '../lib/matching';
 import FocusMode from './FocusMode';
 import QuestionCard, { type QuestionCardHandle } from './QuestionCard';
@@ -27,6 +28,7 @@ export default function CardStack({
   isSaved,
 }: Props) {
   const edition = useEdition();
+  const { liggend } = useWeergave();
   const [queue, setQueue] = useState<Question[]>(() => buildStack(context, interactions, edition));
   // Per vraag-id, zodat een verdwijnende kaart de koppeling van de nieuwe bovenste kaart niet wist.
   const cardHandles = useRef(new Map<number, QuestionCardHandle>());
@@ -71,11 +73,14 @@ export default function CardStack({
     if (focusOpen) return;
     const handleKey = (e: KeyboardEvent) => {
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.repeat) return;
-      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      // Bij 'Grotere tekst' staat de kaart op zijn kant: omlaag is wel, omhoog is niet.
+      const wel = e.key === 'ArrowRight' || (liggend && e.key === 'ArrowDown');
+      const niet = e.key === 'ArrowLeft' || (liggend && e.key === 'ArrowUp');
+      if (!wel && !niet) return;
       const target = e.target as HTMLElement | null;
       if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
       e.preventDefault();
-      handleButtonSwipe(e.key === 'ArrowRight' ? 'right' : 'left');
+      handleButtonSwipe(wel ? 'right' : 'left');
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);

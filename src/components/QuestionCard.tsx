@@ -107,7 +107,8 @@ const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard
           </>
         )}
 
-        <div className="relative z-10 flex h-full flex-col">
+        <div className={`relative z-10 flex h-full ${liggend ? 'flex-row' : 'flex-col'}`}>
+          <div className="flex min-h-0 min-w-0 flex-1 flex-col">
           <div className="-mx-3 -mt-3 flex min-h-11 items-start justify-between">
             <button
               type="button"
@@ -131,7 +132,16 @@ const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard
             <VraagTekst className="max-h-full w-full hyphens-auto break-words text-center font-serif text-[calc(1.875rem*var(--kaart-schaal,1))] font-bold leading-[1.12] tracking-[-0.01em] sm:text-[calc(2.125rem*var(--kaart-schaal,1))]">{question.text}</VraagTekst>
           </div>
 
-          <div className="mt-4 flex items-center justify-center gap-6">
+          </div>
+
+          {/* Liggend: de knoppen staan als kolom links, zodat boven (niet) en onder (wel) bij de veegrichting passen. */}
+          <div
+            className={
+              liggend
+                ? 'order-first -ml-2 mr-1 flex flex-col items-center justify-center gap-6'
+                : 'mt-4 flex items-center justify-center gap-6'
+            }
+          >
             <button
               type="button"
               aria-label="Niet mijn ding"

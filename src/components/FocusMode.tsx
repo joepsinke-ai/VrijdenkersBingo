@@ -126,14 +126,18 @@ export default function FocusMode({ question, upcoming = [], saved, onClose, onT
       if (e.key === 'Escape') {
         e.preventDefault();
         onClose();
-      } else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !e.repeat) {
+      } else if (!e.repeat) {
+        // Bij 'Grotere tekst' staat de kaart op zijn kant: omlaag is wel, omhoog is niet.
+        const wel = e.key === 'ArrowRight' || (liggend && e.key === 'ArrowDown');
+        const niet = e.key === 'ArrowLeft' || (liggend && e.key === 'ArrowUp');
+        if (!wel && !niet) return;
         e.preventDefault();
-        cardHandles.current.get(question.id)?.flyOut(e.key === 'ArrowRight' ? 'right' : 'left');
+        cardHandles.current.get(question.id)?.flyOut(wel ? 'right' : 'left');
       }
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [onClose, question.id]);
+  }, [onClose, question.id, liggend]);
 
   return (
     <motion.div
