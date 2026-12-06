@@ -102,12 +102,12 @@ const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard
         )}
 
         <div className="relative z-10 flex h-full flex-col">
-          <div className="-mx-2 -mt-2 flex min-h-11 items-start justify-between">
+          <div className="-mx-3 -mt-3 flex min-h-11 items-start justify-between">
             <button
               type="button"
               onClick={onToggleSave}
               aria-label="Vraag opslaan"
-              className="rounded-full p-2.5 transition-colors hover:bg-tile-ink/10"
+              className="rounded-full p-3 transition-colors hover:bg-tile-ink/10"
             >
               <Bookmark size={20} strokeWidth={2.2} fill={saved ? 'currentColor' : 'none'} />
             </button>
@@ -115,14 +115,14 @@ const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard
               type="button"
               onClick={onFocus}
               aria-label="Stel deze vraag"
-              className="rounded-full p-2.5 transition-colors hover:bg-tile-ink/10"
+              className="rounded-full p-3 transition-colors hover:bg-tile-ink/10"
             >
               <Maximize2 size={20} strokeWidth={2.2} />
             </button>
           </div>
 
-          <div className="flex flex-1 items-center">
-            <p className="w-full text-center font-serif text-[30px] font-bold leading-[1.12] tracking-[-0.01em] sm:text-[34px]">
+          <div className="flex min-h-0 flex-1 items-center">
+            <p className="max-h-full w-full overflow-y-auto hyphens-auto break-words text-center font-serif text-[calc(1.875rem*var(--kaart-schaal,1))] font-bold leading-[1.12] tracking-[-0.01em] sm:text-[calc(2.125rem*var(--kaart-schaal,1))]">
               {question.text}
             </p>
           </div>
@@ -132,25 +132,25 @@ const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard
               type="button"
               aria-label="Niet mijn ding"
               onClick={() => onChoose('left')}
-              className="flex h-14 w-14 items-center justify-center rounded-full border border-tile-ink/40 transition-[transform,background-color] hover:bg-tile-ink/10 active:scale-95"
+              className="flex h-16 w-16 items-center justify-center rounded-full border-[1.5px] border-tile-ink/50 transition-[transform,background-color] hover:bg-tile-ink/10 active:scale-95"
             >
-              <ThumbsDown size={22} strokeWidth={2.2} />
+              <ThumbsDown size={26} strokeWidth={2.2} />
             </button>
             <button
               type="button"
               aria-label="Nieuwe vraag"
               onClick={onSkip}
-              className="flex h-11 w-11 items-center justify-center rounded-full transition-[transform,background-color] hover:bg-tile-ink/10 active:scale-95"
+              className="flex h-12 w-12 items-center justify-center rounded-full transition-[transform,background-color] hover:bg-tile-ink/10 active:scale-95"
             >
-              <ArrowRight size={20} strokeWidth={2.2} />
+              <ArrowRight size={24} strokeWidth={2.2} />
             </button>
             <button
               type="button"
               aria-label="Wel mijn ding"
               onClick={() => onChoose('right')}
-              className="flex h-14 w-14 items-center justify-center rounded-full border border-tile-ink/40 transition-[transform,background-color] hover:bg-tile-ink/10 active:scale-95"
+              className="flex h-16 w-16 items-center justify-center rounded-full border-[1.5px] border-tile-ink/50 transition-[transform,background-color] hover:bg-tile-ink/10 active:scale-95"
             >
-              <ThumbsUp size={22} strokeWidth={2.2} />
+              <ThumbsUp size={26} strokeWidth={2.2} />
             </button>
           </div>
         </div>

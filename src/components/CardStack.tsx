@@ -85,7 +85,7 @@ export default function CardStack({
 
   return (
     <div className="flex flex-1 flex-col">
-      <div className="relative mx-auto mb-4 w-full max-w-md flex-1" style={{ minHeight: 420 }}>
+      <div className="relative mx-auto mb-4 w-full max-w-md flex-1" style={{ minHeight: 'calc(420px * var(--kaart-schaal, 1))' }}>
         <AnimatePresence mode="popLayout">
           {visible.length > 0 ? (
             visible

@@ -5,6 +5,7 @@ import { useEdition } from '../lib/edition';
 import type { CompanyIntake, IntakeContext, MoodIntake } from '../types';
 import FloatingBar from './FloatingBar';
 import Wordmark from './Wordmark';
+import WeergaveKnop from './WeergaveKnop';
 
 interface Option<T extends string> {
   value: T;
@@ -102,6 +103,7 @@ export default function ContextIntake({ initial, onComplete, onHome }: Props) {
             <ChevronLeft size={22} strokeWidth={2} />
           </button>
           <Wordmark />
+          <WeergaveKnop className="ml-auto" />
         </div>
         <h1 className="mt-6 font-serif text-[38px] font-extrabold leading-[1.05] tracking-[-0.02em]">Even afstemmen</h1>
       </motion.div>

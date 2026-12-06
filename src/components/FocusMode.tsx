@@ -6,6 +6,7 @@ import { questionTileColor } from '../lib/tileColor';
 import SnowCap from './SnowCap';
 import type { Question } from '../types';
 import Wordmark from './Wordmark';
+import WeergaveKnop from './WeergaveKnop';
 
 interface Props {
   question: Question;
@@ -102,7 +103,7 @@ function FocusCard({
             </motion.div>
           </>
         )}
-        <p className="max-w-3xl select-none text-center font-serif text-[8.5vw] font-bold leading-[1.08] tracking-[-0.01em] sm:text-6xl">
+        <p className="max-h-full max-w-3xl select-none overflow-y-auto hyphens-auto break-words text-center font-serif text-[calc(8.5vw*var(--kaart-schaal,1))] font-bold leading-[1.08] tracking-[-0.01em] sm:text-[calc(3.75rem*var(--kaart-schaal,1))]">
           {question.text}
         </p>
       </div>
@@ -159,11 +160,12 @@ export default function FocusMode({ question, upcoming = [], saved, onClose, onT
         <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-center justify-between px-6 pt-5 text-tile-ink">
           <Wordmark className="text-tile-ink/70" />
           <div className="pointer-events-auto flex items-center gap-1">
+            <WeergaveKnop />
             <button
               type="button"
               onClick={onToggleSave}
               aria-label="Vraag opslaan"
-              className="rounded-full p-2.5 transition-colors hover:bg-tile-ink/10"
+              className="rounded-full p-3 transition-colors hover:bg-tile-ink/10"
             >
               <Bookmark size={20} strokeWidth={2.2} fill={saved ? 'currentColor' : 'none'} />
             </button>
@@ -171,7 +173,7 @@ export default function FocusMode({ question, upcoming = [], saved, onClose, onT
               type="button"
               onClick={onClose}
               aria-label="Focusmodus sluiten"
-              className="rounded-full p-2.5 transition-colors hover:bg-tile-ink/10"
+              className="rounded-full p-3 transition-colors hover:bg-tile-ink/10"
             >
               <X size={22} strokeWidth={2.2} />
             </button>
