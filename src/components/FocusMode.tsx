@@ -85,7 +85,7 @@ function FocusCard({
         } ${questionTileColor(question, edition)}`}
       >
         {edition === 'feestdagen' && <SnowCap />}
-        <VraagTekst className="max-h-full max-w-3xl select-none hyphens-auto break-words text-center font-serif text-[calc(8.5vw*var(--kaart-schaal,1))] font-bold leading-[1.08] tracking-[-0.01em] sm:text-[calc(3.75rem*var(--kaart-schaal,1))]">{question.text}</VraagTekst>
+        <VraagTekst className="max-h-full max-w-3xl select-none hyphens-auto break-words text-center font-serif text-[calc(8.5vw*var(--kaart-schaal,1)*var(--tekst-fit,1))] font-bold leading-[1.08] tracking-[-0.01em] sm:text-[calc(3.75rem*var(--kaart-schaal,1)*var(--tekst-fit,1))]">{question.text}</VraagTekst>
       </div>
     </motion.div>
   );

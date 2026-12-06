@@ -1,41 +1,46 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { useWeergave } from '../lib/weergave';
 
 /**
- * Tekst van een vraag. Past hij niet in de kaart (grote letters, klein scherm), dan scrolt hij
- * binnen de kaart en vervaagt de onderkant zolang er nog tekst onder zit.
- * Een afwijking van een paar pixels telt niet als overflow.
+ * Tekst van een vraag. Past hij niet in de kaart (grote letters, klein scherm), dan wordt het
+ * lettertype stapje voor stapje kleiner tot alles erin past. Er wordt dus nooit gescrold of vervaagd.
  */
+const STAP = 0.06;
+const MIN_SCHAAL = 0.45;
+// Letters steken een paar pixels buiten de regelhoogte uit: dat telt niet als 'past niet'.
+const MARGE = 2;
+
 function VraagTekstInner({ className = '', children }: { className?: string; children: ReactNode }) {
   const ref = useRef<HTMLParagraphElement>(null);
-  const [scrolt, setScrolt] = useState(false);
-  const [meerOnder, setMeerOnder] = useState(false);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = ref.current;
-    if (!el) return;
-    const meet = () => {
-      const teveel = el.scrollHeight - el.clientHeight;
-      // Kleine afwijkingen (regelhoogte, afronding) tellen niet: dan past de tekst gewoon.
-      setScrolt(teveel > 8);
-      setMeerOnder(teveel > 8 && teveel - el.scrollTop > 8);
+    const vak = el?.parentElement;
+    if (!el || !vak) return;
+    const pas = () => {
+      let schaal = 1;
+      el.style.setProperty('--tekst-fit', '1');
+      while (schaal > MIN_SCHAAL && el.scrollHeight - vak.clientHeight > MARGE) {
+        schaal = Math.max(MIN_SCHAAL, schaal - STAP);
+        el.style.setProperty('--tekst-fit', schaal.toFixed(2));
+      }
     };
-    meet();
-    const waarnemer = new ResizeObserver(meet);
-    waarnemer.observe(el);
-    el.addEventListener('scroll', meet, { passive: true });
+    pas();
+    // Opnieuw passen als het vak van maat verandert, of als het lettertype klaar is met laden.
+    const waarnemer = new ResizeObserver(pas);
+    waarnemer.observe(vak);
+    let weg = false;
+    void document.fonts?.ready.then(() => {
+      if (!weg) pas();
+    });
     return () => {
+      weg = true;
       waarnemer.disconnect();
-      el.removeEventListener('scroll', meet);
     };
   }, [children]);
 
   return (
-    <p
-      ref={ref}
-      className={`${scrolt ? 'overflow-y-auto' : 'overflow-y-visible'} [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${className}`}
-      style={meerOnder ? { maskImage: 'linear-gradient(to bottom, #000 calc(100% - 3rem), transparent)' } : undefined}
-    >
+    <p ref={ref} className={className}>
       {children}
     </p>
   );
