@@ -6,7 +6,7 @@ import { useWeergave } from '../lib/weergave';
  * 'Aa'-knop met een klein paneel: tekstgrootte (A− / A+) en hoog contrast.
  * De keuze blijft op het apparaat bewaard.
  */
-export default function WeergaveKnop({ className = '' }: { className?: string }) {
+export default function WeergaveKnop({ className = '', kaal = false }: { className?: string; /** Zonder rand, als de icoonknoppen op de kaart (grote weergave). */ kaal?: boolean }) {
   const [open, setOpen] = useState(false);
   const wrapper = useRef<HTMLDivElement>(null);
   const paneelId = useId();
@@ -43,7 +43,11 @@ export default function WeergaveKnop({ className = '' }: { className?: string })
         aria-expanded={open}
         aria-controls={open ? paneelId : undefined}
         aria-label="Weergave: tekstgrootte en contrast"
-        className="flex h-11 min-w-11 items-center justify-center rounded-full border border-current/30 px-2 font-serif text-base font-bold leading-none transition-colors hover:border-current"
+        className={`flex items-center justify-center rounded-full font-serif text-base font-bold leading-none transition-colors ${
+          kaal
+            ? 'h-[46px] w-[46px] hover:bg-tile-ink/10'
+            : 'h-11 min-w-11 border border-current/30 px-2 hover:border-current'
+        }`}
       >
         A<span className="text-xs">a</span>
       </button>

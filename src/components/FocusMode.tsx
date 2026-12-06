@@ -178,7 +178,7 @@ export default function FocusMode({ question, upcoming = [], saved, onClose, onT
               <X size={22} strokeWidth={2.2} />
             </button>
             </div>
-            <WeergaveKnop className="mr-1.5" />
+            <WeergaveKnop kaal />
           </div>
         </div>
       </div>
