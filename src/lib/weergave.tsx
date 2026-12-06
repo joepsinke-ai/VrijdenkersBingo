@@ -1,28 +1,19 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
-/** Tekstgrootte op de kaartjes: vier stappen, opgeslagen als index. */
-export const TEKST_STAPPEN = [
-  { schaal: 1, naam: 'Normaal' },
-  { schaal: 1.15, naam: 'Groot' },
-  { schaal: 1.3, naam: 'Extra groot' },
-  { schaal: 1.45, naam: 'Maximaal' },
-] as const;
+/** Bij liggend lezen wordt de vraagtekst een stuk groter (en 90° gedraaid). */
+export const LIGGEND_SCHAAL = 1.45;
 
 const KEY = 'vrijdenkers.weergave.v1';
 
 interface Opgeslagen {
-  tekst: number;
+  liggend: boolean;
   /** null: volg het apparaat (prefers-contrast: more). */
   contrast: boolean | null;
 }
 
 interface Weergave {
-  tekst: number;
-  tekstNaam: string;
-  kleinerMogelijk: boolean;
-  groterMogelijk: boolean;
-  kleiner: () => void;
-  groter: () => void;
+  liggend: boolean;
+  setLiggend: (aan: boolean) => void;
   hoogContrast: boolean;
   setHoogContrast: (aan: boolean) => void;
 }
@@ -32,13 +23,12 @@ function lees(): Opgeslagen {
     const ruw = window.localStorage.getItem(KEY);
     if (ruw) {
       const waarde = JSON.parse(ruw) as Partial<Opgeslagen>;
-      const tekst = Number.isInteger(waarde.tekst) ? Math.min(Math.max(waarde.tekst!, 0), TEKST_STAPPEN.length - 1) : 0;
-      return { tekst, contrast: typeof waarde.contrast === 'boolean' ? waarde.contrast : null };
+      return { liggend: waarde.liggend === true, contrast: typeof waarde.contrast === 'boolean' ? waarde.contrast : null };
     }
   } catch {
     // localStorage kan onbeschikbaar zijn: dan werken de standaardwaarden.
   }
-  return { tekst: 0, contrast: null };
+  return { liggend: false, contrast: null };
 }
 
 const WeergaveContext = createContext<Weergave | null>(null);
@@ -60,7 +50,7 @@ export function WeergaveProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const root = document.documentElement;
-    root.style.setProperty('--kaart-schaal', String(TEKST_STAPPEN[opgeslagen.tekst].schaal));
+    root.style.setProperty('--kaart-schaal', String(opgeslagen.liggend ? LIGGEND_SCHAAL : 1));
     if (hoogContrast) root.dataset.contrast = 'hoog';
     else delete root.dataset.contrast;
     try {
@@ -70,27 +60,14 @@ export function WeergaveProvider({ children }: { children: ReactNode }) {
     }
   }, [opgeslagen, hoogContrast]);
 
-  const stap = useCallback(
-    (delta: number) =>
-      setOpgeslagen((huidig) => ({
-        ...huidig,
-        tekst: Math.min(Math.max(huidig.tekst + delta, 0), TEKST_STAPPEN.length - 1),
-      })),
-    [],
-  );
-
   const waarde = useMemo<Weergave>(
     () => ({
-      tekst: opgeslagen.tekst,
-      tekstNaam: TEKST_STAPPEN[opgeslagen.tekst].naam,
-      kleinerMogelijk: opgeslagen.tekst > 0,
-      groterMogelijk: opgeslagen.tekst < TEKST_STAPPEN.length - 1,
-      kleiner: () => stap(-1),
-      groter: () => stap(1),
+      liggend: opgeslagen.liggend,
+      setLiggend: (aan) => setOpgeslagen((huidig) => ({ ...huidig, liggend: aan })),
       hoogContrast,
       setHoogContrast: (aan) => setOpgeslagen((huidig) => ({ ...huidig, contrast: aan })),
     }),
-    [opgeslagen.tekst, hoogContrast, stap],
+    [opgeslagen.liggend, hoogContrast],
   );
 
   return <WeergaveContext.Provider value={waarde}>{children}</WeergaveContext.Provider>;

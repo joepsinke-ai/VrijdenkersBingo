@@ -2,6 +2,7 @@ import { useEffect, useImperativeHandle, useRef, type Ref } from 'react';
 import { AnimatePresence, animate, motion, useMotionValue, useTransform, type PanInfo } from 'framer-motion';
 import { Bookmark, ThumbsDown, ThumbsUp, X } from 'lucide-react';
 import { useEdition } from '../lib/edition';
+import { useWeergave } from '../lib/weergave';
 import { questionTileColor } from '../lib/tileColor';
 import SnowCap from './SnowCap';
 import VraagTekst from './VraagTekst';
@@ -40,6 +41,7 @@ function FocusCard({
 }) {
   const isTop = depth === 0;
   const edition = useEdition();
+  const { liggend } = useWeergave();
   const x = useMotionValue(0);
   const rotate = useTransform(x, [-220, 0, 220], [-10, 0, 10]);
   const likeOpacity = useTransform(x, [16, 110], [0, 1]);
@@ -81,7 +83,7 @@ function FocusCard({
     >
       <div
         aria-hidden={!isTop}
-        className={`relative flex h-full w-full items-center justify-center overflow-hidden rounded-tile p-8 text-tile-ink shadow-tile ${
+        className={`relative flex h-full w-full items-center justify-center overflow-hidden rounded-tile p-8 ${liggend ? 'pt-28' : ''} text-tile-ink shadow-tile ${
           edition === 'feestdagen' ? 'border-[1.5px] border-accent' : 'border border-tile-ink/15'
         } ${questionTileColor(question, edition)}`}
       >

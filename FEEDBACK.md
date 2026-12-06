@@ -16,9 +16,9 @@ Legenda: ✅ Gedaan (staat live) · 🔄 Deels gedaan / nog verfijnen · 📋 Op
 
 ## Toegankelijkheid
 
-- ✅ In- en uitzoomknoppen, zodat je de tekst op de kaartjes groter of kleiner kunt maken zonder de zoom van je browser of telefoon. — 'Aa'-knop met A−/A+ in vier stappen (Normaal t/m Maximaal), onthouden op het apparaat.
+- ✅ Tekst op de kaartjes groter kunnen maken zonder de zoom van je browser of telefoon. — 'Aa'-knop met schakelaar 'Liggend lezen': de vraag draait 90° naar rechts en wordt een stuk groter, zodat je de telefoon op zijn kant kunt houden. (Eerst stond er A−/A+ in vier stappen; dat is vervangen.)
 - 📋 Goed werken met een schermlezer (VoiceOver, TalkBack): elke knop en keuze krijgt een duidelijke naam, en een nieuwe vraag wordt voorgelezen.
-- ✅ Hoog-contrastmodus: zwart-wit zonder pasteltinten, met dikkere randen. Liefst ook automatisch aan als het apparaat om meer contrast vraagt. — schakelaar in dezelfde 'Aa'-knop; staat vanzelf aan bij 'meer contrast' op het toestel.
+- ✅ Hoog-contrastmodus: zwart-wit zonder pasteltinten, met dikkere randen. Liefst ook automatisch aan als het apparaat om meer contrast vraagt. — schakelaar in hetzelfde 'Aa'-paneel; staat vanzelf aan bij 'meer contrast' op het toestel.
 
 ## Gezelschap, Locatie & Stemming
 
