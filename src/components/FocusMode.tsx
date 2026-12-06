@@ -1,6 +1,6 @@
 import { useEffect, useImperativeHandle, useRef, type Ref } from 'react';
 import { AnimatePresence, animate, motion, useMotionValue, useTransform, type PanInfo } from 'framer-motion';
-import { Bookmark, ThumbsDown, ThumbsUp, X } from 'lucide-react';
+import { Bookmark, X } from 'lucide-react';
 import { useEdition } from '../lib/edition';
 import { useWeergave } from '../lib/weergave';
 import { questionTileColor } from '../lib/tileColor';
@@ -27,7 +27,7 @@ interface FocusCardHandle {
   flyOut: (direction: 'left' | 'right') => void;
 }
 
-/** Eén kaart in de stapel. Alleen de bovenste (depth 0) is sleepbaar en toont stempels. */
+/** Eén kaart in de stapel. Alleen de bovenste (depth 0) is sleepbaar. */
 function FocusCard({
   question,
   depth,
@@ -44,10 +44,6 @@ function FocusCard({
   const { liggend } = useWeergave();
   const x = useMotionValue(0);
   const rotate = useTransform(x, [-220, 0, 220], [-10, 0, 10]);
-  const likeOpacity = useTransform(x, [16, 110], [0, 1]);
-  const likeScale = useTransform(x, [16, 110], [0.75, 1]);
-  const dislikeOpacity = useTransform(x, [-110, -16], [1, 0]);
-  const dislikeScale = useTransform(x, [-110, -16], [1, 0.75]);
   const busy = useRef(false);
   const canSwipe = isTop && !!onSwipe;
 
@@ -89,24 +85,6 @@ function FocusCard({
         } ${questionTileColor(question, edition)}`}
       >
         {edition === 'feestdagen' && <SnowCap />}
-        {canSwipe && (
-          <>
-            <motion.div
-              style={{ opacity: likeOpacity, scale: likeScale }}
-              className="draai-mee pointer-events-none absolute left-1/2 top-24 z-20 flex -translate-x-1/2 rotate-[-5deg] items-center gap-2 whitespace-nowrap rounded-full bg-tile-ink px-5 py-2.5 text-[#fffdfb]"
-            >
-              <ThumbsUp size={20} strokeWidth={2.5} />
-              <span className="text-base font-bold">Wel mijn ding</span>
-            </motion.div>
-            <motion.div
-              style={{ opacity: dislikeOpacity, scale: dislikeScale }}
-              className="draai-mee pointer-events-none absolute left-1/2 top-24 z-20 flex -translate-x-1/2 rotate-[5deg] items-center gap-2 whitespace-nowrap rounded-full bg-tile-ink px-5 py-2.5 text-[#fffdfb]"
-            >
-              <ThumbsDown size={20} strokeWidth={2.5} />
-              <span className="text-base font-bold">Niet mijn ding</span>
-            </motion.div>
-          </>
-        )}
         <VraagTekst className="max-h-full max-w-3xl select-none hyphens-auto break-words text-center font-serif text-[calc(8.5vw*var(--kaart-schaal,1))] font-bold leading-[1.08] tracking-[-0.01em] sm:text-[calc(3.75rem*var(--kaart-schaal,1))]">{question.text}</VraagTekst>
       </div>
     </motion.div>

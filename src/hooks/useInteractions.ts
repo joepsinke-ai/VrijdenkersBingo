@@ -1,35 +1,52 @@
 import { useCallback } from 'react';
 import { useLocalStorage } from './useLocalStorage';
-import type { InteractionStore } from '../types';
+import type { InteractionStore, Rating } from '../types';
 
-const STORAGE_KEY = 'vrijdenkers.interactions.v1';
+const STORAGE_KEY = 'vrijdenkers.interactions.v2';
+// Oudere versie bewaarde duimpjes als tellers die bij het swipen werden opgehoogd; dat was geen
+// bewuste feedback. Alleen de bewaarde vragen nemen we daaruit mee.
+const LEGACY_KEY = 'vrijdenkers.interactions.v1';
+
+function readLegacySaved(): InteractionStore {
+  try {
+    const raw = window.localStorage.getItem(LEGACY_KEY);
+    if (!raw) return {};
+    const legacy = JSON.parse(raw) as Record<string, { saved?: boolean }>;
+    const store: InteractionStore = {};
+    for (const [id, value] of Object.entries(legacy)) {
+      if (value?.saved) store[Number(id)] = { rating: null, saved: true };
+    }
+    return store;
+  } catch {
+    return {};
+  }
+}
+
+const initialStore = readLegacySaved();
 
 function getOrDefault(store: InteractionStore, id: number) {
-  return store[id] ?? { likes: 0, dislikes: 0, saved: false };
+  return store[id] ?? { rating: null, saved: false };
 }
 
 export function useInteractions() {
-  const [store, setStore] = useLocalStorage<InteractionStore>(STORAGE_KEY, {});
+  const [store, setStore] = useLocalStorage<InteractionStore>(STORAGE_KEY, initialStore);
 
-  const like = useCallback(
-    (id: number) => {
-      setStore((prev) => ({
-        ...prev,
-        [id]: { ...getOrDefault(prev, id), likes: getOrDefault(prev, id).likes + 1 },
-      }));
+  // Nogmaals op hetzelfde duimpje tikken haalt de beoordeling weer weg.
+  const rate = useCallback(
+    (id: number, rating: Rating) => {
+      setStore((prev) => {
+        const current = getOrDefault(prev, id);
+        const next =
+          current.rating === rating
+            ? { ...current, rating: null, ratedAt: undefined }
+            : { ...current, rating, ratedAt: new Date().toISOString() };
+        return { ...prev, [id]: next };
+      });
     },
     [setStore],
   );
 
-  const dislike = useCallback(
-    (id: number) => {
-      setStore((prev) => ({
-        ...prev,
-        [id]: { ...getOrDefault(prev, id), dislikes: getOrDefault(prev, id).dislikes + 1 },
-      }));
-    },
-    [setStore],
-  );
+  const ratingOf = useCallback((id: number): Rating | null => store[id]?.rating ?? null, [store]);
 
   const toggleSave = useCallback(
     (id: number) => {
@@ -47,5 +64,5 @@ export function useInteractions() {
     .filter(([, v]) => v.saved)
     .map(([id]) => Number(id));
 
-  return { store, like, dislike, toggleSave, isSaved, savedIds };
+  return { store, rate, ratingOf, toggleSave, isSaved, savedIds };
 }

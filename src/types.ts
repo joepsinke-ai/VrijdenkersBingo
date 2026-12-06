@@ -68,9 +68,14 @@ export interface IntakeContext {
   moods: MoodIntake[];
 }
 
+/** Bewust gegeven feedback op een vraag: duim omhoog of omlaag. */
+export type Rating = 'up' | 'down';
+
 export interface Interaction {
-  likes: number;
-  dislikes: number;
+  /** Alleen gezet als iemand zelf op een duimpje tikte; swipen telt niet. */
+  rating: Rating | null;
+  /** Wanneer de beoordeling is gegeven (ISO-tijd), voor later gebruik. */
+  ratedAt?: string;
   saved: boolean;
 }
 

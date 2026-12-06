@@ -3,7 +3,8 @@ import type { Edition, IntakeContext, Question } from '../types';
 /** Waar iemand het feedbackvenster opende. */
 export type FeedbackSource = 'startpagina' | 'onderbalk' | 'bewaard' | 'verzoek';
 
-export type SeenResult = 'up' | 'down' | 'skipped';
+/** Duim omhoog of omlaag zoals iemand die bewust gaf, of 'none' als er niet op een duimpje is getikt. */
+export type SeenResult = 'up' | 'down' | 'none';
 
 /** Een vraag die iemand deze sessie zag, en wat hij ermee deed. */
 export interface SeenQuestion {
@@ -32,7 +33,7 @@ export interface FeedbackFields {
   vragen: string;
 }
 
-const resultLabel: Record<SeenResult, string> = { up: '↑', down: '↓', skipped: 'overgeslagen' };
+const resultLabel: Record<SeenResult, string> = { up: '↑', down: '↓', none: 'geen duimpje' };
 
 function shorten(text: string, max = 80) {
   return text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text;

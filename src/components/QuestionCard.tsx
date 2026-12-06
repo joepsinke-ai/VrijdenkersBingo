@@ -6,15 +6,16 @@ import { useWeergave } from '../lib/weergave';
 import { questionTileColor } from '../lib/tileColor';
 import SnowCap from './SnowCap';
 import VraagTekst from './VraagTekst';
-import type { Question } from '../types';
+import type { Question, Rating } from '../types';
 
 interface Props {
   question: Question;
   isTop: boolean;
   saved: boolean;
+  rating: Rating | null;
   stackDepth: number;
   onSwipe: (direction: 'left' | 'right') => void;
-  onChoose: (direction: 'left' | 'right') => void;
+  onRate: (rating: Rating) => void;
   onSkip: () => void;
   onToggleSave: () => void;
   onFocus: () => void;
@@ -25,10 +26,18 @@ export interface QuestionCardHandle {
 }
 
 const SWIPE_THRESHOLD = 110;
+
+// Ingedrukt duimpje: vol ingekleurd, zodat je ziet dat je feedback is opgeslagen.
+const thumbClass = (pressed: boolean) =>
+  `draai-mee flex h-16 w-16 items-center justify-center rounded-full border-[1.5px] transition-[transform,background-color,color] active:scale-95 ${
+    pressed
+      ? 'border-tile-ink bg-tile-ink text-[#fffdfb]'
+      : 'border-tile-ink/50 hover:bg-tile-ink/10'
+  }`;
 const FLY_OUT_DISTANCE = 600;
 
 const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard(
-  { question, isTop, saved, stackDepth, onSwipe, onChoose, onSkip, onToggleSave, onFocus },
+  { question, isTop, saved, rating, stackDepth, onSwipe, onRate, onSkip, onToggleSave, onFocus },
   ref,
 ) {
   const edition = useEdition();
@@ -37,10 +46,6 @@ const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard
   // Veegwaarde: horizontaal, of verticaal als 'Grotere tekst' aanstaat (de kaart staat dan op zijn kant).
   const x = useMotionValue(0);
   const rotate = useTransform(x, [-220, 0, 220], [-10, 0, 10]);
-  const likeOpacity = useTransform(x, [16, 110], [0, 1]);
-  const likeScale = useTransform(x, [16, 110], [0.75, 1]);
-  const dislikeOpacity = useTransform(x, [-110, -16], [1, 0]);
-  const dislikeScale = useTransform(x, [-110, -16], [1, 0.75]);
   const flyOut = (direction: 'left' | 'right') => {
     const target = direction === 'right' ? FLY_OUT_DISTANCE : -FLY_OUT_DISTANCE;
     animate(x, target, { type: 'spring', stiffness: 260, damping: 26 }).then(() => onSwipe(direction));
@@ -88,24 +93,6 @@ const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard
         }`}
       >
         {festive && <SnowCap />}
-        {isTop && (
-          <>
-            <motion.div
-              style={{ opacity: likeOpacity, scale: likeScale }}
-              className="draai-mee pointer-events-none absolute left-1/2 top-9 z-20 flex -translate-x-1/2 rotate-[-5deg] items-center gap-2 whitespace-nowrap rounded-full bg-tile-ink px-5 py-2.5 text-[#fffdfb]"
-            >
-              <ThumbsUp size={20} strokeWidth={2.5} />
-              <span className="text-base font-bold">Wel mijn ding</span>
-            </motion.div>
-            <motion.div
-              style={{ opacity: dislikeOpacity, scale: dislikeScale }}
-              className="draai-mee pointer-events-none absolute left-1/2 top-9 z-20 flex -translate-x-1/2 rotate-[5deg] items-center gap-2 whitespace-nowrap rounded-full bg-tile-ink px-5 py-2.5 text-[#fffdfb]"
-            >
-              <ThumbsDown size={20} strokeWidth={2.5} />
-              <span className="text-base font-bold">Niet mijn ding</span>
-            </motion.div>
-          </>
-        )}
 
         <div className={`relative z-10 flex h-full ${liggend ? 'flex-row' : 'flex-col'}`}>
           <div className="flex min-h-0 min-w-0 flex-1 flex-col">
@@ -145,10 +132,11 @@ const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard
             <button
               type="button"
               aria-label="Niet mijn ding"
-              onClick={() => onChoose('left')}
-              className="draai-mee flex h-16 w-16 items-center justify-center rounded-full border-[1.5px] border-tile-ink/50 transition-[transform,background-color] hover:bg-tile-ink/10 active:scale-95"
+              aria-pressed={rating === 'down'}
+              onClick={() => onRate('down')}
+              className={thumbClass(rating === 'down')}
             >
-              <ThumbsDown size={26} strokeWidth={2.2} />
+              <ThumbsDown size={26} strokeWidth={2.2} fill={rating === 'down' ? 'currentColor' : 'none'} />
             </button>
             <button
               type="button"
@@ -161,10 +149,11 @@ const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard
             <button
               type="button"
               aria-label="Wel mijn ding"
-              onClick={() => onChoose('right')}
-              className="draai-mee flex h-16 w-16 items-center justify-center rounded-full border-[1.5px] border-tile-ink/50 transition-[transform,background-color] hover:bg-tile-ink/10 active:scale-95"
+              aria-pressed={rating === 'up'}
+              onClick={() => onRate('up')}
+              className={thumbClass(rating === 'up')}
             >
-              <ThumbsUp size={26} strokeWidth={2.2} />
+              <ThumbsUp size={26} strokeWidth={2.2} fill={rating === 'up' ? 'currentColor' : 'none'} />
             </button>
           </div>
         </div>
