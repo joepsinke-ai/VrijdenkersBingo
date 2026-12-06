@@ -175,6 +175,16 @@ Naast de gewone app is er een Feestdagen-editie op `/feestdagen`: dezelfde app i
 - Gezelschap en soort gesprek zijn in beide edities dezelfde keuze.
 - Het thema staat in `src/index.css` (`:root[data-theme='feestdagen']`); sneeuw en slinger staan stil bij de toestelinstelling "minder beweging".
 
+## Feedback van spelers
+
+Spelers kunnen in de app feedback geven: op de startpagina, onderaan Bewaard, via het icoon in de onderbalk, en één keer na 6 vragen. De inzendingen komen binnen via **Netlify Forms**:
+
+- Lezen: Netlify → site `de-vrijdenkers` → **Forms** → formulier `feedback`.
+- Mail per inzending: **Forms → Form notifications → Add notification → Email notification**.
+- Het formulier staat in `public/__forms.html`; het versturen gebeurt in `src/lib/feedback.ts`. Pas je velden aan, doe dat dan in allebei.
+- Eenmalig nodig: **Forms → Enable form detection**. Zonder dat komt er niets binnen.
+- Lokaal (`npm run dev`) kun je niet echt versturen; test dat op de deploy preview van je PR.
+
 ## Hoe gaan we om met wijzigingen?
 
 ### Regels (worden automatisch afgedwongen)

@@ -46,5 +46,6 @@ Legenda: ✅ Gedaan (staat live) · 🔄 Deels gedaan / nog verfijnen · 📋 Op
 
 ## Feedback & Validatie
 
-- 📋 Feedback loop van goede en slechte vragen richting onszelf genereren (leuke feedback).
+- 🔄 Feedback loop van goede en slechte vragen richting onszelf genereren (leuke feedback).
+  - Eerste stap gebouwd: spelers kunnen feedback geven over hun ervaring (via de startpagina, Bewaard, een icoon in de onderbalk en één keer een verzoek na 6 vragen). Het komt binnen via Netlify Forms, met anoniem erbij welke vragen ze zagen. Duimpjes per vraag gaan nog niet mee.
 - 💭 AI proefpersonen feedback laten geven.
