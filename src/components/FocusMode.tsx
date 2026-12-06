@@ -168,7 +168,7 @@ export default function FocusMode({ question, upcoming = [], saved, onClose, onT
               type="button"
               onClick={onToggleSave}
               aria-label="Vraag opslaan"
-              className="rounded-full p-3 transition-colors hover:bg-tile-ink/10"
+              className="draai-mee rounded-full p-3 transition-colors hover:bg-tile-ink/10"
             >
               <Bookmark size={20} strokeWidth={2.2} fill={saved ? 'currentColor' : 'none'} />
             </button>
@@ -176,7 +176,7 @@ export default function FocusMode({ question, upcoming = [], saved, onClose, onT
               type="button"
               onClick={onClose}
               aria-label="Focusmodus sluiten"
-              className="rounded-full p-3 transition-colors hover:bg-tile-ink/10"
+              className="draai-mee rounded-full p-3 transition-colors hover:bg-tile-ink/10"
             >
               <X size={22} strokeWidth={2.2} />
             </button>

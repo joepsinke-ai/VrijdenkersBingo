@@ -247,3 +247,8 @@ body {
 :root[data-contrast='hoog'] .snowflake {
   display: none;
 }
+
+/* Grotere tekst (liggend): de icoonknoppen op de kaart draaien om hun eigen as met de tekst mee. */
+:root[data-liggend] .draai-mee {
+  rotate: 90deg;
+}

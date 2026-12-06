@@ -52,7 +52,7 @@ export default function WeergaveKnop({ className = '', kaal = false }: { classNa
         aria-label="Weergave: grotere tekst en contrast"
         className={`flex items-center justify-center rounded-full font-serif text-base font-bold leading-none transition-colors ${
           kaal
-            ? 'h-[46px] w-[46px] hover:bg-tile-ink/10'
+            ? 'draai-mee h-[46px] w-[46px] hover:bg-tile-ink/10'
             : 'h-11 min-w-11 border border-current/30 px-2 hover:border-current'
         }`}
       >

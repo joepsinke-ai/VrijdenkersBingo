@@ -51,6 +51,8 @@ export function WeergaveProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const root = document.documentElement;
     root.style.setProperty('--kaart-schaal', String(opgeslagen.liggend ? LIGGEND_SCHAAL : 1));
+    if (opgeslagen.liggend) root.dataset.liggend = 'ja';
+    else delete root.dataset.liggend;
     if (hoogContrast) root.dataset.contrast = 'hoog';
     else delete root.dataset.contrast;
     try {

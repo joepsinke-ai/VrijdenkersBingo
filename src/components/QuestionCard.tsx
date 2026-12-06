@@ -108,7 +108,7 @@ const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard
               type="button"
               onClick={onToggleSave}
               aria-label="Vraag opslaan"
-              className="rounded-full p-3 transition-colors hover:bg-tile-ink/10"
+              className="draai-mee rounded-full p-3 transition-colors hover:bg-tile-ink/10"
             >
               <Bookmark size={20} strokeWidth={2.2} fill={saved ? 'currentColor' : 'none'} />
             </button>
@@ -116,7 +116,7 @@ const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard
               type="button"
               onClick={onFocus}
               aria-label="Stel deze vraag"
-              className="rounded-full p-3 transition-colors hover:bg-tile-ink/10"
+              className="draai-mee rounded-full p-3 transition-colors hover:bg-tile-ink/10"
             >
               <Maximize2 size={20} strokeWidth={2.2} />
             </button>
@@ -131,7 +131,7 @@ const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard
               type="button"
               aria-label="Niet mijn ding"
               onClick={() => onChoose('left')}
-              className="flex h-16 w-16 items-center justify-center rounded-full border-[1.5px] border-tile-ink/50 transition-[transform,background-color] hover:bg-tile-ink/10 active:scale-95"
+              className="draai-mee flex h-16 w-16 items-center justify-center rounded-full border-[1.5px] border-tile-ink/50 transition-[transform,background-color] hover:bg-tile-ink/10 active:scale-95"
             >
               <ThumbsDown size={26} strokeWidth={2.2} />
             </button>
@@ -139,7 +139,7 @@ const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard
               type="button"
               aria-label="Nieuwe vraag"
               onClick={onSkip}
-              className="flex h-12 w-12 items-center justify-center rounded-full transition-[transform,background-color] hover:bg-tile-ink/10 active:scale-95"
+              className="draai-mee flex h-12 w-12 items-center justify-center rounded-full transition-[transform,background-color] hover:bg-tile-ink/10 active:scale-95"
             >
               <ArrowRight size={24} strokeWidth={2.2} />
             </button>
@@ -147,7 +147,7 @@ const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard
               type="button"
               aria-label="Wel mijn ding"
               onClick={() => onChoose('right')}
-              className="flex h-16 w-16 items-center justify-center rounded-full border-[1.5px] border-tile-ink/50 transition-[transform,background-color] hover:bg-tile-ink/10 active:scale-95"
+              className="draai-mee flex h-16 w-16 items-center justify-center rounded-full border-[1.5px] border-tile-ink/50 transition-[transform,background-color] hover:bg-tile-ink/10 active:scale-95"
             >
               <ThumbsUp size={26} strokeWidth={2.2} />
             </button>
