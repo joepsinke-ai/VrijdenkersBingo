@@ -116,7 +116,7 @@ const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard
           </div>
 
           <div className="flex min-h-0 flex-1 items-center">
-            <VraagTekst className="max-h-full w-full hyphens-auto break-words text-center font-serif text-[calc(1.875rem*var(--kaart-schaal,1))] font-bold leading-[1.12] tracking-[-0.01em] sm:text-[calc(2.125rem*var(--kaart-schaal,1))]">{question.text}</VraagTekst>
+            <VraagTekst className="max-h-full w-full hyphens-auto break-words text-center font-serif text-[calc(1.875rem*var(--kaart-schaal,1)*var(--tekst-fit,1))] font-bold leading-[1.12] tracking-[-0.01em] sm:text-[calc(2.125rem*var(--kaart-schaal,1)*var(--tekst-fit,1))]">{question.text}</VraagTekst>
           </div>
 
           </div>
