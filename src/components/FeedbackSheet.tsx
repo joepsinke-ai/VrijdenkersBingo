@@ -95,7 +95,7 @@ export default function FeedbackSheet({ source, session, onClose, onSent }: Prop
         {status === 'sent' ? (
           <div>
             <p className="mt-3 font-serif text-[17px] leading-[1.6] text-ink-soft">
-              Fijn dat je de moeite nam. We lezen alles, en zo maken we het spel samen beter.
+              Fijn dat je de moeite nam. We lezen alles, zo maken we het samen beter.
             </p>
             <button
               type="button"
