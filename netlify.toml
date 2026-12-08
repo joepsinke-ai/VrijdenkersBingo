@@ -7,3 +7,9 @@
   from = "/feestdagen"
   to = "/index.html"
   status = 200
+
+# Beheerscherm voor het team (duimpjes bekijken); de gegevens komen uit de functie duimpjes-overzicht.
+[[redirects]]
+  from = "/beheer"
+  to = "/index.html"
+  status = 200

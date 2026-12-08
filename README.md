@@ -185,6 +185,16 @@ Spelers kunnen in de app feedback geven: op de startpagina, onderaan Bewaard, vi
 - Eenmalig nodig: **Forms → Enable form detection**. Zonder dat komt er niets binnen.
 - Lokaal (`npm run dev`) kun je niet echt versturen; test dat op de deploy preview van je PR.
 
+## Duimpjes verzamelen
+
+Elke duim omhoog of omlaag gaat anoniem naar Netlify, zodat we zien welke vragen goed vallen. Swipen telt niet mee, alleen een bewuste duim.
+
+- **Wat we opslaan:** vraagnummer, duim, gezelschap, soort gesprek, editie, de dag, en een willekeurig toestel-id (in `localStorage`). Geen naam, e-mail of tekst. Een toestel heeft per vraag één duim; wisselen of weghalen past de telling aan.
+- **Waar:** Netlify Blobs, via de functie `netlify/functions/duimpje.mts` (de app stuurt naar `/api/duimpje`). De logica staat in `netlify/lib/duimpjes.ts`, het versturen in `src/lib/duimpjes.ts`. Lukt versturen niet (geen netwerk), dan probeert de app het later opnieuw.
+- **Bekijken:** ga naar **`/beheer`** (bv. `https://de-vrijdenkers.netlify.app/beheer`) en vul de sleutel in. Je ziet per vraag de duimen, kunt filteren op editie, gezelschap en soort gesprek, en alles downloaden als CSV.
+- **Eenmalig nodig:** Netlify → Site configuration → **Environment variables** → voeg `DUIMPJES_SLEUTEL` toe met een lang, eigen wachtwoord, en deploy opnieuw. Zonder sleutel blijft `/beheer` leeg.
+- Lokaal (`npm run dev`) bestaan de functies niet: het versturen gebeurt dan stilletjes niet. Test op de deploy preview van je PR.
+
 ## Hoe gaan we om met wijzigingen?
 
 ### Regels (worden automatisch afgedwongen)

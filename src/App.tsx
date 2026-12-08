@@ -15,6 +15,7 @@ import FeedbackSheet from './components/FeedbackSheet';
 import { EditionContext, editionFromPath, feestdagenAvailable, useEdition } from './lib/edition';
 import type { FeedbackSource, SeenQuestion } from './lib/feedback';
 import { useInteractions } from './hooks/useInteractions';
+import { useDuimpjesSync } from './hooks/useDuimpjesSync';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import type { IntakeContext, Question } from './types';
 
@@ -35,6 +36,7 @@ function AppBody() {
 
   // Feedback: de vragen van deze sessie (niet bewaard) en of het eenmalige verzoek al geweest is.
   const currentEdition = useEdition();
+  useDuimpjesSync(store, context, currentEdition);
   const [seen, setSeen] = useState<SeenQuestion[]>([]);
   const [feedbackSource, setFeedbackSource] = useState<FeedbackSource | null>(null);
   const [feedbackState, setFeedbackState] = useLocalStorage('vrijdenkers.feedback.v1', { prompted: false });

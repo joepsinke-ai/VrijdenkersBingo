@@ -5,14 +5,14 @@ import '@fontsource-variable/source-serif-4/wght.css'
 import '@fontsource-variable/source-serif-4/wght-italic.css'
 import '@fontsource-variable/figtree'
 import './index.css'
-import App from './App.tsx'
+import Root from './Root.tsx'
 import { WeergaveProvider } from './lib/weergave'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <MotionConfig reducedMotion="user">
       <WeergaveProvider>
-        <App />
+        <Root />
       </WeergaveProvider>
     </MotionConfig>
   </StrictMode>,
