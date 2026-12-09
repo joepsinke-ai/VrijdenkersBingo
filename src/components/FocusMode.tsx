@@ -117,6 +117,17 @@ export default function FocusMode({ question, upcoming = [], saved, onClose, onT
     return () => window.removeEventListener('keydown', handleKey);
   }, [onClose, question.id, liggend]);
 
+  const opslaanKnop = (
+    <button
+      type="button"
+      onClick={onToggleSave}
+      aria-label="Vraag opslaan"
+      className="draai-mee rounded-full p-3 transition-colors hover:bg-tile-ink/10"
+    >
+      <Bookmark size={20} strokeWidth={2.2} fill={saved ? 'currentColor' : 'none'} />
+    </button>
+  );
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -147,14 +158,7 @@ export default function FocusMode({ question, upcoming = [], saved, onClose, onT
           <div className="flex h-[46px] items-center">{!liggend && <Wordmark className="text-tile-ink/70" />}</div>
           <div className="pointer-events-auto flex flex-col items-end gap-2">
             <div className="flex items-center gap-1">
-            <button
-              type="button"
-              onClick={onToggleSave}
-              aria-label="Vraag opslaan"
-              className="draai-mee rounded-full p-3 transition-colors hover:bg-tile-ink/10"
-            >
-              <Bookmark size={20} strokeWidth={2.2} fill={saved ? 'currentColor' : 'none'} />
-            </button>
+            {!liggend && opslaanKnop}
             <button
               type="button"
               onClick={onClose}
@@ -167,6 +171,9 @@ export default function FocusMode({ question, upcoming = [], saved, onClose, onT
             <WeergaveKnop kaal />
           </div>
         </div>
+
+        {/* Liggend is rechtsonder op het scherm voor de lezer rechtsboven. */}
+        {liggend && <div className="absolute bottom-5 right-6 z-30 text-tile-ink">{opslaanKnop}</div>}
       </div>
     </motion.div>
   );

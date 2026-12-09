@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useLayoutEffect, useState, type ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useEdition } from '../lib/edition';
@@ -75,6 +75,11 @@ function OptionTile<T extends string>({
 }
 
 export default function ContextIntake({ initial, onComplete, onHome }: Props) {
+  // Begin bovenaan: anders blijft de scrollpositie van het vorige scherm staan.
+  useLayoutEffect(() => {
+    // Accolades nodig: sommige browsers geven bij scrollTo een Promise terug, en die mag het effect niet teruggeven.
+    window.scrollTo(0, 0);
+  }, []);
   const festive = useEdition() === 'feestdagen';
   const [company, setCompany] = useState<CompanyIntake | undefined>(initial?.company);
   const [moods, setMoods] = useState<MoodIntake[]>(initial?.moods?.length ? initial.moods : ['Luchtig', 'Verdiepend']);

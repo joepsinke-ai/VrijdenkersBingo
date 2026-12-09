@@ -30,6 +30,7 @@ export default function FeedbackSheet({ source, session, onClose, onSent }: Prop
   const [missing, setMissing] = useState('');
   const [again, setAgain] = useState('');
   const [contact, setContact] = useState('');
+  const [akkoord, setAkkoord] = useState(false);
   const [status, setStatus] = useState<Status>('idle');
 
   useEffect(() => {
@@ -40,7 +41,9 @@ export default function FeedbackSheet({ source, session, onClose, onSent }: Prop
     return () => window.removeEventListener('keydown', handleKey);
   }, [onClose]);
 
-  const canSend = experience.trim().length > 0 && status !== 'sending';
+  // Naam of e-mail is een persoonsgegeven: dan eerst akkoord.
+  const heeftContact = contact.trim().length > 0;
+  const canSend = experience.trim().length > 0 && (!heeftContact || akkoord) && status !== 'sending';
   const hasSession = session.context !== null || session.seen.length > 0;
 
   const handleSubmit = async (e: FormEvent) => {
@@ -52,6 +55,7 @@ export default function FeedbackSheet({ source, session, onClose, onSent }: Prop
       mist_of_beter: missing.trim(),
       nog_eens_spelen: again,
       contact: contact.trim(),
+      akkoord_privacy: heeftContact && akkoord ? 'ja' : '',
       ...sessionFields(session, source),
     });
     setStatus(ok ? 'sent' : 'error');
@@ -181,10 +185,29 @@ export default function FeedbackSheet({ source, session, onClose, onSent }: Prop
               />
             </label>
 
+            {heeftContact && (
+              <label className="mt-3 flex items-start gap-3 text-[13px] leading-[1.5]">
+                <input
+                  type="checkbox"
+                  checked={akkoord}
+                  onChange={(e) => setAkkoord(e.target.checked)}
+                  className="mt-0.5 h-5 w-5 shrink-0 accent-accent"
+                />
+                <span>
+                  Ik ga akkoord met de verwerking van mijn persoonsgegevens volgens de{' '}
+                  {/* Nieuw tabblad, zodat de ingevulde feedback niet verloren gaat. */}
+                  <a href="/privacy" target="_blank" rel="noopener" className="font-semibold underline underline-offset-2">
+                    privacyverklaring
+                  </a>
+                  .
+                </span>
+              </label>
+            )}
+
             <p className="mt-5 text-[13px] leading-[1.5] text-ink-soft">
-              {hasSession
-                ? 'We sturen anoniem mee met wie je speelde, wat voor gesprek en welke vragen je zag.'
-                : 'We sturen anoniem mee welke editie van het spel je gebruikt.'}
+              {/* Met naam of e-mail is het niet meer anoniem. */}
+              We sturen {heeftContact ? 'ook' : 'anoniem'} mee{' '}
+              {hasSession ? 'met wie je speelde, wat voor gesprek en welke vragen je zag.' : 'welke editie van het spel je gebruikt.'}
             </p>
 
             {status === 'error' && (

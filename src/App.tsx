@@ -38,7 +38,10 @@ function AppBody() {
   const currentEdition = useEdition();
   useDuimpjesSync(store, context, currentEdition);
   const [seen, setSeen] = useState<SeenQuestion[]>([]);
-  const [feedbackSource, setFeedbackSource] = useState<FeedbackSource | null>(null);
+  const [feedbackSource, setFeedbackSource] = useState<FeedbackSource | null>(() =>
+    // /?feedback opent direct het formulier (link vanuit de privacyverklaring).
+    new URLSearchParams(window.location.search).has('feedback') ? 'startpagina' : null,
+  );
   const [feedbackState, setFeedbackState] = useLocalStorage('vrijdenkers.feedback.v1', { prompted: false });
   const markPrompted = () => setFeedbackState({ prompted: true });
   const showPrompt =
