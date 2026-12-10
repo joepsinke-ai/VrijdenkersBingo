@@ -25,6 +25,7 @@ export interface FeedbackFields {
   mist_of_beter: string;
   nog_eens_spelen: string;
   contact: string;
+  akkoord_privacy: string;
   gezelschap: string;
   soort_gesprek: string;
   editie: string;

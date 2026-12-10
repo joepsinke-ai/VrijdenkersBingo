@@ -6,8 +6,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#f0eadc" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1f1e1b" media="(prefers-color-scheme: dark)" />
-    <meta name="description" content="De Vrijdenkers: een kaartenspel met vragen die verdieping brengen aan tafel." />
+    <meta name="description" content="De Vrijdenkers: een kaartspel met vragen die verdieping brengen aan tafel." />
     <title>De Vrijdenkers</title>
+    <script>
+      // Zet licht of donker vóór de eerste weergave, zodat het scherm niet verspringt.
+      (function () {
+        var donker = null;
+        try {
+          donker = JSON.parse(localStorage.getItem('vrijdenkers.weergave.v1')).donker;
+        } catch (e) {}
+        if (typeof donker !== 'boolean') donker = matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.mode = donker ? 'donker' : 'licht';
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

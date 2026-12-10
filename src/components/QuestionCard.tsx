@@ -65,6 +65,17 @@ const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard
   const scale = 1 - Math.min(stackDepth, 2) * 0.045;
   const translateY = Math.min(stackDepth, 2) * 14;
 
+  const opslaanKnop = (
+    <button
+      type="button"
+      onClick={onToggleSave}
+      aria-label="Vraag opslaan"
+      className="draai-mee rounded-full p-3 transition-colors hover:bg-tile-ink/10"
+    >
+      <Bookmark size={20} strokeWidth={2.2} fill={saved ? 'currentColor' : 'none'} />
+    </button>
+  );
+
   return (
     <motion.div
       className="absolute inset-0"
@@ -96,15 +107,8 @@ const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard
 
         <div className={`relative z-10 flex h-full ${liggend ? 'flex-row' : 'flex-col'}`}>
           <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-          <div className="-mx-3 -mt-3 flex min-h-11 items-start justify-between">
-            <button
-              type="button"
-              onClick={onToggleSave}
-              aria-label="Vraag opslaan"
-              className="draai-mee rounded-full p-3 transition-colors hover:bg-tile-ink/10"
-            >
-              <Bookmark size={20} strokeWidth={2.2} fill={saved ? 'currentColor' : 'none'} />
-            </button>
+          <div className="-mx-3 -mt-3 flex min-h-11 items-start justify-end gap-1">
+            {!liggend && opslaanKnop}
             <button
               type="button"
               onClick={onFocus}
@@ -115,7 +119,7 @@ const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard
             </button>
           </div>
 
-          <div className="flex min-h-0 flex-1 items-center">
+          <div className={`flex min-h-0 flex-1 items-center ${liggend ? 'pr-7' : ''}`}>
             <VraagTekst className="max-h-full w-full hyphens-auto break-words text-center font-serif text-[calc(1.875rem*var(--kaart-schaal,1)*var(--tekst-fit,1))] font-bold leading-[1.12] tracking-[-0.01em] sm:text-[calc(2.125rem*var(--kaart-schaal,1)*var(--tekst-fit,1))]">{question.text}</VraagTekst>
           </div>
 
@@ -156,6 +160,9 @@ const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard
               <ThumbsUp size={26} strokeWidth={2.2} fill={rating === 'up' ? 'currentColor' : 'none'} />
             </button>
           </div>
+
+          {/* Liggend is rechtsonder op het scherm voor de lezer rechtsboven. */}
+          {liggend && <div className="absolute -bottom-3 -right-3">{opslaanKnop}</div>}
         </div>
       </div>
     </motion.div>

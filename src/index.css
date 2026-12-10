@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Licht of donker staat als data-mode op <html> (zie lib/weergave.tsx), niet alleen volgens het toestel. */
+@custom-variant dark (&:where([data-mode='donker'], [data-mode='donker'] *));
+
 /*
  * Huisstijl De Vrijdenkers, geïnspireerd op De Correspondent:
  * vette serif-koppen, vlakke pasteltegels, zwarte labels en één rood accent.
@@ -38,22 +41,21 @@
   --shadow-float: 0 1px 2px rgba(46, 38, 26, 0.12), 0 10px 30px -8px rgba(46, 38, 26, 0.32);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-paper: #121416;
-    --color-surface: #1f2327;
-    --color-ink: #f3f2ec;
-    --color-ink-soft: #a9aba6;
-    --color-line: #3a3f45;
-    --color-band: #1f1e1b;
-    --color-brand: #e0736f;
-    --color-wash: #1a1d20;
-  }
+:root[data-mode='donker'] {
+  color-scheme: dark;
+  --color-paper: #121416;
+  --color-surface: #1f2327;
+  --color-ink: #f3f2ec;
+  --color-ink-soft: #a9aba6;
+  --color-line: #3a3f45;
+  --color-band: #1f1e1b;
+  --color-brand: #e0736f;
+  --color-wash: #1a1d20;
 }
 
 html {
   -webkit-tap-highlight-color: transparent;
-  color-scheme: light dark;
+  color-scheme: light;
 }
 
 body {
@@ -149,7 +151,7 @@ body {
 }
 
 /*
- * Hoog contrast: zwart op wit (of wit op zwart bij een donker toestel), geen pasteltinten,
+ * Hoog contrast: zwart op wit (of wit op zwart in de donkere weergave), geen pasteltinten,
  * dikke randen. Staat vanzelf aan als het toestel om meer contrast vraagt, of via de Aa-knop.
  * Deze regels staan onderaan, zodat ze ook het Feestdagen-thema overrulen.
  */
@@ -177,21 +179,19 @@ body {
   --shadow-float: 0 0 0 2px #000000;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root[data-contrast='hoog'] {
-    --color-paper: #000000;
-    --color-surface: #000000;
-    --color-ink: #ffffff;
-    --color-ink-soft: #ffffff;
-    --color-line: #ffffff;
-    --color-band: #000000;
-    --color-wash: #000000;
-    --color-accent: #ff8a85;
-    --color-accent-deep: #ff8a85;
-    --color-on-accent: #000000;
-    --color-brand: #ff8a85;
-    --shadow-float: 0 0 0 2px #ffffff;
-  }
+:root[data-contrast='hoog'][data-mode='donker'] {
+  --color-paper: #000000;
+  --color-surface: #000000;
+  --color-ink: #ffffff;
+  --color-ink-soft: #ffffff;
+  --color-line: #ffffff;
+  --color-band: #000000;
+  --color-wash: #000000;
+  --color-accent: #ff8a85;
+  --color-accent-deep: #ff8a85;
+  --color-on-accent: #000000;
+  --color-brand: #ff8a85;
+  --shadow-float: 0 0 0 2px #ffffff;
 }
 
 /* De Feestdagen-editie staat altijd donker: zwart met goud. */
