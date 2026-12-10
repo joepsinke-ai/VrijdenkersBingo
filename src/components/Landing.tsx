@@ -143,7 +143,7 @@ export default function Landing({ onStart, onFeedback }: Props) {
           <p className="mt-4 font-serif text-[17px] leading-[1.7]">
             Wij zijn de vrijdenkers. Drie vrienden die elkaar al jaren kennen. Ook wij zoeken soms naar
             manieren om goede en vooral niet-standaard gesprekken te voeren. Om een laag dieper te gaan.
-            Met je vrienden, je buurman of je nieuwe collega's.
+            Met je partner, vrienden of een nieuwe buurman.
           </p>
           <p className="mt-4 font-serif text-[17px] leading-[1.7]">
             Daarom maakten we dit digitale kaartspel. Je trekt een kaart, stelt de vraag en luistert. En
