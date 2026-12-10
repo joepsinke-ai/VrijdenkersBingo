@@ -124,7 +124,7 @@ export default function Landing({ onStart, onFeedback }: Props) {
 
         <section className="mt-12 rounded-tile border border-line bg-wash p-6">
           <h2 className="font-serif text-[26px] font-bold leading-[1.1]">Ons verhaal</h2>
-          <p className="mt-4 font-serif text-[19px] font-bold leading-[1.4]">
+          <p className="mt-4 font-serif text-[17px] leading-[1.7]">
             Wat heb je nog nooit hardop tegen iemand gezegd?
           </p>
           <p className="mt-4 font-serif text-[17px] leading-[1.7]">
