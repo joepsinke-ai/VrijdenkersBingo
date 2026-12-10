@@ -124,17 +124,34 @@ export default function Landing({ onStart, onFeedback }: Props) {
 
         <section className="mt-12 rounded-tile border border-line bg-wash p-6">
           <h2 className="font-serif text-[26px] font-bold leading-[1.1]">Ons verhaal</h2>
-          <p className="mt-4 font-serif text-[17px] leading-[1.7]">
-            We zijn digitaal meer verbonden dan ooit. Met social media en telefoons zijn we in staat
-            om iedereen te volgen. Maar we lijken te vergeten om een diep, persoonlijk gesprek te
-            voeren. Om kwetsbaar te durven zijn, en elkaar in de ogen te kijken. Om verbinding te
-            maken in het echte leven.
+          <p className="mt-4 font-serif text-[19px] font-bold leading-[1.4]">
+            Wat heb je nog nooit hardop tegen iemand gezegd?
           </p>
           <p className="mt-4 font-serif text-[17px] leading-[1.7]">
-            Door elkaar persoonlijke en prikkelende vragen te stellen, ontstaat er verbinding. Een
-            gesprek kan het begin zijn van iets nieuws: een inzicht, een verrassende lach, een kant
-            van elkaar die je nog niet kende. Daarom hebben we dit kaartspel bedacht. Hopelijk
-            brengt het je gesprekken die je bijblijven.
+            Grote kans dat je nu al een antwoord in je hoofd hebt. En grote kans dat de mensen om je
+            heen dat antwoord niet kennen.
+          </p>
+          <p className="mt-4 font-serif text-[17px] leading-[1.7]">
+            We appen, liken en volgen elkaar de hele dag. Maar wanneer heb je voor het laatst iemand in
+            de ogen gekeken en iets verteld wat je spannend vond?
+          </p>
+          <p className="mt-4 font-serif text-[17px] leading-[1.7]">
+            Daar begint verbinding: bij een goede vraag. Een vraag die prikkelt, of die je even stil
+            maakt. Het gesprek dat volgt kan het begin zijn van iets nieuws. Een inzicht, een
+            verrassende lach, een kant van elkaar die je nog niet kende.
+          </p>
+          <p className="mt-4 font-serif text-[17px] leading-[1.7]">
+            Wij zijn de vrijdenkers. Drie vrienden die elkaar al jaren kennen. Ook wij zoeken soms naar
+            manieren om goede en vooral niet-standaard gesprekken te voeren. Om een laag dieper te gaan.
+            Met je vrienden, je buurman of je nieuwe collega's.
+          </p>
+          <p className="mt-4 font-serif text-[17px] leading-[1.7]">
+            Daarom maakten we dit digitale kaartspel. Je trekt een kaart, stelt de vraag en luistert. En
+            ja, het is digitaal. Je telefoon ligt toch al op tafel, dus laat hem dan eens een gesprek
+            openen in plaats van het te stoppen.
+          </p>
+          <p className="mt-4 font-serif text-[17px] leading-[1.7]">
+            Voor gesprekken die je bijblijven. Enjoy!
           </p>
         </section>
 
