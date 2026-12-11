@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Bookmark, ChevronLeft, Maximize2 } from 'lucide-react';
+import { Bookmark, Maximize2 } from 'lucide-react';
 import { questionsData } from '../data/questionsData';
 import { useEdition } from '../lib/edition';
 import { questionTileColor } from '../lib/tileColor';
@@ -11,23 +11,14 @@ interface Props {
   toggleSave: (id: number) => void;
   onFocusQuestion: (question: Question) => void;
   onFeedback: () => void;
-  onBack: () => void;
 }
 
-export default function SavedQuestions({ savedIds, toggleSave, onFocusQuestion, onFeedback, onBack }: Props) {
+export default function SavedQuestions({ savedIds, toggleSave, onFocusQuestion, onFeedback }: Props) {
   const edition = useEdition();
   const saved = questionsData.filter((q) => savedIds.includes(q.id));
 
   return (
     <div className="mx-auto flex w-full max-w-lg flex-1 flex-col px-1 pb-6 pt-10">
-      <button
-        type="button"
-        onClick={onBack}
-        className="-ml-1 mb-6 flex min-h-11 w-fit items-center gap-0.5 rounded-full border border-ink/30 py-1.5 pl-1.5 pr-3.5 text-sm font-semibold transition-colors hover:border-ink"
-      >
-        <ChevronLeft size={18} strokeWidth={2.3} />
-        Terug naar kaarten
-      </button>
       <h2 className="font-serif text-4xl font-bold leading-[1.06] tracking-[-0.01em]">Bewaarde vragen</h2>
       <p className="mt-3 font-serif text-[17px] leading-[1.6] text-ink-soft">
         {saved.length > 0

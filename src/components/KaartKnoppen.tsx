@@ -19,7 +19,7 @@ const knopClass = (pressed = false) =>
   }`;
 
 /**
- * De knoppen onderaan het scherm: vorige, kan beter, mooie vraag en volgende.
+ * De knoppen onder de kaart, boven de menubalk: vorige, kan beter, mooie vraag en volgende.
  * Liggend staan ze als kolom aan de linkerrand, dat is de onderkant voor een lezer die zijn scherm kantelt.
  */
 export default function KaartKnoppen({ rating, canPrev, onPrev, onRate, onNext }: Props) {
@@ -28,8 +28,8 @@ export default function KaartKnoppen({ rating, canPrev, onPrev, onRate, onNext }
     <div
       className={
         liggend
-          ? 'fixed bottom-3 left-0 top-[7.25rem] z-20 flex w-[4.5rem] flex-col items-stretch justify-center gap-2 px-2'
-          : 'sticky bottom-0 z-20 mx-auto flex w-full max-w-md items-stretch justify-center gap-1 bg-paper pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2'
+          ? 'fixed bottom-[5.5rem] left-0 top-[7.25rem] z-20 flex w-[4.5rem] flex-col items-stretch justify-center gap-2 px-2'
+          : 'mx-auto flex w-full max-w-md items-stretch justify-center gap-1 pb-1 pt-1'
       }
     >
       <button type="button" onClick={onPrev} disabled={!canPrev} className={knopClass()}>
