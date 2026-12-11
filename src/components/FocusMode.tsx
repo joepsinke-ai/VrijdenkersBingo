@@ -4,6 +4,7 @@ import { Bookmark, X } from 'lucide-react';
 import { useEdition } from '../lib/edition';
 import { useWeergave } from '../lib/weergave';
 import { questionTileColor } from '../lib/tileColor';
+import type { Beweging } from './QuestionCard';
 import SnowCap from './SnowCap';
 import VraagTekst from './VraagTekst';
 import type { Question } from '../types';
@@ -17,26 +18,30 @@ interface Props {
   saved: boolean;
   onClose: () => void;
   onToggleSave: () => void;
-  /** Alleen meegeven als er een volgende vraag is: dan kun je swipen. */
-  onSwipe?: (direction: 'left' | 'right') => void;
+  /** Is er een vorige vraag om naar terug te gaan? */
+  canPrev?: boolean;
+  /** Links is verder naar de volgende vraag, rechts terug naar de vorige. */
+  onSwipe?: (beweging: Beweging) => void;
 }
 
 const SWIPE_THRESHOLD = 110;
 
 interface FocusCardHandle {
-  flyOut: (direction: 'left' | 'right') => void;
+  flyOut: (direction: 'left' | 'right', beweging?: Beweging) => void;
 }
 
 /** Eén kaart in de stapel. Alleen de bovenste (depth 0) is sleepbaar. */
 function FocusCard({
   question,
   depth,
+  canPrev,
   onSwipe,
   ref,
 }: {
   question: Question;
   depth: number;
-  onSwipe?: (direction: 'left' | 'right') => void;
+  canPrev: boolean;
+  onSwipe?: (beweging: Beweging) => void;
   ref?: Ref<FocusCardHandle>;
 }) {
   const isTop = depth === 0;
@@ -47,19 +52,26 @@ function FocusCard({
   const busy = useRef(false);
   const canSwipe = isTop && !!onSwipe;
 
-  const flyOut = (direction: 'left' | 'right') => {
+  const flyOut = (direction: 'left' | 'right', beweging: Beweging = direction === 'left' ? 'next' : 'prev') => {
     if (!onSwipe || busy.current) return;
     busy.current = true;
     const target = (direction === 'right' ? 1 : -1) * ((liggend ? window.innerHeight : window.innerWidth) + 200);
     // Korte, versnellende beweging: de volgende kaart staat er meteen, zonder lange uitloop.
-    animate(x, target, { duration: 0.28, ease: [0.4, 0, 1, 1] }).then(() => onSwipe(direction));
+    animate(x, target, { duration: 0.28, ease: [0.4, 0, 1, 1] }).then(() => {
+      onSwipe(beweging);
+      if (beweging === 'prev') {
+        // Terug: de kaart blijft achter de vorige liggen en moet later weer in het midden beginnen.
+        x.set(0);
+        busy.current = false;
+      }
+    });
   };
 
   useImperativeHandle(ref, () => ({ flyOut }));
 
   const handleDragEnd = (_: unknown, info: PanInfo) => {
     const afstand = liggend ? info.offset.y : info.offset.x;
-    if (afstand > SWIPE_THRESHOLD) flyOut('right');
+    if (afstand > SWIPE_THRESHOLD && canPrev) flyOut('right');
     else if (afstand < -SWIPE_THRESHOLD) flyOut('left');
   };
 
@@ -91,13 +103,13 @@ function FocusCard({
   );
 }
 
-export default function FocusMode({ question, upcoming = [], saved, onClose, onToggleSave, onSwipe }: Props) {
+export default function FocusMode({ question, upcoming = [], saved, canPrev = false, onClose, onToggleSave, onSwipe }: Props) {
   const { liggend } = useWeergave();
   const stack = [question, ...upcoming.slice(0, 2)];
   // Per vraag-id, zodat een wegvliegende kaart de koppeling van de nieuwe bovenste kaart niet wist.
   const cardHandles = useRef(new Map<number, FocusCardHandle>());
 
-  // Toetsenbord op de laptop: pijltjes links/rechts swipen de kaart, Escape sluit de grote weergave.
+  // Toetsenbord op de laptop: pijl rechts is de volgende vraag, pijl links de vorige, Escape sluit de grote weergave.
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -105,17 +117,18 @@ export default function FocusMode({ question, upcoming = [], saved, onClose, onT
         e.preventDefault();
         onClose();
       } else if (!e.repeat) {
-        // Bij 'Grotere tekst' staat de kaart op zijn kant: omlaag is wel, omhoog is niet.
-        const wel = e.key === 'ArrowRight' || (liggend && e.key === 'ArrowDown');
-        const niet = e.key === 'ArrowLeft' || (liggend && e.key === 'ArrowUp');
-        if (!wel && !niet) return;
+        // Bij 'Grotere tekst' staat de kaart op zijn kant: omlaag is volgende, omhoog is vorige.
+        const volgende = e.key === 'ArrowRight' || (liggend && e.key === 'ArrowDown');
+        const vorige = e.key === 'ArrowLeft' || (liggend && e.key === 'ArrowUp');
+        if (!volgende && !vorige) return;
+        if (vorige && !canPrev) return;
         e.preventDefault();
-        cardHandles.current.get(question.id)?.flyOut(wel ? 'right' : 'left');
+        cardHandles.current.get(question.id)?.flyOut(volgende ? 'right' : 'left', volgende ? 'next' : 'prev');
       }
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [onClose, question.id, liggend]);
+  }, [onClose, question.id, liggend, canPrev]);
 
   const opslaanKnop = (
     <button
@@ -147,6 +160,7 @@ export default function FocusMode({ question, upcoming = [], saved, onClose, onT
                 }}
                 question={q}
                 depth={i}
+                canPrev={canPrev}
                 onSwipe={onSwipe}
               />
             ))

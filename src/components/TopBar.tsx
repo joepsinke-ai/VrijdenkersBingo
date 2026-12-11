@@ -1,15 +1,17 @@
-import { ChevronLeft } from 'lucide-react';
+import { Bookmark, ChevronLeft, MessageCircleHeart } from 'lucide-react';
 import { useEdition } from '../lib/edition';
-import type { IntakeContext } from '../types';
-import Tag from './Tag';
 import WeergaveKnop from './WeergaveKnop';
 
 interface Props {
-  context: IntakeContext;
+  savedCount: number;
+  onOpenSaved: () => void;
+  onFeedback: () => void;
   onChangeContext: () => void;
 }
 
-export default function TopBar({ context, onChangeContext }: Props) {
+const ronde = 'relative flex h-11 w-11 items-center justify-center rounded-full border border-current/30 transition-colors hover:border-current';
+
+export default function TopBar({ savedCount, onOpenSaved, onFeedback, onChangeContext }: Props) {
   const festive = useEdition() === 'feestdagen';
   return (
     <div className={`mx-auto w-full max-w-md pb-4 ${festive ? 'pt-9' : 'pt-4'}`}>
@@ -23,15 +25,20 @@ export default function TopBar({ context, onChangeContext }: Props) {
           <ChevronLeft size={18} strokeWidth={2.3} />
           Opnieuw afstemmen
         </button>
-        <WeergaveKnop />
-      </div>
-      <div className="mt-3 flex flex-wrap items-center gap-1.5">
-        <Tag>{context.company}</Tag>
-        {context.moods.map((mood) => (
-          <Tag key={mood} mood={mood}>
-            {mood}
-          </Tag>
-        ))}
+        <div className="flex items-center gap-2">
+          <button type="button" onClick={onOpenSaved} aria-label="Bewaarde vragen" title="Bewaarde vragen" className={ronde}>
+            <Bookmark size={18} strokeWidth={2.2} />
+            {savedCount > 0 && (
+              <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-accent px-1 text-[11px] font-bold text-on-accent">
+                {savedCount}
+              </span>
+            )}
+          </button>
+          <button type="button" onClick={onFeedback} aria-label="Geef feedback" title="Geef feedback" className={ronde}>
+            <MessageCircleHeart size={18} strokeWidth={2.2} />
+          </button>
+          <WeergaveKnop />
+        </div>
       </div>
     </div>
   );

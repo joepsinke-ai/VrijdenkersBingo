@@ -249,6 +249,18 @@ body {
 }
 
 /* Grotere tekst (liggend): de icoonknoppen op de kaart draaien om hun eigen as met de tekst mee. */
+:root[data-liggend] .oordeel-knop {
+  writing-mode: vertical-rl;
+  min-height: 0;
+  min-width: 3rem;
+  padding: 0.5rem 0;
+  flex-direction: row;
+}
+
+:root[data-liggend] .oordeel-knop svg {
+  rotate: 90deg;
+}
+
 :root[data-liggend] .draai-mee {
   rotate: 90deg;
 }

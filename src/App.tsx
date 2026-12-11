@@ -4,7 +4,7 @@ import ContextIntake from './components/ContextIntake';
 import Landing from './components/Landing';
 import TopBar from './components/TopBar';
 import CardStack from './components/CardStack';
-import BottomNav, { type Tab } from './components/BottomNav';
+type Tab = 'deck' | 'saved';
 import SavedQuestions from './components/SavedQuestions';
 import FocusMode from './components/FocusMode';
 import Snow from './components/Snow';
@@ -84,7 +84,7 @@ function AppBody() {
   return (
     <div className="flex min-h-dvh flex-col bg-paper">
       <div className={`flex flex-1 flex-col px-5 ${tab === 'deck' ? '' : 'hidden'}`}>
-        <TopBar context={context} onChangeContext={() => {
+        <TopBar savedCount={savedIds.length} onOpenSaved={() => setTab('saved')} onFeedback={() => setFeedbackSource('onderbalk')} onChangeContext={() => {
             setLastContext(context);
             setContext(null);
           }} />
@@ -95,7 +95,14 @@ function AppBody() {
           ratingOf={ratingOf}
           toggleSave={toggleSave}
           isSaved={isSaved}
-          onSeen={(question, result) => setSeen((prev) => [...prev, { question, result }])}
+          onSeen={(question, result) =>
+            // Teruggaan naar een vraag voegt hem niet nog een keer toe, maar werkt de keuze bij.
+            setSeen((prev) =>
+              prev.some((s) => s.question.id === question.id)
+                ? prev.map((s) => (s.question.id === question.id ? { question, result } : s))
+                : [...prev, { question, result }],
+            )
+          }
         />
       </div>
       <div className={`flex flex-1 flex-col px-5 ${tab === 'saved' ? '' : 'hidden'}`}>
@@ -103,30 +110,25 @@ function AppBody() {
           savedIds={savedIds}
           toggleSave={toggleSave}
           onFocusQuestion={setFocusQuestion}
+          onBack={() => setTab('deck')}
           onFeedback={() => setFeedbackSource('bewaard')}
         />
       </div>
 
-      <BottomNav
-        active={tab}
-        onChange={setTab}
-        onHome={() => setStarted(false)}
-        savedCount={savedIds.length}
-        onFeedback={() => setFeedbackSource('onderbalk')}
-        above={
-          <AnimatePresence>
-            {showPrompt && (
-              <FeedbackPrompt
-                onOpen={() => {
-                  markPrompted();
-                  setFeedbackSource('verzoek');
-                }}
-                onDismiss={markPrompted}
-              />
-            )}
-          </AnimatePresence>
-        }
-      />
+      {/* Feedbackverzoek: zweeft boven de knoppen onderaan de kaarten. */}
+      <div className="pointer-events-none fixed inset-x-0 bottom-24 z-20 flex justify-center px-3">
+        <AnimatePresence>
+          {showPrompt && tab === 'deck' && (
+            <FeedbackPrompt
+              onOpen={() => {
+                markPrompted();
+                setFeedbackSource('verzoek');
+              }}
+              onDismiss={markPrompted}
+            />
+          )}
+        </AnimatePresence>
+      </div>
 
       <AnimatePresence>
         {focusQuestion && (

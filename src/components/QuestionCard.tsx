@@ -1,43 +1,39 @@
 import { forwardRef, useImperativeHandle } from 'react';
 import { animate, motion, useMotionValue, useTransform, type PanInfo } from 'framer-motion';
-import { ArrowRight, Bookmark, Maximize2, ThumbsDown, ThumbsUp } from 'lucide-react';
+import { Bookmark, Maximize2 } from 'lucide-react';
 import { useEdition } from '../lib/edition';
 import { useWeergave } from '../lib/weergave';
 import { questionTileColor } from '../lib/tileColor';
 import SnowCap from './SnowCap';
 import VraagTekst from './VraagTekst';
-import type { Question, Rating } from '../types';
+import type { Question } from '../types';
 
 interface Props {
   question: Question;
   isTop: boolean;
   saved: boolean;
-  rating: Rating | null;
   stackDepth: number;
-  onSwipe: (direction: 'left' | 'right') => void;
-  onRate: (rating: Rating) => void;
-  onSkip: () => void;
+  /** Verder naar de volgende vraag of terug naar de vorige, nadat de kaart is weggevlogen. */
+  onSwipe: (beweging: Beweging) => void;
+  /** Is er een vorige vraag om naar terug te gaan? */
+  canPrev: boolean;
   onToggleSave: () => void;
   onFocus: () => void;
 }
 
+export type Beweging = 'next' | 'prev';
+
 export interface QuestionCardHandle {
-  flyOut: (direction: 'left' | 'right') => void;
+  /** `direction` is de kant waarheen de kaart vliegt; slepen naar links is verder, naar rechts terug. Met de pijltjestoetsen is rechts juist verder. */
+  flyOut: (direction: 'left' | 'right', beweging?: Beweging) => void;
 }
 
 const SWIPE_THRESHOLD = 110;
 
-// Ingedrukt duimpje: vol ingekleurd, zodat je ziet dat je feedback is opgeslagen.
-const thumbClass = (pressed: boolean) =>
-  `draai-mee flex h-16 w-16 items-center justify-center rounded-full border-[1.5px] transition-[transform,background-color,color] active:scale-95 ${
-    pressed
-      ? 'border-tile-ink bg-tile-ink text-[#fffdfb]'
-      : 'border-tile-ink/50 hover:bg-tile-ink/10'
-  }`;
 const FLY_OUT_DISTANCE = 600;
 
 const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard(
-  { question, isTop, saved, rating, stackDepth, onSwipe, onRate, onSkip, onToggleSave, onFocus },
+  { question, isTop, saved, stackDepth, canPrev, onSwipe, onToggleSave, onFocus },
   ref,
 ) {
   const edition = useEdition();
@@ -46,16 +42,21 @@ const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard
   // Veegwaarde: horizontaal, of verticaal als 'Grotere tekst' aanstaat (de kaart staat dan op zijn kant).
   const x = useMotionValue(0);
   const rotate = useTransform(x, [-220, 0, 220], [-10, 0, 10]);
-  const flyOut = (direction: 'left' | 'right') => {
+  const flyOut = (direction: 'left' | 'right', beweging: Beweging = direction === 'left' ? 'next' : 'prev') => {
     const target = direction === 'right' ? FLY_OUT_DISTANCE : -FLY_OUT_DISTANCE;
-    animate(x, target, { type: 'spring', stiffness: 260, damping: 26 }).then(() => onSwipe(direction));
+    animate(x, target, { type: 'spring', stiffness: 260, damping: 26 }).then(() => {
+      onSwipe(beweging);
+      // Terug: de kaart blijft achter de vorige liggen en moet later weer in het midden beginnen.
+      if (beweging === 'prev') x.set(0);
+    });
   };
 
   useImperativeHandle(ref, () => ({ flyOut }));
 
   const handleDragEnd = (_: unknown, info: PanInfo) => {
     const afstand = liggend ? info.offset.y : info.offset.x;
-    if (afstand > SWIPE_THRESHOLD) {
+    // Naar rechts is terug naar de vorige vraag (kan alleen als die er is), naar links is verder.
+    if (afstand > SWIPE_THRESHOLD && canPrev) {
       flyOut('right');
     } else if (afstand < -SWIPE_THRESHOLD) {
       flyOut('left');
@@ -123,42 +124,6 @@ const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard
             <VraagTekst className="max-h-full w-full hyphens-auto break-words text-center font-serif text-[calc(1.875rem*var(--kaart-schaal,1)*var(--tekst-fit,1))] font-bold leading-[1.12] tracking-[-0.01em] sm:text-[calc(2.125rem*var(--kaart-schaal,1)*var(--tekst-fit,1))]">{question.text}</VraagTekst>
           </div>
 
-          </div>
-
-          {/* Liggend: de knoppen staan als kolom links, zodat boven (niet) en onder (wel) bij de veegrichting passen. */}
-          <div
-            className={
-              liggend
-                ? 'order-first -ml-2 mr-1 flex flex-col items-center justify-center gap-6'
-                : 'mt-4 flex items-center justify-center gap-6'
-            }
-          >
-            <button
-              type="button"
-              aria-label="Niet mijn ding"
-              aria-pressed={rating === 'down'}
-              onClick={() => onRate('down')}
-              className={thumbClass(rating === 'down')}
-            >
-              <ThumbsDown size={26} strokeWidth={2.2} fill={rating === 'down' ? 'currentColor' : 'none'} />
-            </button>
-            <button
-              type="button"
-              aria-label="Nieuwe vraag"
-              onClick={onSkip}
-              className="draai-mee flex h-12 w-12 items-center justify-center rounded-full transition-[transform,background-color] hover:bg-tile-ink/10 active:scale-95"
-            >
-              <ArrowRight size={24} strokeWidth={2.2} />
-            </button>
-            <button
-              type="button"
-              aria-label="Wel mijn ding"
-              aria-pressed={rating === 'up'}
-              onClick={() => onRate('up')}
-              className={thumbClass(rating === 'up')}
-            >
-              <ThumbsUp size={26} strokeWidth={2.2} fill={rating === 'up' ? 'currentColor' : 'none'} />
-            </button>
           </div>
 
           {/* Liggend is rechtsonder op het scherm voor de lezer rechtsboven. */}
