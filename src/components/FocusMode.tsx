@@ -22,7 +22,7 @@ interface Props {
   canPrev?: boolean;
   /** De vraag die net met 'Vorige' is teruggehaald. */
   terugId?: number | null;
-  /** Rechts (swipen of toets) is verder naar de volgende vraag, links terug naar de vorige. */
+  /** Swipen (links of rechts) is verder naar de volgende vraag; met de pijltjestoetsen is rechts verder en links terug. */
   onSwipe?: (beweging: Beweging) => void;
 }
 
@@ -36,7 +36,6 @@ interface FocusCardHandle {
 function FocusCard({
   question,
   depth,
-  canPrev,
   komtTerug,
   onSwipe,
   ref,
@@ -44,23 +43,22 @@ function FocusCard({
   question: Question;
   depth: number;
   komtTerug: boolean;
-  canPrev: boolean;
   onSwipe?: (beweging: Beweging) => void;
   ref?: Ref<FocusCardHandle>;
 }) {
   const isTop = depth === 0;
   const edition = useEdition();
   const { liggend } = useWeergave();
-  // De vorige vraag schuift van links over de huidige heen; zo zie je nooit de volgende vraag tussendoor.
+  // De vorige vraag schuift van rechts over de huidige heen (daar verliet hij het scherm); zo zie je nooit de volgende vraag tussendoor.
   const afstandBuiten = (liggend ? window.innerHeight : window.innerWidth) + 200;
-  const x = useMotionValue(komtTerug ? -afstandBuiten : 0);
+  const x = useMotionValue(komtTerug ? afstandBuiten : 0);
   const rotate = useTransform(x, [-220, 0, 220], [-10, 0, 10]);
   const busy = useRef(false);
   const canSwipe = isTop && !!onSwipe;
 
   const flyOut = (direction: 'left' | 'right', beweging: Beweging = direction === 'right' ? 'next' : 'prev') => {
     if (!onSwipe || busy.current) return;
-    // Terug: de huidige kaart blijft liggen, de vorige vraag komt er van links overheen.
+    // Terug: de huidige kaart blijft liggen, de vorige vraag komt er van rechts overheen.
     if (beweging === 'prev') {
       onSwipe(beweging);
       return;
@@ -86,8 +84,9 @@ function FocusCard({
 
   const handleDragEnd = (_: unknown, info: PanInfo) => {
     const afstand = liggend ? info.offset.y : info.offset.x;
-    if (afstand > SWIPE_THRESHOLD) flyOut('right');
-    else if (afstand < -SWIPE_THRESHOLD && canPrev) flyOut('left');
+    // Swipen naar links of rechts gaat allebei naar de volgende vraag.
+    if (afstand > SWIPE_THRESHOLD) flyOut('right', 'next');
+    else if (afstand < -SWIPE_THRESHOLD) flyOut('left', 'next');
   };
 
   const scale = 1 - Math.min(depth, 2) * 0.03;
@@ -181,7 +180,6 @@ export default function FocusMode({ question, upcoming = [], saved, canPrev = fa
                 }}
                 question={q}
                 depth={i}
-                canPrev={canPrev}
                 komtTerug={i === 0 && question.id === terugId}
                 onSwipe={onSwipe}
               />

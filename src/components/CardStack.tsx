@@ -46,7 +46,7 @@ export default function CardStack({
 
   const top = queue[0];
 
-  // Swipen of de pijltoets naar rechts gaat naar de volgende vraag, naar links terug naar de vorige. Feedback geef je los daarvan met "Mooie vraag"
+  // Swipen naar links of rechts gaat naar de volgende vraag. Met de pijltjestoetsen is rechts verder, links terug. Feedback geef je los daarvan met "Mooie vraag"
   // en "Kan beter". Wordt aangeroepen als de wegvlieg-animatie klaar is.
   const goNext = () => {
     const current = queue[0];
@@ -86,10 +86,8 @@ export default function CardStack({
     handle.flyOut(direction, beweging);
   };
 
-  const handleSkip = () => {
-    if (!top || swipeLockRef.current) return;
-    goNext();
-  };
+  // De knop 'Volgende' laat de kaart wegvliegen, net als de pijl naar rechts op het toetsenbord.
+  const handleSkip = () => swipeTop('right', 'next');
 
   const handlePrevious = () => {
     if (!top || swipeLockRef.current) return;
@@ -143,7 +141,6 @@ export default function CardStack({
                   komtTerug={i === 0 && q.id === terugId}
                   saved={isSaved(q.id)}
                   onSwipe={commitSwipe}
-                  canPrev={canGoBack}
                   onToggleSave={() => toggleSave(q.id)}
                   onFocus={() => setFocusOpen(true)}
                 />
