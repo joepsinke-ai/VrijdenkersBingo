@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
+import { useEdition } from '../lib/edition';
 import { useWeergave } from '../lib/weergave';
 
 const schakelaarKnop =
@@ -13,14 +14,16 @@ function Schakelaar({ aan }: { aan: boolean }) {
 }
 
 /**
- * 'Aa'-knop met een klein paneel: grotere tekst en hoog contrast.
+ * 'Aa'-knop met een klein paneel: grotere tekst, hoog contrast en donkere weergave.
  * De keuze blijft op het apparaat bewaard.
  */
 export default function WeergaveKnop({ className = '', kaal = false }: { className?: string; /** Zonder rand, als de icoonknoppen op de kaart (grote weergave). */ kaal?: boolean }) {
   const [open, setOpen] = useState(false);
   const wrapper = useRef<HTMLDivElement>(null);
   const paneelId = useId();
-  const { liggend, setLiggend, hoogContrast, setHoogContrast } = useWeergave();
+  const { liggend, setLiggend, hoogContrast, setHoogContrast, donker, setDonker } = useWeergave();
+  // De Feestdagen-editie staat altijd donker.
+  const festive = useEdition() === 'feestdagen';
 
   useEffect(() => {
     if (!open) return;
@@ -86,6 +89,18 @@ export default function WeergaveKnop({ className = '', kaal = false }: { classNa
             Hoog contrast
             <Schakelaar aan={hoogContrast} />
           </button>
+          {!festive && (
+            <button
+              type="button"
+              role="switch"
+              aria-checked={donker}
+              onClick={() => setDonker(!donker)}
+              className={`mt-3 ${schakelaarKnop}`}
+            >
+              Donkere weergave
+              <Schakelaar aan={donker} />
+            </button>
+          )}
         </div>
       )}
     </div>

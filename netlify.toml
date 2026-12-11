@@ -13,3 +13,9 @@
   from = "/beheer"
   to = "/index.html"
   status = 200
+
+# Privacyverklaring.
+[[redirects]]
+  from = "/privacy"
+  to = "/index.html"
+  status = 200

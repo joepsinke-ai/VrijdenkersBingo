@@ -1,6 +1,6 @@
 # Feedback & Verandervoorstellen — De Vrijdenkers
 
-Laatst bijgewerkt: 2026-12-04
+Laatst bijgewerkt: 2026-12-09
 
 Legenda: ✅ Gedaan (staat live) · 🔄 Deels gedaan / nog verfijnen · 📋 Open actiepunt · 💭 Open vraag / brainstorm
 
@@ -47,5 +47,17 @@ Legenda: ✅ Gedaan (staat live) · 🔄 Deels gedaan / nog verfijnen · 📋 Op
 ## Feedback & Validatie
 
 - 🔄 Feedback loop van goede en slechte vragen richting onszelf genereren (leuke feedback).
-  - Eerste stap gebouwd: spelers kunnen feedback geven over hun ervaring (via de startpagina, Bewaard, een icoon in de onderbalk en één keer een verzoek na 6 vragen). Het komt binnen via Netlify Forms, met anoniem erbij welke vragen ze zagen. Duimpjes per vraag gaan nog niet mee.
+  - Eerste stap gebouwd: spelers kunnen feedback geven over hun ervaring (via de startpagina, Bewaard, een icoon in de onderbalk en één keer een verzoek na 6 vragen). Het komt binnen via Netlify Forms, met anoniem erbij welke vragen ze zagen. Duimpjes per vraag worden nu ook verzameld en zijn te bekijken op `/beheer`.
 - 💭 AI proefpersonen feedback laten geven.
+
+## Privacy
+
+Restpunten bij de privacyverklaring. Voorlopig geaccepteerd zoals het nu is.
+
+- 📋 Verantwoordelijke concreter benoemen: namen of een organisatie in plaats van "drie goede vrienden".
+- 📋 Een e-mailadres als contact. Nu kan het alleen via het feedbackformulier: zonder ingevulde contactgegevens kunnen we niet antwoorden, en "Hoe was het gesprek?" is verplicht.
+- 📋 Bewaartermijnen naleven: er wordt niets automatisch verwijderd (duimpjes 1 jaar, feedback 3 jaar, contactgegevens 6 maanden). Contactgegevens zitten in dezelfde inzending als de feedback.
+  - 💭 Duimpjes automatisch opruimen na 1 jaar.
+- 📋 Nakijken bij Netlify: verwerkersovereenkomst, wat formulieren extra vastleggen (zoals IP-adres en spamfilter) en waar de gegevens staan.
+- 💭 Is voor het toestel-id bij duimpjes toestemming nodig (cookieregels)? Juridisch laten nakijken.
+- 💭 Verwijderverzoek voor duimpjes: de app toont het toestelnummer nergens.

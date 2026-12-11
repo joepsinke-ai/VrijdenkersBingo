@@ -3,13 +3,15 @@ import App from './App';
 
 // Het beheerscherm voor het team staat apart, zodat spelers er niets van laden.
 const Beheer = lazy(() => import('./components/Beheer'));
+const Privacy = lazy(() => import('./components/Privacy'));
 
 export default function Root() {
-  const opBeheer = window.location.pathname.replace(/\/+$/, '') === '/beheer';
-  if (!opBeheer) return <App />;
+  const pad = window.location.pathname.replace(/\/+$/, '');
+  const Pagina = pad === '/beheer' ? Beheer : pad === '/privacy' ? Privacy : null;
+  if (!Pagina) return <App />;
   return (
     <Suspense fallback={null}>
-      <Beheer />
+      <Pagina />
     </Suspense>
   );
 }
