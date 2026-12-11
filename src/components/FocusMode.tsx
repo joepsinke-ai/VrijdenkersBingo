@@ -20,6 +20,8 @@ interface Props {
   onToggleSave: () => void;
   /** Is er een vorige vraag om naar terug te gaan? */
   canPrev?: boolean;
+  /** De vraag die net met 'Vorige' is teruggehaald. */
+  terugId?: number | null;
   /** Links is verder naar de volgende vraag, rechts terug naar de vorige. */
   onSwipe?: (beweging: Beweging) => void;
 }
@@ -35,11 +37,13 @@ function FocusCard({
   question,
   depth,
   canPrev,
+  komtTerug,
   onSwipe,
   ref,
 }: {
   question: Question;
   depth: number;
+  komtTerug: boolean;
   canPrev: boolean;
   onSwipe?: (beweging: Beweging) => void;
   ref?: Ref<FocusCardHandle>;
@@ -47,27 +51,38 @@ function FocusCard({
   const isTop = depth === 0;
   const edition = useEdition();
   const { liggend } = useWeergave();
-  const x = useMotionValue(0);
+  // De vorige vraag schuift van links over de huidige heen; zo zie je nooit de volgende vraag tussendoor.
+  const afstandBuiten = (liggend ? window.innerHeight : window.innerWidth) + 200;
+  const x = useMotionValue(komtTerug ? -afstandBuiten : 0);
   const rotate = useTransform(x, [-220, 0, 220], [-10, 0, 10]);
   const busy = useRef(false);
   const canSwipe = isTop && !!onSwipe;
 
   const flyOut = (direction: 'left' | 'right', beweging: Beweging = direction === 'left' ? 'next' : 'prev') => {
     if (!onSwipe || busy.current) return;
-    busy.current = true;
-    const target = (direction === 'right' ? 1 : -1) * ((liggend ? window.innerHeight : window.innerWidth) + 200);
-    // Korte, versnellende beweging: de volgende kaart staat er meteen, zonder lange uitloop.
-    animate(x, target, { duration: 0.28, ease: [0.4, 0, 1, 1] }).then(() => {
+    // Terug: de huidige kaart blijft liggen, de vorige vraag komt er van links overheen.
+    if (beweging === 'prev') {
       onSwipe(beweging);
-      if (beweging === 'prev') {
-        // Terug: de kaart blijft achter de vorige liggen en moet later weer in het midden beginnen.
-        x.set(0);
-        busy.current = false;
-      }
-    });
+      return;
+    }
+    busy.current = true;
+    const target = (direction === 'right' ? 1 : -1) * afstandBuiten;
+    // Korte, versnellende beweging: de volgende kaart staat er meteen, zonder lange uitloop.
+    animate(x, target, { duration: 0.28, ease: [0.4, 0, 1, 1] }).then(() => onSwipe(beweging));
   };
 
   useImperativeHandle(ref, () => ({ flyOut }));
+
+  useEffect(() => {
+    if (komtTerug) animate(x, 0, { duration: 0.28, ease: [0, 0, 0.2, 1] });
+    // Alleen bij het verschijnen van de kaart.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Een kaart die onderin de stapel ligt staat altijd in het midden (bv. na een losgelaten sleep).
+  useEffect(() => {
+    if (!isTop) x.set(0);
+  }, [isTop, x]);
 
   const handleDragEnd = (_: unknown, info: PanInfo) => {
     const afstand = liggend ? info.offset.y : info.offset.x;
@@ -81,7 +96,13 @@ function FocusCard({
     <motion.div
       className="absolute inset-0"
       style={{ x: isTop && !liggend ? x : 0, y: isTop && liggend ? x : undefined, rotate: isTop && !liggend ? rotate : 0, zIndex: 10 - depth }}
-      initial={liggend ? { scale: scale - 0.02, opacity: 0 } : { scale: scale - 0.02, y: 6, opacity: 0 }}
+      initial={
+        komtTerug
+          ? { scale, opacity: 1 }
+          : liggend
+            ? { scale: scale - 0.02, opacity: 0 }
+            : { scale: scale - 0.02, y: 6, opacity: 0 }
+      }
       animate={liggend ? { scale, opacity: 1 } : { scale, y: 0, opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ type: 'spring', stiffness: 300, damping: 28 }}
@@ -103,7 +124,7 @@ function FocusCard({
   );
 }
 
-export default function FocusMode({ question, upcoming = [], saved, canPrev = false, onClose, onToggleSave, onSwipe }: Props) {
+export default function FocusMode({ question, upcoming = [], saved, canPrev = false, terugId = null, onClose, onToggleSave, onSwipe }: Props) {
   const { liggend } = useWeergave();
   const stack = [question, ...upcoming.slice(0, 2)];
   // Per vraag-id, zodat een wegvliegende kaart de koppeling van de nieuwe bovenste kaart niet wist.
@@ -161,6 +182,7 @@ export default function FocusMode({ question, upcoming = [], saved, canPrev = fa
                 question={q}
                 depth={i}
                 canPrev={canPrev}
+                komtTerug={i === 0 && question.id === terugId}
                 onSwipe={onSwipe}
               />
             ))

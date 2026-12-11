@@ -37,6 +37,8 @@ export default function CardStack({
   const [queue, setQueue] = useState<Question[]>(() => buildStack(context, interactions, edition));
   // Vragen die je al voorbij bent, de laatste achteraan: daarmee kun je terug naar de vorige vraag.
   const [history, setHistory] = useState<Question[]>([]);
+  // De vraag die net met 'Vorige' is teruggehaald, zodat die meteen op de stapel ligt zonder invaden.
+  const [terugId, setTerugId] = useState<number | null>(null);
   // Per vraag-id, zodat een verdwijnende kaart de koppeling van de nieuwe bovenste kaart niet wist.
   const cardHandles = useRef(new Map<number, QuestionCardHandle>());
   const swipeLockRef = useRef(false);
@@ -53,6 +55,7 @@ export default function CardStack({
     if (queue.length <= 1) setFocusOpen(false);
     onSeen(current, ratingOf(current.id) ?? 'none');
     setHistory((h) => [...h, current]);
+    setTerugId(null);
     setQueue((q) => (q[0]?.id === current.id ? q.slice(1) : q));
   };
 
@@ -62,6 +65,7 @@ export default function CardStack({
     if (!previous) return;
     if (current) onSeen(current, ratingOf(current.id) ?? 'none');
     setHistory((h) => h.slice(0, -1));
+    setTerugId(previous.id);
     setQueue((q) => (q[0]?.id === previous.id ? q : [previous, ...q]));
   };
 
@@ -95,6 +99,7 @@ export default function CardStack({
 
   const handleReshuffle = () => {
     setHistory([]);
+    setTerugId(null);
     setQueue(buildStack(context, interactions, edition));
   };
 
@@ -136,6 +141,7 @@ export default function CardStack({
                   question={q}
                   isTop={i === 0}
                   stackDepth={i}
+                  komtTerug={i === 0 && q.id === terugId}
                   saved={isSaved(q.id)}
                   onSwipe={commitSwipe}
                   canPrev={canGoBack}
@@ -185,6 +191,7 @@ export default function CardStack({
             onClose={() => setFocusOpen(false)}
             onToggleSave={() => toggleSave(top.id)}
             canPrev={canGoBack}
+            terugId={terugId}
             onSwipe={commitSwipe}
           />
         )}

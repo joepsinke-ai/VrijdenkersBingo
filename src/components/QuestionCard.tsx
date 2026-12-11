@@ -1,4 +1,4 @@
-import { forwardRef, useImperativeHandle } from 'react';
+import { forwardRef, useEffect, useImperativeHandle } from 'react';
 import { animate, motion, useMotionValue, useTransform, type PanInfo } from 'framer-motion';
 import { Bookmark, Maximize2 } from 'lucide-react';
 import { useEdition } from '../lib/edition';
@@ -13,6 +13,8 @@ interface Props {
   isTop: boolean;
   saved: boolean;
   stackDepth: number;
+  /** Deze kaart is net teruggehaald met 'Vorige': meteen zichtbaar, zonder invaden. */
+  komtTerug?: boolean;
   /** Verder naar de volgende vraag of terug naar de vorige, nadat de kaart is weggevlogen. */
   onSwipe: (beweging: Beweging) => void;
   /** Is er een vorige vraag om naar terug te gaan? */
@@ -33,23 +35,36 @@ const SWIPE_THRESHOLD = 110;
 const FLY_OUT_DISTANCE = 600;
 
 const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard(
-  { question, isTop, saved, stackDepth, canPrev, onSwipe, onToggleSave, onFocus },
+  { question, isTop, saved, stackDepth, komtTerug = false, canPrev, onSwipe, onToggleSave, onFocus },
   ref,
 ) {
   const edition = useEdition();
   const festive = edition === 'feestdagen';
   const { liggend } = useWeergave();
   // Veegwaarde: horizontaal, of verticaal als 'Grotere tekst' aanstaat (de kaart staat dan op zijn kant).
-  const x = useMotionValue(0);
+  // De vorige vraag schuift van links over de huidige heen; zo zie je nooit de volgende vraag tussendoor.
+  const x = useMotionValue(komtTerug ? -FLY_OUT_DISTANCE : 0);
   const rotate = useTransform(x, [-220, 0, 220], [-10, 0, 10]);
   const flyOut = (direction: 'left' | 'right', beweging: Beweging = direction === 'left' ? 'next' : 'prev') => {
-    const target = direction === 'right' ? FLY_OUT_DISTANCE : -FLY_OUT_DISTANCE;
-    animate(x, target, { type: 'spring', stiffness: 260, damping: 26 }).then(() => {
+    // Terug: de huidige kaart blijft liggen, de vorige vraag komt er van links overheen.
+    if (beweging === 'prev') {
       onSwipe(beweging);
-      // Terug: de kaart blijft achter de vorige liggen en moet later weer in het midden beginnen.
-      if (beweging === 'prev') x.set(0);
-    });
+      return;
+    }
+    const target = direction === 'right' ? FLY_OUT_DISTANCE : -FLY_OUT_DISTANCE;
+    animate(x, target, { type: 'spring', stiffness: 260, damping: 26 }).then(() => onSwipe(beweging));
   };
+
+  useEffect(() => {
+    if (komtTerug) animate(x, 0, { type: 'spring', stiffness: 260, damping: 26 });
+    // Alleen bij het verschijnen van de kaart.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Een kaart die onderin de stapel ligt staat altijd in het midden (bv. na een losgelaten sleep).
+  useEffect(() => {
+    if (!isTop) x.set(0);
+  }, [isTop, x]);
 
   useImperativeHandle(ref, () => ({ flyOut }));
 
@@ -86,7 +101,15 @@ const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard
         rotate: isTop && !liggend ? rotate : 0,
         zIndex: 10 - stackDepth,
       }}
-      initial={liggend ? { scale: scale - 0.02, opacity: 0 } : { scale: scale - 0.02, y: translateY + 6, opacity: 0 }}
+      initial={
+        komtTerug
+          ? liggend
+            ? { scale, opacity: 1 }
+            : { scale, y: translateY, opacity: 1 }
+          : liggend
+            ? { scale: scale - 0.02, opacity: 0 }
+            : { scale: scale - 0.02, y: translateY + 6, opacity: 0 }
+      }
       animate={liggend ? { scale, opacity: 1 } : { scale, y: translateY, opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ type: 'spring', stiffness: 300, damping: 28 }}
