@@ -26,7 +26,7 @@ interface Props {
 export type Beweging = 'next' | 'prev';
 
 export interface QuestionCardHandle {
-  /** `direction` is de kant waarheen de kaart vliegt; slepen naar links is verder, naar rechts terug. Met de pijltjestoetsen is rechts juist verder. */
+  /** `direction` is de kant waarheen de kaart vliegt; slepen of toets naar rechts is verder, naar links terug. */
   flyOut: (direction: 'left' | 'right', beweging?: Beweging) => void;
 }
 
@@ -45,7 +45,7 @@ const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard
   // De vorige vraag schuift van links over de huidige heen; zo zie je nooit de volgende vraag tussendoor.
   const x = useMotionValue(komtTerug ? -FLY_OUT_DISTANCE : 0);
   const rotate = useTransform(x, [-220, 0, 220], [-10, 0, 10]);
-  const flyOut = (direction: 'left' | 'right', beweging: Beweging = direction === 'left' ? 'next' : 'prev') => {
+  const flyOut = (direction: 'left' | 'right', beweging: Beweging = direction === 'right' ? 'next' : 'prev') => {
     // Terug: de huidige kaart blijft liggen, de vorige vraag komt er van links overheen.
     if (beweging === 'prev') {
       onSwipe(beweging);
@@ -70,10 +70,10 @@ const QuestionCard = forwardRef<QuestionCardHandle, Props>(function QuestionCard
 
   const handleDragEnd = (_: unknown, info: PanInfo) => {
     const afstand = liggend ? info.offset.y : info.offset.x;
-    // Naar rechts is terug naar de vorige vraag (kan alleen als die er is), naar links is verder.
-    if (afstand > SWIPE_THRESHOLD && canPrev) {
+    // Naar rechts is verder naar de volgende vraag, naar links terug naar de vorige (kan alleen als die er is).
+    if (afstand > SWIPE_THRESHOLD) {
       flyOut('right');
-    } else if (afstand < -SWIPE_THRESHOLD) {
+    } else if (afstand < -SWIPE_THRESHOLD && canPrev) {
       flyOut('left');
     }
   };

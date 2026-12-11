@@ -22,7 +22,7 @@ interface Props {
   canPrev?: boolean;
   /** De vraag die net met 'Vorige' is teruggehaald. */
   terugId?: number | null;
-  /** Links is verder naar de volgende vraag, rechts terug naar de vorige. */
+  /** Rechts (swipen of toets) is verder naar de volgende vraag, links terug naar de vorige. */
   onSwipe?: (beweging: Beweging) => void;
 }
 
@@ -58,7 +58,7 @@ function FocusCard({
   const busy = useRef(false);
   const canSwipe = isTop && !!onSwipe;
 
-  const flyOut = (direction: 'left' | 'right', beweging: Beweging = direction === 'left' ? 'next' : 'prev') => {
+  const flyOut = (direction: 'left' | 'right', beweging: Beweging = direction === 'right' ? 'next' : 'prev') => {
     if (!onSwipe || busy.current) return;
     // Terug: de huidige kaart blijft liggen, de vorige vraag komt er van links overheen.
     if (beweging === 'prev') {
@@ -86,8 +86,8 @@ function FocusCard({
 
   const handleDragEnd = (_: unknown, info: PanInfo) => {
     const afstand = liggend ? info.offset.y : info.offset.x;
-    if (afstand > SWIPE_THRESHOLD && canPrev) flyOut('right');
-    else if (afstand < -SWIPE_THRESHOLD) flyOut('left');
+    if (afstand > SWIPE_THRESHOLD) flyOut('right');
+    else if (afstand < -SWIPE_THRESHOLD && canPrev) flyOut('left');
   };
 
   const scale = 1 - Math.min(depth, 2) * 0.03;
