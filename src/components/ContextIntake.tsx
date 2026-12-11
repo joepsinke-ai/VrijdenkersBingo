@@ -82,7 +82,7 @@ export default function ContextIntake({ initial, onComplete, onHome }: Props) {
   }, []);
   const festive = useEdition() === 'feestdagen';
   const [company, setCompany] = useState<CompanyIntake | undefined>(initial?.company);
-  const [moods, setMoods] = useState<MoodIntake[]>(initial?.moods?.length ? initial.moods : ['Luchtig', 'Verdiepend']);
+  const [moods, setMoods] = useState<MoodIntake[]>(initial?.moods ?? []);
 
   const canSubmit = Boolean(company && moods.length > 0);
   const waitLabel = !company ? 'Kies eerst met wie je bent' : 'Kies nog een soort gesprek';
