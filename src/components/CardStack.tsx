@@ -4,7 +4,8 @@ import { useEdition } from '../lib/edition';
 import { useWeergave } from '../lib/weergave';
 import { buildStack } from '../lib/matching';
 import FocusMode from './FocusMode';
-import QuestionCard, { type QuestionCardHandle } from './QuestionCard';
+import KaartKnoppen from './KaartKnoppen';
+import QuestionCard, { type Beweging, type QuestionCardHandle } from './QuestionCard';
 import type { SeenResult } from '../lib/feedback';
 import type { IntakeContext, InteractionStore, Question, Rating } from '../types';
 
@@ -34,6 +35,10 @@ export default function CardStack({
   const edition = useEdition();
   const { liggend } = useWeergave();
   const [queue, setQueue] = useState<Question[]>(() => buildStack(context, interactions, edition));
+  // Vragen die je al voorbij bent, de laatste achteraan: daarmee kun je terug naar de vorige vraag.
+  const [history, setHistory] = useState<Question[]>([]);
+  // De vraag die net met 'Vorige' is teruggehaald, zodat die meteen op de stapel ligt zonder invaden.
+  const [terugId, setTerugId] = useState<number | null>(null);
   // Per vraag-id, zodat een verdwijnende kaart de koppeling van de nieuwe bovenste kaart niet wist.
   const cardHandles = useRef(new Map<number, QuestionCardHandle>());
   const swipeLockRef = useRef(false);
@@ -41,47 +46,75 @@ export default function CardStack({
 
   const top = queue[0];
 
-  // Swipen (slepen of pijltjestoets) gaat alleen naar de volgende vraag. Feedback geef je
-  // los daarvan met de duimpjes. Wordt aangeroepen als de wegvlieg-animatie klaar is.
-  const commitSwipe = () => {
-    swipeLockRef.current = false;
-    const swiped = queue[0];
-    if (!swiped) return;
+  // Swipen naar links of rechts gaat naar de volgende vraag. Met de pijltjestoetsen is rechts verder, links terug. Feedback geef je los daarvan met "Mooie vraag"
+  // en "Kan beter". Wordt aangeroepen als de wegvlieg-animatie klaar is.
+  const goNext = () => {
+    const current = queue[0];
+    if (!current) return;
     if (queue.length <= 1) setFocusOpen(false);
-    onSeen(swiped, ratingOf(swiped.id) ?? 'none');
-    setQueue((q) => (q[0]?.id === swiped.id ? q.slice(1) : q));
+    onSeen(current, ratingOf(current.id) ?? 'none');
+    setHistory((h) => [...h, current]);
+    setTerugId(null);
+    setQueue((q) => (q[0]?.id === current.id ? q.slice(1) : q));
   };
 
-  const swipeTop = (direction: 'left' | 'right') => {
+  const goBack = () => {
+    const previous = history[history.length - 1];
+    const current = queue[0];
+    if (!previous) return;
+    if (current) onSeen(current, ratingOf(current.id) ?? 'none');
+    setHistory((h) => h.slice(0, -1));
+    setTerugId(previous.id);
+    setQueue((q) => (q[0]?.id === previous.id ? q : [previous, ...q]));
+  };
+
+  const commitSwipe = (beweging: Beweging) => {
+    swipeLockRef.current = false;
+    if (beweging === 'prev') goBack();
+    else goNext();
+  };
+
+  const canGoBack = history.length > 0;
+
+  // `direction` is de kant waarheen de kaart vliegt.
+  const swipeTop = (direction: 'left' | 'right', beweging: Beweging) => {
     if (!top || swipeLockRef.current) return;
+    if (beweging === 'prev' && !canGoBack) return;
     const handle = cardHandles.current.get(top.id);
     if (!handle) return;
     swipeLockRef.current = true;
-    handle.flyOut(direction);
+    handle.flyOut(direction, beweging);
   };
 
-  const handleSkip = () => {
+  // De knop 'Volgende' laat de kaart wegvliegen, net als de pijl naar rechts op het toetsenbord.
+  const handleSkip = () => swipeTop('right', 'next');
+
+  const handlePrevious = () => {
     if (!top || swipeLockRef.current) return;
-    onSeen(top, ratingOf(top.id) ?? 'none');
-    setQueue((q) => q.slice(1));
+    goBack();
   };
 
-  const handleReshuffle = () => setQueue(buildStack(context, interactions, edition));
+  const handleReshuffle = () => {
+    setHistory([]);
+    setTerugId(null);
+    setQueue(buildStack(context, interactions, edition));
+  };
 
-  // Toetsenbord op de laptop: pijltjes links/rechts swipen de bovenste kaart.
+  // Toetsenbord op de laptop: pijl rechts gaat naar de volgende vraag, pijl links terug.
   // In de grote weergave regelt FocusMode de toetsen zelf.
   useEffect(() => {
     if (focusOpen) return;
     const handleKey = (e: KeyboardEvent) => {
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.repeat) return;
-      // Bij 'Grotere tekst' staat de kaart op zijn kant: omlaag is wel, omhoog is niet.
-      const wel = e.key === 'ArrowRight' || (liggend && e.key === 'ArrowDown');
-      const niet = e.key === 'ArrowLeft' || (liggend && e.key === 'ArrowUp');
-      if (!wel && !niet) return;
+      // Bij 'Grotere tekst' staat de kaart op zijn kant: omlaag is volgende, omhoog is vorige.
+      const volgende = e.key === 'ArrowRight' || (liggend && e.key === 'ArrowDown');
+      const vorige = e.key === 'ArrowLeft' || (liggend && e.key === 'ArrowUp');
+      if (!volgende && !vorige) return;
       const target = e.target as HTMLElement | null;
       if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
       e.preventDefault();
-      swipeTop(wel ? 'right' : 'left');
+      // Met de toetsen vliegt de kaart de kant op van de pijl: rechts is verder, links is terug.
+      swipeTop(volgende ? 'right' : 'left', volgende ? 'next' : 'prev');
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
@@ -90,7 +123,7 @@ export default function CardStack({
   const visible = queue.slice(0, 3);
 
   return (
-    <div className="flex flex-1 flex-col">
+    <div className={`flex flex-1 flex-col ${liggend ? 'pl-[4.5rem]' : ''}`}>
       <div className="relative mx-auto mb-4 w-full max-w-md flex-1" style={{ minHeight: 'calc(420px * var(--kaart-schaal, 1))' }}>
         <AnimatePresence mode="popLayout">
           {visible.length > 0 ? (
@@ -105,11 +138,9 @@ export default function CardStack({
                   question={q}
                   isTop={i === 0}
                   stackDepth={i}
+                  komtTerug={i === 0 && q.id === terugId}
                   saved={isSaved(q.id)}
-                  rating={ratingOf(q.id)}
                   onSwipe={commitSwipe}
-                  onRate={(rating) => rate(q.id, rating)}
-                  onSkip={handleSkip}
                   onToggleSave={() => toggleSave(q.id)}
                   onFocus={() => setFocusOpen(true)}
                 />
@@ -137,6 +168,16 @@ export default function CardStack({
         </AnimatePresence>
       </div>
 
+      {top && (
+        <KaartKnoppen
+          rating={ratingOf(top.id)}
+          canPrev={canGoBack}
+          onPrev={handlePrevious}
+          onRate={(rating) => rate(top.id, rating)}
+          onNext={handleSkip}
+        />
+      )}
+
       <AnimatePresence>
         {focusOpen && top && (
           <FocusMode
@@ -145,6 +186,8 @@ export default function CardStack({
             saved={isSaved(top.id)}
             onClose={() => setFocusOpen(false)}
             onToggleSave={() => toggleSave(top.id)}
+            canPrev={canGoBack}
+            terugId={terugId}
             onSwipe={commitSwipe}
           />
         )}

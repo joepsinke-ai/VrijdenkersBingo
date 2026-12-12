@@ -84,7 +84,7 @@ function AppBody() {
   return (
     <div className="flex min-h-dvh flex-col bg-paper">
       <div className={`flex flex-1 flex-col px-5 ${tab === 'deck' ? '' : 'hidden'}`}>
-        <TopBar context={context} onChangeContext={() => {
+        <TopBar onChangeContext={() => {
             setLastContext(context);
             setContext(null);
           }} />
@@ -95,7 +95,14 @@ function AppBody() {
           ratingOf={ratingOf}
           toggleSave={toggleSave}
           isSaved={isSaved}
-          onSeen={(question, result) => setSeen((prev) => [...prev, { question, result }])}
+          onSeen={(question, result) =>
+            // Teruggaan naar een vraag voegt hem niet nog een keer toe, maar werkt de keuze bij.
+            setSeen((prev) =>
+              prev.some((s) => s.question.id === question.id)
+                ? prev.map((s) => (s.question.id === question.id ? { question, result } : s))
+                : [...prev, { question, result }],
+            )
+          }
         />
       </div>
       <div className={`flex flex-1 flex-col px-5 ${tab === 'saved' ? '' : 'hidden'}`}>

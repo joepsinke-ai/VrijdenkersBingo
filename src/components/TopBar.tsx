@@ -1,15 +1,12 @@
 import { ChevronLeft } from 'lucide-react';
 import { useEdition } from '../lib/edition';
-import type { IntakeContext } from '../types';
-import Tag from './Tag';
 import WeergaveKnop from './WeergaveKnop';
 
 interface Props {
-  context: IntakeContext;
   onChangeContext: () => void;
 }
 
-export default function TopBar({ context, onChangeContext }: Props) {
+export default function TopBar({ onChangeContext }: Props) {
   const festive = useEdition() === 'feestdagen';
   return (
     <div className={`mx-auto w-full max-w-md pb-4 ${festive ? 'pt-9' : 'pt-4'}`}>
@@ -24,14 +21,6 @@ export default function TopBar({ context, onChangeContext }: Props) {
           Opnieuw afstemmen
         </button>
         <WeergaveKnop />
-      </div>
-      <div className="mt-3 flex flex-wrap items-center gap-1.5">
-        <Tag>{context.company}</Tag>
-        {context.moods.map((mood) => (
-          <Tag key={mood} mood={mood}>
-            {mood}
-          </Tag>
-        ))}
       </div>
     </div>
   );
