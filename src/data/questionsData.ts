@@ -223,7 +223,7 @@ export const questionsData: Question[] = [
   { id: 263, text: 'Wanneer was je te hard voor jezelf?', category: 'Filosofie & Verdieping', mood: 'Verdiepend', company: 'Vrienden' },
   { id: 264, text: 'Welk ongemak heb je ervoor over om iets te bereiken wat je belangrijk vindt?', category: 'Filosofie & Verdieping', mood: 'Verdiepend', company: 'Vrienden' },
   { id: 265, text: 'Wat zou je doen als je niet bang was om te falen waar anderen bij zijn?', category: 'Filosofie & Verdieping', mood: 'Verdiepend', company: 'Vrienden' },
-  { id: 266, text: 'Welk pijntje negeer je al een tijdje, terwijl je er eigenlijk iets aan kunt doen?', category: 'Filosofie & Verdieping', mood: 'Verdiepend', company: 'Vrienden' },
+  { id: 266, text: 'Welke gewoonte doet je eigenlijk geen goed, en waarom pak je die niet aan?', category: 'Filosofie & Verdieping', mood: 'Verdiepend', company: 'Vrienden' },
   { id: 267, text: 'Welke relatie wil je meer aandacht geven, en hoe zou je dat concreet doen?', category: 'Filosofie & Verdieping', mood: 'Verdiepend', company: 'Hecht' },
   { id: 268, text: 'Wat is voor jou vanzelfsprekend geworden, maar zou je eens moeten bevragen?', category: 'Filosofie & Verdieping', mood: 'Verdiepend', company: 'Allen' },
   { id: 269, text: 'Wat waardeer je in een vriend, maar zeg je zelden hardop?', category: 'Filosofie & Verdieping', mood: 'Verdiepend', company: 'Vrienden' },
