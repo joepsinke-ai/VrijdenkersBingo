@@ -46,8 +46,8 @@ export default function CardStack({
 
   const top = queue[0];
 
-  // Swipen naar links of rechts gaat naar de volgende vraag. Met de pijltjestoetsen is rechts verder, links terug. Feedback geef je los daarvan met "Mooie vraag"
-  // en "Kan beter". Wordt aangeroepen als de wegvlieg-animatie klaar is.
+  // Swipen naar links of rechts gaat naar de volgende vraag. Met de pijltjestoetsen is rechts verder, links terug. Feedback geef je los daarvan met "Mooie vraag".
+  // Wordt aangeroepen als de wegvlieg-animatie klaar is.
   const goNext = () => {
     const current = queue[0];
     if (!current) return;
