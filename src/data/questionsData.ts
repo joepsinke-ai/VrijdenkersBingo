@@ -230,7 +230,7 @@ export const questionsData: Question[] = [
 
   // Dezelfde reflectievragen voor de Feestdagen-editie, over het afgelopen of het komende jaar
   { id: 270, text: 'Welk boek, film, album of serie van dit jaar zou je iemand hier aanraden, en waarom juist die persoon?', category: 'Jaaroverzicht & Feestdagen', mood: 'Luchtig', company: 'Allen', groupOnly: true, edition: 'feestdagen' },
-  { id: 271, text: 'Waar zag je dit jaar tegenop, maar viel het uiteindelijk heel erg mee?', category: 'Jaaroverzicht & Feestdagen', mood: 'Luchtig', company: 'Allen', edition: 'feestdagen' },
+  { id: 271, text: 'Waar zag je dit jaar tegenop, maar viel het uiteindelijk heel erg mee?', category: 'Jaaroverzicht & Feestdagen', mood: 'Verdiepend', company: 'Allen', edition: 'feestdagen' },
   { id: 272, text: 'Naar welke plek zou je het komende jaar graag samen met iemand hier gaan?', category: 'Nieuw Jaar & Toekomst', mood: 'Luchtig', company: 'Allen', groupOnly: true, edition: 'feestdagen' },
   { id: 273, text: 'Van welke aankoop heb je dit jaar het meest genoten?', category: 'Jaaroverzicht & Feestdagen', mood: 'Luchtig', company: 'Allen', edition: 'feestdagen' },
   { id: 274, text: 'Waar zou je het komende jaar graag voor willen sparen?', category: 'Nieuw Jaar & Toekomst', mood: 'Luchtig', company: 'Allen', edition: 'feestdagen' },
@@ -238,7 +238,7 @@ export const questionsData: Question[] = [
   { id: 276, text: 'Waar zou iemand hier het komende jaar groter over mogen dromen?', category: 'Nieuw Jaar & Toekomst', mood: 'Inspirerend', company: 'Allen', groupOnly: true, edition: 'feestdagen' },
   { id: 277, text: 'Wat deed je dit jaar voor een ander waar je stiekem trots op bent?', category: 'Jaaroverzicht & Feestdagen', mood: 'Verdiepend', company: 'Allen', edition: 'feestdagen' },
   { id: 278, text: 'Met wie deed je dit jaar iets samen dat gewoon heel fijn liep?', category: 'Jaaroverzicht & Feestdagen', mood: 'Luchtig', company: 'Vrienden', edition: 'feestdagen' },
-  { id: 279, text: 'Wat was het spannendste dat je dit jaar durfde?', category: 'Jaaroverzicht & Feestdagen', mood: 'Luchtig', company: 'Allen', edition: 'feestdagen' },
+  { id: 279, text: 'Wat was het spannendste dat je dit jaar durfde?', category: 'Jaaroverzicht & Feestdagen', mood: 'Verdiepend', company: 'Allen', edition: 'feestdagen' },
   { id: 280, text: 'Wanneer voelde je je dit jaar alleen?', category: 'Jaaroverzicht & Feestdagen', mood: 'Verdiepend', company: 'Hecht', edition: 'feestdagen' },
   { id: 281, text: 'Wat heb je dit jaar níet gedaan uit angst?', category: 'Jaaroverzicht & Feestdagen', mood: 'Verdiepend', company: 'Vrienden', edition: 'feestdagen' },
   { id: 282, text: 'Welk lastig gesprek wil je het komende jaar niet langer uit de weg gaan?', category: 'Nieuw Jaar & Toekomst', mood: 'Verdiepend', company: 'Hecht', edition: 'feestdagen' },
